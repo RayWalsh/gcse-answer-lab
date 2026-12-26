@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const root=new URL('.',import.meta.url);
+const read=name=>fs.readFileSync(new URL('src/lumen8/'+name,root),'utf8');
+const args=process.argv.slice(2);
+if(args.some(a=>a!=='--check'))throw new Error('Phase 2 builder outputs the isolated preview only; use --check to verify.');
+let app=read('app.js');
+function patch(from,to){if(app.split(from).length!==2)throw new Error('Expected exactly one Phase 1 integration anchor: '+from.slice(0,100));app=app.replace(from,()=>to)}
+patch("const KEY='/* STORAGE_KEY */';","const KEY='lumen8-business-phase2-preview-v1';");
+patch('Phase 1 test preview · separate progress. Import a backup only if you want to test a copy.','Phase 2 test preview · separate progress. Import a backup only if you want to test a copy.');
+patch("🔥 '+streak()+' day'+(streak()===1?'':'s')+'</span>","☀ '+Object.values(state.dates).filter(v=>v>0).length+' practice days</span>");
+patch('One exam mission is enough to reach your goal.','Take your time — a little practice counts.');
+patch("+'<div class=\"sectionhead\"><div><h2>Your exam journey", "+p2PathExtras()+'<div class=\"sectionhead\"><div><h2>Your exam journey");
+patch("+byType+'</section><section class=\"card\"><h2>Answer history", "+byType+'</section>'+p2ProgressMarkup()+'<section class=\"card\"><h2>Answer history");
+patch('Making reasoning stronger</p>','Revision attempts, not verified improvement</p>');
+patch('<h3>Improved answer</h3>','<h3>Revised answer</h3>');
+patch('\nload();','\n'+read('phase2-data.js')+'\n'+read('phase2.js')+'\nload();');
+const page=read('index.html').replace('/* CSS */',()=>read('style.css')+'\n'+read('phase2.css')).replace('/* DATA */',()=>read('data.js')).replace('/* COACH */',()=>read('coach.js')).replace('/* APP */',()=>app);
+const out=new URL('docs/lumen8-phase2/index.html',root);
+if(args.includes('--check')){if(fs.readFileSync(out,'utf8')!==page)throw Error('Phase 2 build is stale')}
+else{fs.mkdirSync(new URL('.',out),{recursive:true});fs.writeFileSync(out,page)}
+console.log('Phase 2 isolated preview '+(args.includes('--check')?'verified':'built')+' at '+fileURLToPath(out));
