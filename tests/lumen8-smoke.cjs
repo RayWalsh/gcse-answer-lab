@@ -4,14 +4,15 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../docs/lumen8-phase1/index.html'),'utf8');
-const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const production=fs.readFileSync(path.join(__dirname,'../docs/lumen8/index.html'),'utf8');
+const scriptsOf=page=>[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 const key='lumen8-business-phase1-preview-v1', live='lumen8-business-v1';
-function boot(store=new Map(),{failure=false}={}){
+function boot(store=new Map(),{failure=false,page=html}={}){
   const elements=new Map(), downloads=[];
   function element(id){if(!elements.has(id))elements.set(id,{id,style:{},focus(){},select(){},click(){this.onclick?.()},querySelector(){return null},classList:{toggle(){}},set innerHTML(v){this.markup=v;for(const m of v.matchAll(/id="([^"]+)"/g))element(m[1])},get innerHTML(){return this.markup||''}});return elements.get(id)}
   ['main','side','mobile','toast','saveWarning'].forEach(element);
   const ctx=vm.createContext({console,Blob,URL:{createObjectURL(b){downloads.push(b);return 'blob:test'},revokeObjectURL(){}},document:{getElementById:id=>elements.get(id)||null,querySelectorAll:()=>[],querySelector:()=>element('choice'),createElement:()=>element('download'),addEventListener(){},activeElement:null,body:element('body')},window:{scrollTo(){},addEventListener(){},visualViewport:null},setTimeout:()=>1,clearTimeout(){},confirm:()=>true,navigator:{},localStorage:{getItem:k=>store.get(k)??null,setItem(k,v){if(failure)throw Error('quota');store.set(k,v)}}});
-  scripts.forEach(s=>vm.runInContext(s,ctx));
+  scriptsOf(page).forEach(s=>vm.runInContext(s,ctx));
   const run=s=>vm.runInContext(s,ctx);
   return {run,el:element,click:id=>element(id).onclick(),input:(id,value)=>{element(id).value=value;element(id).oninput()},store,downloads, snapshot:()=>JSON.parse(run('JSON.stringify(state)')), markup:()=>element('main').innerHTML};
 }
@@ -69,6 +70,55 @@ function boot(store=new Map(),{failure=false}={}){
   // Compare replay XP with baseline policy, and preserve original source data via explicit immutable hashes.
   const replay=boot(new Map([[key,JSON.stringify({...exported,draft:a,drafts:{}})]]));
   replay.run('state.draft.step=5;state.draft.modelRevealed=true;finish()');assert.equal(replay.snapshot().xp,70);
+
+  // Release gate: production and preview differ only by the explicitly selected storage key.
+  assert.equal(production,html.replace("const KEY='"+key+"'","const KEY='"+live+"'"));
+  const legacyFile=process.env.LUMEN8_LEGACY_HTML;
+  let originalState=legacy;
+  if(legacyFile){
+    // Run the actual pre-release application against synthetic localStorage, then upgrade it in place.
+    const old=boot(new Map(),{page:fs.readFileSync(legacyFile,'utf8')});
+    old.click('continue');old.click('next');
+    old.run('state.draft.choice=types[byQ(state.draft.q).type].correct');
+    old.click('check');old.click('next');old.input('answer','Synthetic legacy first answer.');
+    old.click('submitAnswer');old.click('next');old.input('rewrite','Synthetic legacy rewrite with clearer reasoning.');
+    old.click('checkRevision');old.click('revealModel');old.run('state.draft.firstChecks=[0];state.draft.finalChecks=[0,1]');old.click('finish');
+    old.run("start(questions.find(q=>q.type==='outline'),'lab')");
+    old.click('next');old.run('state.draft.choice=1');old.click('check');old.click('next');old.input('answer','Synthetic unfinished legacy attempt.');old.click('submitAnswer');
+    old.run("state.draft.aiNotes.first='Synthetic saved coaching feedback';save()");
+    originalState=old.snapshot();
+    assert.equal(originalState.xp,70);
+    assert.equal(originalState.history.length,1);
+    assert.equal(originalState.draft.step,3);
+    assert(!('drafts' in originalState));
+    assert.deepEqual(scriptsOf(production).slice(0,2),scriptsOf(fs.readFileSync(legacyFile,'utf8')).slice(0,2));
+  }
+  const oldRaw=JSON.stringify(originalState),previewRaw=JSON.stringify(exported);
+  const realStore=new Map([[live,oldRaw],[key,previewRaw]]);
+  let prod=boot(realStore,{page:production});
+  assert.equal(prod.run('KEY'),live);
+  assert.equal(prod.run('PREVIEW'),false);
+  assert.equal(realStore.get(live),oldRaw,'Initial render must not write/migrate existing storage');
+  assert.deepEqual(prod.snapshot(),{...originalState,drafts:{}});
+  assert(!prod.markup().includes('Phase 1 test preview'));
+  prod.click('continue');
+  assert.deepEqual(prod.snapshot().draft,originalState.draft);
+  assert.equal(realStore.get(live),oldRaw,'Resume must not alter legacy bytes');
+  prod.run("start(questions.find(q=>q.type==='justify'),'independent')");
+  assert.deepEqual(prod.snapshot().drafts[originalState.draft.q+':'+originalState.draft.mode],originalState.draft);
+  assert.equal(prod.snapshot().xp,originalState.xp);
+  assert.deepEqual(prod.snapshot().history,originalState.history);
+  assert.deepEqual(prod.snapshot().completed,originalState.completed);
+  assert.deepEqual(prod.snapshot().dates,originalState.dates);
+  prod=boot(realStore,{page:production});
+  prod.run('resume('+JSON.stringify(originalState.draft.q+':'+originalState.draft.mode)+')');
+  assert.deepEqual(prod.snapshot().draft,originalState.draft);
+  assert.equal(realStore.get(key),previewRaw,'Production must not overwrite preview progress');
+  assert.match(production,/connect-src 'none'/);
+  const badLive=new Map([[live,'invalid legacy data']]);
+  const blocked=boot(badLive,{page:production});blocked.click('continue');
+  assert.equal(badLive.get(live),'invalid legacy data');
+  console.log('PASS: production storage key, legacy bytes untouched on initial render/resume, saved history/XP/dates/completion/active draft preserved, multi-draft upgrade/reload, preview isolated');
   assert.match(html,/connect-src 'none'/);assert(!/<script[^>]+src=/.test(html));
   console.log('PASS: mission, coach, rewrite, model gate, XP/replay, navigation, multi-drafts, reload, export/import, legacy backup, corrupt storage, write conflicts, privacy isolation');
 })().catch(e=>{console.error(e);process.exitCode=1});
