@@ -1,7 +1,7 @@
 # Lumen8 — project roadmap and decision log
 
 **Last updated:** 26 December 2026  
-**Status:** V2 visual direction approved by project owner; existing Lumen8 app restyled in GitHub; Phase 1 foundations next; deployment/device verification outstanding  
+**Status:** Phase 1 isolated preview implemented; regression tests passed in scripted harness; live device and learner acceptance outstanding  
 **Repository:** [RayWalsh/gcse-answer-lab](https://github.com/RayWalsh/gcse-answer-lab)
 
 This document is the living source of truth for Lumen8: why it exists, what has been delivered, what has been learned, what is next, and why decisions are made. Update it as work is completed or priorities change. Distinguish implemented features from verified behaviour and proposed ideas.
@@ -88,13 +88,13 @@ This styling sync is not completion of Phase 1. Behavioural and architectural wo
 ### Phase 1 — UI and mobile foundations
 
 - [x] Apply approved V2 visual styling to working Lumen8 as explicitly requested, preserving original Answer Lab, V2 prototype, Lumen8 URL and storage.
-- [ ] For Phase 1 behavioural changes, develop and test in a separate branch/preview before releasing to the working app; do not overwrite the approved visual prototype.
+- [x] Phase 1 implemented in isolated branch and separate preview path; working app and V2 prototype remain unchanged.
 - [x] Refresh mobile-first bottom navigation and whole-mission touch targets; add safe-area styling and responsive hierarchy.
 - [ ] Verify mobile touch, keyboard, layout and safe-area behaviour on actual browser/device.
-- [ ] Make active and unfinished missions easy to resume; preserve separate drafts.
+- [x] Implement separate saved drafts keyed by question and mode, with resume cards across Journey, Exam Lab, Training and Progress; scripted switching and reload checks passed.
 - [x] Add focus styling, semantic mission buttons, responsive CSS and reduced-motion support.
-- [ ] Audit accessibility (contrast, zoom/text scaling, keyboard navigation, screen reader labels; fix issues).
-- [ ] Add consistent design tokens and source/build/test structure for V2.
+- [ ] Accessibility audit: implemented stronger focus/contrast, rem text sizes, landmarks, current navigation, progress labels, pressed states, larger controls and skip link; real-browser zoom and screen reader QA outstanding.
+- [x] Add Phase 1 source split, shared accessibility/mobile tokens, deterministic preview build and dedicated regression harness.
 - [ ] Verify on iPhone Safari, narrow desktop and standard desktop.
 
 ### Phase 2 — Playable learning and meaningful rewards
@@ -184,3 +184,7 @@ Primary success measure: evidence of improved independent exam-answer technique 
 - **26 Dec 2026:** V2 visual prototype committed at `docs/lumen8-v2/index.html` (commit `c04c04b35ff8f21297fd203fcac760ae878e7a1c`). Scripted state-flow tests passed; browser/device QA and Pages deployment confirmation outstanding. Preview only, no production implementation or beta migration.
 
 - **26 Dec 2026:** Owner approved prototype. Existing Lumen8 restyled in commit `efcd24fe51a65f62a36a6fdfdb7ea47be5802aec`. Source and synthetic regression tests passed; actual device and Pages checks outstanding. Phase 1 remains next, with draft-switching, accessibility, source/build/test structure and browser/device verification priorities.
+
+- **26 Dec 2026 — Phase 1 isolated candidate:** `lumen8-phase1-foundations` branch; preview target [Phase 1 test app](https://raywalsh.github.io/gcse-answer-lab/lumen8-phase1/). This adds a new path only; the production `docs/lumen8/index.html`, original Answer Lab and approved `docs/lumen8-v2/index.html` are not replaced. Preview storage is `lumen8-business-phase1-preview-v1`, deliberately isolated from `lumen8-business-v1`; legacy JSON can be imported explicitly as a copy. The active `draft` field is retained, with parked `drafts` keyed by question and activity mode. Completing a mission removes only that active draft. Import still requires explicit replace confirmation. Failed/corrupt/conflicting local writes show an immediate warning, and export remains available. No learner data in commits. Future production release must retain original key, test legacy state using copies, and require owner acceptance; older production versions do not understand the parked-drafts map, so rollback requires care.
+- **Source/build:** `src/lumen8/{index.html,style.css,data.js,coach.js,app.js}`; `node build-lumen8.mjs` generates only the new preview; `node build-lumen8.mjs --check` verifies output; `node tests/lumen8-smoke.cjs` uses synthetic state and a VM/DOM stub. Existing build script is untouched. Data and coach source blocks compared byte-for-byte with baseline (22 missions, 128 questions unchanged). Tests passed: all navigation renders; command selection; first answer, coaching, rewrite, model gate, completion, XP 70, replay no duplicate XP, streak and daily XP, three separate drafts including same question / different mode, reload, backup export and legacy/new import, invalid backup rejection, corrupt/stale storage protection, and original storage sentinel unchanged. CSP retains connect-src none. No external AI functionality added.
+- **Remaining acceptance:** actual Safari keyboard/safe-area, touch and zoom on iPhone; standard/narrow desktop visual and assistive verification; learner feedback; confirm live preview deployment. Scripted VM checks are not browser QA. Browser binaries in execution environment unavailable. Do not advance Phase 2 or replace working beta until owner reviews test preview and device checks are complete.
