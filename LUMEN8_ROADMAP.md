@@ -1,7 +1,7 @@
 # Lumen8 — project roadmap and decision log
 
 **Last updated:** 26 December 2026  
-**Status:** Existing beta live; V2 design discovery  
+**Status:** Existing beta live; V2 visual prototype committed, pending design review and device checks  
 **Repository:** [RayWalsh/gcse-answer-lab](https://github.com/RayWalsh/gcse-answer-lab)
 
 This document is the living source of truth for Lumen8: why it exists, what has been delivered, what has been learned, what is next, and why decisions are made. Update it as work is completed or priorities change. Distinguish implemented features from verified behaviour and proposed ideas.
@@ -56,19 +56,25 @@ Testing limits: an existing unfinished draft was preserved rather than overwritt
 
 ## 3. Roadmap
 
-### Milestone 0 — V2 visualisation and design sign-off (next)
+### Milestone 0 — V2 visualisation and design sign-off (in progress)
 
 Before implementation, produce a mobile-first visual concept and a clickable representative journey, separate from existing live betas. Use synthetic learner data; clearly distinguish any prototype-only feedback from working marking.
 
-- [ ] Design home / next mission: one prominent action, daily goal and useful progress.
-- [ ] Design the learning path: topic grouping, skill-led mission names, active/completed/available states and milestone challenges.
-- [ ] Design a playable sample mission from knowledge to independent writing.
-- [ ] Design Examiner Coach: clear question, original answer, next reasoning skill, revision, and transparent feedback.
-- [ ] Design Exam Lab / command-word mastery, Training Room and Progress.
-- [ ] Establish original visual language (mint, midnight navy, purple, gold; rounded shapes, strong contrast, consistent icons; proposed original coach character "Lumi" subject to design review).
+- [x] Design home / next mission: one prominent action, daily goal and useful progress.
+- [x] Design the learning path: topic grouping, skill-led mission names, active/completed/available states and milestone challenges.
+- [x] Design a playable sample mission from knowledge to independent writing.
+- [x] Design Examiner Coach: clear question, original answer, next reasoning skill, revision, and transparent feedback.
+- [x] Design Exam Lab / command-word mastery, Training Room and Progress.
+- [x] Establish original visual language (mint, midnight navy, purple, gold; rounded shapes, strong contrast, consistent icons; proposed original coach character "Lumi" subject to design review).
 - [ ] Review concepts with project owner and learner; agree design direction and test feedback before implementing V2.
 
-Proposed deliverable: a visual prototype demonstrating the home screen, journey, complete representative mission, and coach; desktop and iPhone-sized layouts. No changes to V1 until explicitly agreed.
+**Delivered visual prototype:** [V2 preview](https://raywalsh.github.io/gcse-answer-lab/lumen8-v2/) · [source](https://github.com/RayWalsh/gcse-answer-lab/blob/main/docs/lumen8-v2/index.html). Separate self-contained responsive HTML, original Lumi illustration, sample journey, Exam Lab, Training, and Progress screens. One playable 7-step Explain mission; other activities are labelled as planned. Coaching is a fixed formative prompt, not AI marking. Illustrative starting XP/streak and skill bars are not assessed performance. Browser-local preview storage uses its own key, `lumen8-v2-visual-demo-1`; no transmission or shared beta storage. Existing apps and build script unchanged.
+
+- [x] Verify source committed and read back unchanged.
+- [x] Run scripted JS checks for navigation, incorrect/correct knowledge answers, reasoning chain, first attempt, coaching, rewrite, model answer, reward, progress state, and replay.
+- [ ] Verify GitHub Pages deployment and visually inspect live preview.
+- [ ] Verify mobile Safari and keyboard behaviour (responsive CSS authored; local Chromium launch unavailable, so viewport and visual testing not completed).
+- [ ] Obtain design feedback before Phase 1. No changes to V1 until explicitly agreed.
 
 ### Phase 1 — UI and mobile foundations
 
@@ -161,3 +167,5 @@ Primary success measure: evidence of improved independent exam-answer technique 
 ## 8. Change log
 
 - **26 Dec 2026:** Initial roadmap created from the current app, repository baseline and UX consultant review. Next action: V2 visualisation and design feedback. No production code or beta deployment changed.
+
+- **26 Dec 2026:** V2 visual prototype committed at `docs/lumen8-v2/index.html` (commit `c04c04b35ff8f21297fd203fcac760ae878e7a1c`). Scripted state-flow tests passed; browser/device QA and Pages deployment confirmation outstanding. Preview only, no production implementation or beta migration.
