@@ -4,7 +4,8 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../docs/lumen8-phase1/index.html'),'utf8');
-const production=fs.readFileSync(path.join(__dirname,'../docs/lumen8/index.html'),'utf8');
+// Frozen Phase 1 production equivalent; the actual working artifact is now Phase 2.
+const production=html.replace("const KEY='lumen8-business-phase1-preview-v1'","const KEY='lumen8-business-v1'");
 const scriptsOf=page=>[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 const key='lumen8-business-phase1-preview-v1', live='lumen8-business-v1';
 function boot(store=new Map(),{failure=false,page=html}={}){
@@ -118,7 +119,7 @@ function boot(store=new Map(),{failure=false,page=html}={}){
   const badLive=new Map([[live,'invalid legacy data']]);
   const blocked=boot(badLive,{page:production});blocked.click('continue');
   assert.equal(badLive.get(live),'invalid legacy data');
-  console.log('PASS: production storage key, legacy bytes untouched on initial render/resume, saved history/XP/dates/completion/active draft preserved, multi-draft upgrade/reload, preview isolated');
+  console.log('PASS: frozen Phase 1 production-equivalent storage key, legacy bytes untouched on initial render/resume, saved history/XP/dates/completion/active draft preserved, multi-draft upgrade/reload, preview isolated');
   assert.match(html,/connect-src 'none'/);assert(!/<script[^>]+src=/.test(html));
   console.log('PASS: mission, coach, rewrite, model gate, XP/replay, navigation, multi-drafts, reload, export/import, legacy backup, corrupt storage, write conflicts, privacy isolation');
 })().catch(e=>{console.error(e);process.exitCode=1});
