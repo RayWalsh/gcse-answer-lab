@@ -62,6 +62,7 @@ function boot(store=new Map(),{failure=false}={}){
   await imported.el('file').onchange({target:{files:[{text:async()=>JSON.stringify(legacy)}]}});assert.deepEqual(imported.snapshot().draft,first);assert.deepEqual(imported.snapshot().drafts,{});
   const candidate=boot(new Map([[key,JSON.stringify(legacy)]]));assert.deepEqual(candidate.snapshot().draft,first);
   const before=imported.snapshot();await imported.el('file').onchange({target:{files:[{text:async()=>JSON.stringify({...legacy,drafts:{wrong:legacy.draft}})}]}});assert.deepEqual(imported.snapshot(),before);
+  assert.equal(imported.run('validBackup({...fresh(),goal:"<img>"})'),false);
   const broken=boot(new Map(),{failure:true});broken.click('continue');assert.equal(broken.el('saveWarning').hidden,false);
   const corrupt=new Map([[key,'not JSON']]);const protectedTab=boot(corrupt);protectedTab.click('continue');assert.equal(corrupt.get(key),'not JSON');
   const concurrent=boot(store);store.set(key,'changed elsewhere');concurrent.run('save()');assert.equal(store.get(key),'changed elsewhere');assert.equal(concurrent.el('saveWarning').hidden,false);
