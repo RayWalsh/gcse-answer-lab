@@ -27,6 +27,15 @@ function finishWritten(t,revise=true){t.input('answer','Synthetic first answer w
  const store=new Map([[live,'PRODUCTION-SENTINEL'],[key,'PHASE1-SENTINEL']]);let t=open(store);
  assert.equal(t.run('KEY'),phaseKey);assert.equal(t.run('units.length'),22);assert.equal(t.run('questions.length'),128);assert.equal(t.run('P2_DRILLS.length'),16);assert.equal(t.run('new Set(P2_DRILLS.map(a=>a.skillId)).size'),7);
  assert.equal((t.markup().match(/data-unit=/g)||[]).length,22);
+ // Technique is the first learning content for every command word; independent writing remains unscaffolded.
+ for(const [type,objective] of Object.entries({explain:'Build a developed explanation',outline:'Make a point and apply it',analyse:'Develop a chain of reasoning',justify:'Support your decision'})){
+   const goal=open();goal.run('start(questions.find(q=>q.type==='+JSON.stringify(type)+'),"path")');
+   assert.ok(goal.markup().includes(objective));assert.ok(goal.markup().indexOf('Your answer goal')<goal.markup().indexOf('Topic: '));
+   assert.match(goal.markup(),/p2-goal-steps/);assert.match(goal.markup(),/guide to your reasoning, not a formula/);
+   assert(!goal.markup().includes(goal.run('esc(byQ(state.draft.q).model)')));
+   if(type==='explain')assert.match(goal.markup(),/<strong>Point<\/strong>[\s\S]*<strong>Because<\/strong>[\s\S]*<strong>Business consequence<\/strong>/);
+ }
+
  t.run("go('practice')");assertIncludes(t,/Quick training/);assert.equal((t.markup().match(/class="game p2-game"/g)||[]).length,7);
  t.run("p2SelectTraining('chain')");assertIncludes(t,/Your chain/);t.run('state.p2.training[p2TrainingId].selection=[1];save()');const trainingId=t.run('p2TrainingId');
  t.run("go('path')");t.run("start(questions.find(q=>q.type==='explain'),'path')");t.click('next');
@@ -36,9 +45,9 @@ function finishWritten(t,revise=true){t.input('answer','Synthetic first answer w
  const qid=firstDraft.q;
  t.run("start(questions.find(q=>q.type==='outline'),'lab')");t.click('next');let outlineDraft=t.snapshot().draft;assertIncludes(t,/Decode Outline/);
  t=open(store);assert.deepEqual(t.snapshot().draft,outlineDraft);t.run('resume('+JSON.stringify(qid+':path')+')');assert.deepEqual(t.snapshot().draft,firstDraft);
- fillDrill(t);t.click('p2Next');fillDrill(t);t.click('p2Next');assertIncludes(t,/Your exam answer/);
+ fillDrill(t);t.click('p2Next');fillDrill(t);t.click('p2Next');assertIncludes(t,/Your exam answer/);assertIncludes(t,/Point → Because → Business consequence/);
  finishWritten(t);assert.equal(t.snapshot().xp,45);assert.equal(t.snapshot().history.length,1);assert.equal(t.snapshot().history[0].xp,30);assertIncludes(t,/Try a fresh Explain question/);
- t.click('p2Transfer');const independent=t.snapshot().draft;assert.equal(independent.mode,'independent');assert.equal(independent.p2.fresh,true);assert.notEqual(independent.q,qid);assert(!t.markup().includes('Need a hint?'));finishWritten(t,false);assert.equal(t.snapshot().xp,65);assert.equal(t.snapshot().history.length,2);
+ t.click('p2Transfer');const independent=t.snapshot().draft;assert.equal(independent.mode,'independent');assert.equal(independent.p2.fresh,true);assert.notEqual(independent.q,qid);assert(!t.markup().includes('Need a hint?'));assert(!t.markup().includes('Your answer goal'));finishWritten(t,false);assert.equal(t.snapshot().xp,65);assert.equal(t.snapshot().history.length,2);
  assert.deepEqual(t.snapshot().drafts[outlineDraft.q+':lab'],outlineDraft);
  t.run("go('practice');p2SelectTraining('chain')");assert.equal(t.run('p2TrainingId'),trainingId);assert.deepEqual(t.snapshot().p2.training[trainingId].selection,[1]);
  t.run('var a=P2_BY(p2TrainingId),r=state.p2.training[p2TrainingId];r.selection=[...a.correct]');t.click('p2Check');assertIncludes(t,/Nice reasoning/);const xp=t.snapshot().xp;t.click('p2Next');
