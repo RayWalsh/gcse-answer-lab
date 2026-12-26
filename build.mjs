@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const base=new URL('.',import.meta.url);
+const read=f=>fs.readFileSync(new URL(f,base),'utf8');
+const write=(f,s)=>fs.writeFileSync(new URL(f,base),s);
+for(const subject of ['business','biology'])fs.mkdirSync(new URL('docs/'+subject+'/',base),{recursive:true});
+write('docs/business/index.html',read('src/business/index.html').replace('/* CSS */',()=>read('src/business/style.css')).replace('/* DATA */',()=>read('src/business/data.js')).replace('/* APP */',()=>read('src/business/app.js')));
+write('docs/biology/index.html',read('src/biology/index.html'));
+write('docs/index.html',read('src/index.html'));
+write('docs/.nojekyll','');
+console.log('Built docs/ for GitHub Pages');
