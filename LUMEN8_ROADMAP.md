@@ -1,7 +1,7 @@
 # Lumen8 — project roadmap and decision log
 
 **Last updated:** 26 December 2026  
-**Status:** Existing beta live; V2 visual prototype committed, pending design review and device checks  
+**Status:** V2 visual direction approved by project owner; existing Lumen8 app restyled in GitHub; Phase 1 foundations next; deployment/device verification outstanding  
 **Repository:** [RayWalsh/gcse-answer-lab](https://github.com/RayWalsh/gcse-answer-lab)
 
 This document is the living source of truth for Lumen8: why it exists, what has been delivered, what has been learned, what is next, and why decisions are made. Update it as work is completed or priorities change. Distinguish implemented features from verified behaviour and proposed ideas.
@@ -30,9 +30,9 @@ The initial subject is Pearson Edexcel GCSE Business (1BS0), Topics 1.1 and 1.2.
 | Area | Status / evidence |
 | --- | --- |
 | Original GCSE Answer Lab | Existing separate beta. [Live landing page](https://raywalsh.github.io/gcse-answer-lab/). README describes Business guided practice, mock assessment, targeted practice and a Biology starter. |
-| Lumen8 V1 | [Live beta](https://raywalsh.github.io/gcse-answer-lab/lumen8/). Separate from original Answer Lab. |
+| Lumen8 working app | [Existing beta URL](https://raywalsh.github.io/gcse-answer-lab/lumen8/). Approved V2 styling committed over the existing functional Lumen8 app; original learning content and storage retained. Separate from original Answer Lab and V2 design prototype. |
 | Business scope | 22 pathway missions across Topics 1.1 and 1.2 observed in the Lumen8 UI. Original Answer Lab README describes a bank of 128 original Business questions. |
-| Navigation | Pathway, Exam Lab, Practice and Progress observed live. |
+| Navigation | Now labelled Journey, Exam Lab, Training and Progress; existing underlying navigation/actions retained. |
 | Gamification | XP, streak, daily XP goal, levels and mission completion indicators present; reward persistence not verified during the UX review. |
 | Exam coaching | Explain (3 marks), Outline (2 marks), Analyse (6 marks), Justify (9 marks), independent challenge; guided coaching and answer rewrite observed. Current built-in feedback uses structural/wording cues, not AI marking. Optional external ChatGPT feedback is available; it is formative, not official marking. |
 | Privacy and progress | UI states progress is saved locally; export/import backups are offered. Observed Lumen8 HTML declares a restrictive CSP including connect-src 'none'. Full privacy and persistence tests remain to be run. |
@@ -56,7 +56,7 @@ Testing limits: an existing unfinished draft was preserved rather than overwritt
 
 ## 3. Roadmap
 
-### Milestone 0 — V2 visualisation and design sign-off (in progress)
+### Milestone 0 — V2 visualisation and design sign-off (owner approved; device verification outstanding)
 
 Before implementation, produce a mobile-first visual concept and a clickable representative journey, separate from existing live betas. Use synthetic learner data; clearly distinguish any prototype-only feedback from working marking.
 
@@ -66,22 +66,34 @@ Before implementation, produce a mobile-first visual concept and a clickable rep
 - [x] Design Examiner Coach: clear question, original answer, next reasoning skill, revision, and transparent feedback.
 - [x] Design Exam Lab / command-word mastery, Training Room and Progress.
 - [x] Establish original visual language (mint, midnight navy, purple, gold; rounded shapes, strong contrast, consistent icons; proposed original coach character "Lumi" subject to design review).
-- [ ] Review concepts with project owner and learner; agree design direction and test feedback before implementing V2.
+- [x] Project owner reviewed and approved the prototype's visual direction. Learner feedback is still to be collected.
 
-**Delivered visual prototype:** [V2 preview](https://raywalsh.github.io/gcse-answer-lab/lumen8-v2/) · [source](https://github.com/RayWalsh/gcse-answer-lab/blob/main/docs/lumen8-v2/index.html). Separate self-contained responsive HTML, original Lumi illustration, sample journey, Exam Lab, Training, and Progress screens. One playable 7-step Explain mission; other activities are labelled as planned. Coaching is a fixed formative prompt, not AI marking. Illustrative starting XP/streak and skill bars are not assessed performance. Browser-local preview storage uses its own key, `lumen8-v2-visual-demo-1`; no transmission or shared beta storage. Existing apps and build script unchanged.
+**Delivered visual prototype:** [V2 preview](https://raywalsh.github.io/gcse-answer-lab/lumen8-v2/) · [source](https://github.com/RayWalsh/gcse-answer-lab/blob/main/docs/lumen8-v2/index.html). Separate self-contained responsive HTML, original Lumi illustration, sample journey, Exam Lab, Training, and Progress screens. One playable 7-step Explain mission; other activities are labelled as planned. Coaching is a fixed formative prompt, not AI marking. Illustrative starting XP/streak and skill bars are not assessed performance. Browser-local preview storage uses its own key, `lumen8-v2-visual-demo-1`; no transmission or shared beta storage. Existing apps and build script unchanged at the time this preview was created. See the subsequent approved styling sync below.
 
 - [x] Verify source committed and read back unchanged.
 - [x] Run scripted JS checks for navigation, incorrect/correct knowledge answers, reasoning chain, first attempt, coaching, rewrite, model answer, reward, progress state, and replay.
 - [ ] Verify GitHub Pages deployment and visually inspect live preview.
 - [ ] Verify mobile Safari and keyboard behaviour (responsive CSS authored; local Chromium launch unavailable, so viewport and visual testing not completed).
-- [ ] Obtain design feedback before Phase 1. No changes to V1 until explicitly agreed.
+- [x] Obtain owner design approval before Phase 1; owner explicitly requested styling the existing Lumen8 app.
+
+### Approved styling sync (completed in source, before Phase 1)
+
+- [x] Applied approved preview identity to `docs/lumen8/index.html` (commit `efcd24fe51a65f62a36a6fdfdb7ea47be5802aec`): cream/mint palette, light navigation, rounded mission tiles and larger whole-tile touch area, Lumi visual/coach, redesigned buttons, responsive header, bottom nav, exam lab, training, coach, result and progress surfaces. Hero displays the actual next or unfinished mission and command word.
+- [x] Retained all 22 existing missions, full questions, command-word criteria, coaching workflow, local storage key `lumen8-business-v1`, XP/history, backups and privacy CSP. No prototype/example progress copied into the working app; no data migration. Original GCSE Answer Lab and separate preview untouched.
+- [x] Scripted before/after regression checks: identical unit/question/type banks, storage key and fresh state schema, identical synthetic full mission result; existing coaching draft loaded and resumed; all navigation screens rendered; 22 mission tiles present. GitHub source read back matches submitted file.
+- [ ] Confirm Pages deployment and test actual iPhone Safari/desktop layout, touch targets, keyboard, safe-area and persistence. Local browser binary unavailable; no visual claim made.
+
+This styling sync is not completion of Phase 1. Behavioural and architectural work below remains open. The owner may continue using the existing Lumen8 URL; use an isolated development branch or preview for risky changes and preserve approved styling.
 
 ### Phase 1 — UI and mobile foundations
 
-- [ ] Implement approved design in a separate V2 preview, preserving original Answer Lab and Lumen8 V1 URLs and storage.
-- [ ] Mobile-first bottom navigation; large touch targets; focused screen hierarchy; safe-area and keyboard behaviour.
+- [x] Apply approved V2 visual styling to working Lumen8 as explicitly requested, preserving original Answer Lab, V2 prototype, Lumen8 URL and storage.
+- [ ] For Phase 1 behavioural changes, develop and test in a separate branch/preview before releasing to the working app; do not overwrite the approved visual prototype.
+- [x] Refresh mobile-first bottom navigation and whole-mission touch targets; add safe-area styling and responsive hierarchy.
+- [ ] Verify mobile touch, keyboard, layout and safe-area behaviour on actual browser/device.
 - [ ] Make active and unfinished missions easy to resume; preserve separate drafts.
-- [ ] Add accessible contrast, focus states, semantic controls, text scaling and reduced-motion support.
+- [x] Add focus styling, semantic mission buttons, responsive CSS and reduced-motion support.
+- [ ] Audit accessibility (contrast, zoom/text scaling, keyboard navigation, screen reader labels; fix issues).
 - [ ] Add consistent design tokens and source/build/test structure for V2.
 - [ ] Verify on iPhone Safari, narrow desktop and standard desktop.
 
@@ -154,11 +166,12 @@ Primary success measure: evidence of improved independent exam-answer technique 
 | 26 Dec 2026 | Coach first, example last; reward improvement rather than punish errors. | Encourage independent reasoning and confidence. |
 | 26 Dec 2026 | Visualise the proposed V2 experience before building the development phases. | Align on look, feel and learning flow before risking rework. |
 | 26 Dec 2026 | Maintain a living Markdown roadmap in the project's GitHub repository. | Centralise project status, decisions and next steps. |
+| 26 Dec 2026 | Owner approved V2 look and feel and requested application to existing Lumen8. | Retain functional app, avoid replacing it with one-mission demonstration, then proceed with Phase 1 foundations. |
 
 ## 7. Working agreement
 
 - Read this document at the beginning of each Lumen8 development task.
-- Use a separate V2 branch/preview path as agreed; keep beta versions and learner progress intact unless the owner explicitly approves a migration.
+- Use a separate development branch/preview for risky or behavioural changes; preserve the original Answer Lab, approved visual prototype, working Lumen8 URL and existing learner progress unless the owner explicitly approves a migration. The owner approved the visual-only sync to working Lumen8 on 26 December 2026.
 - Prefer small, reviewable changes with meaningful commit messages; record output, testing and unresolved issues.
 - Update the roadmap when scope, decisions or status change. Mark tasks complete only after the linked output exists and relevant checks have passed.
 - Never include student-identifying information or real learner answers in this public file or commits.
@@ -169,3 +182,5 @@ Primary success measure: evidence of improved independent exam-answer technique 
 - **26 Dec 2026:** Initial roadmap created from the current app, repository baseline and UX consultant review. Next action: V2 visualisation and design feedback. No production code or beta deployment changed.
 
 - **26 Dec 2026:** V2 visual prototype committed at `docs/lumen8-v2/index.html` (commit `c04c04b35ff8f21297fd203fcac760ae878e7a1c`). Scripted state-flow tests passed; browser/device QA and Pages deployment confirmation outstanding. Preview only, no production implementation or beta migration.
+
+- **26 Dec 2026:** Owner approved prototype. Existing Lumen8 restyled in commit `efcd24fe51a65f62a36a6fdfdb7ea47be5802aec`. Source and synthetic regression tests passed; actual device and Pages checks outstanding. Phase 1 remains next, with draft-switching, accessibility, source/build/test structure and browser/device verification priorities.
