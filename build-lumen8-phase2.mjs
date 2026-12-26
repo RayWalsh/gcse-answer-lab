@@ -12,6 +12,9 @@ patch("🔥 '+streak()+' day'+(streak()===1?'':'s')+'</span>","☀ '+Object.valu
 patch('One exam mission is enough to reach your goal.','Take your time — a little practice counts.');
 patch("+'<div class=\"sectionhead\"><div><h2>Your exam journey", "+p2PathExtras()+'<div class=\"sectionhead\"><div><h2>Your exam journey");
 patch("+byType+'</section><section class=\"card\"><h2>Answer history", "+byType+'</section>'+p2ProgressMarkup()+'<section class=\"card\"><h2>Answer history");
+patch("if(d.step===0){inner='<span class=\"tag\">Learn \u00b7 '+u.code+'</span><h1>'+esc(u.title)+'</h1><p>'+esc(u.lesson)+'</p><div class=\"case\"><strong>IN BUSINESS</strong><p>'+esc(u.example)+'</p></div><h3>The exam skill</h3><p>'+esc(t.how)+'</p><div class=\"note\"><strong>'+esc(t.task)+'</strong></div><div class=\"actions\"><button class=\"button\" id=\"next\">Decode the question</button></div>'}","if(d.step===0){inner=p2Intro(q,u,t)}");
+patch("const stageNames=['Know the concept'","const stageNames=['Your answer goal'");
+patch("caseHtml+prompt+(!independent?'<button class=\"ghost\" id=\"hint\"","caseHtml+prompt+(!independent?p2WritingAim(q):'')+(!independent?'<button class=\"ghost\" id=\"hint\"");
 patch('Making reasoning stronger</p>','Revision attempts, not verified improvement</p>');
 patch('<h3>Improved answer</h3>','<h3>Revised answer</h3>');
 patch('\nload();','\n'+read('phase2-data.js')+'\n'+read('phase2.js')+'\nload();');
