@@ -9,6 +9,9 @@ const regional={sku:{name:'Standard'},properties:{provisioningState:'Succeeded',
 assert.equal(verifiedRegionalUrl(account,regional).hostname,'test.openai.azure.com');
 for(const name of ['GlobalStandard','DataZoneStandard','GlobalBatch','ProvisionedManaged',undefined])assert.throws(()=>verifiedRegionalUrl(account,{...regional,sku:{name}}));
 assert.throws(()=>verifiedRegionalUrl({...account,location:'swedencentral'},regional));
+assert.equal(verifiedRegionalUrl(account,{...regional,sku:{name:'GlobalStandard'}},true).hostname,'test.openai.azure.com');
+assert.throws(()=>verifiedRegionalUrl(account,{...regional,sku:{name:'DataZoneStandard'}},true));
+assert.throws(()=>verifiedRegionalUrl({...account,location:'swedencentral'},{...regional,sku:{name:'GlobalStandard'}},true));
 assert.throws(()=>verifiedRegionalUrl({...account,properties:{...account.properties,disableLocalAuth:false}},regional));
 const r=requestBody(c,'lumi-coach-v1');assert.equal(r.max_completion_tokens,1100);assert.equal(r.messages.length,2);
 assert.equal(JSON.parse(r.messages[1].content).examProfile,'eng-gcse-business-pearson-edexcel-1bs0-v2');
