@@ -49,3 +49,7 @@ One approved curriculum profile: England Pearson Edexcel GCSE (9–1) Business 1
 
 ## Benchmark analysis
 `node assessments/phase3b/summarise-benchmark.mjs <one or more result JSONL files>` verifies accepted responses against the public synthetic fixture bank, refuses duplicate or unknown IDs, reports coverage, structural validation, exact author-proposed focus agreement, revision direction and token/latency metrics. Focus agreement is not examiner accuracy; inspect feedback content and obtain independent educator validation. Never supply learner answers to this script or the live runner.
+
+## v3.2 — Step 1 reliability (offline verified)
+
+See [the reliability investigation and tests](SEMANTIC_V32_STEP1_RELIABILITY.md). The v3.2 opt-in runner uses a status-dependent, enumerated evidence reference key and preserves the v3.1 validator and deterministic coaching. Run `node assessments/phase3b/semantic-v32-test.mjs` offline. Use `node assessments/phase3b/azure-benchmark.mjs --semantic-v32 --cases=ol22-b4,an9-b3,an16-b3,ju10-b1,ju15-b3,ju22-b2,ju22-b4 --allow-global-synthetic` for the targeted dry run. A live seven-case test requires separate approval; only known synthetic fixtures, same verified Azure deployment, no configuration changes. `summarise-semantic-v3.mjs` supports version-specific v3.2 JSONL; do not mix it with earlier profiles. No new inference, no learner use or production change.
