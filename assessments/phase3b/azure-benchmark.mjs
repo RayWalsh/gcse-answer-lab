@@ -20,10 +20,10 @@ export function azureUrl(endpoint){
  return new URL('/openai/v1/chat/completions',u);
 }
 // Check actual ARM metadata, not a caller-provided region label or endpoint.
-export function verifiedRegionalUrl(account,deployment){
+export function verifiedRegionalUrl(account,deployment,allowGlobalSynthetic=false){
  const location=String(account?.location||'').toLowerCase().replace(/\s/g,'');
- if(!['uksouth','ukwest'].includes(location)||deployment?.sku?.name!=='Standard')
-  throw Error('UK regional Standard deployment required; Global/Data Zone/unknown deployments are blocked');
+ if(!['uksouth','ukwest'].includes(location)||!(deployment?.sku?.name==='Standard'||(allowGlobalSynthetic===true&&deployment?.sku?.name==='GlobalStandard')))
+  throw Error('Expected UK Azure resource with Standard deployment, or explicitly approved GlobalStandard synthetic-only run');
  if(account?.kind!=='OpenAI'||account?.properties?.disableLocalAuth!==true||deployment?.properties?.provisioningState!=='Succeeded')
   throw Error('Expected a provisioned Azure OpenAI resource with Entra-only authentication');
  if(!deployment?.properties?.model?.version)throw Error('Model version must be verified');
@@ -32,13 +32,13 @@ export function verifiedRegionalUrl(account,deployment){
 function armJson(args){
  return JSON.parse(execFileSync('az',[...args,'--output','json','--only-show-errors'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}));
 }
-function regionalDeployment(name){
+function regionalDeployment(name,allowGlobalSynthetic){
  const group=process.env.LUMEN8_AZURE_RESOURCE_GROUP,account=process.env.LUMEN8_AZURE_ACCOUNT;
  if(!group||!account)throw Error('Set resource group and account for UK regional deployment verification');
  const args=['--resource-group',group,'--name',account];
  const resource=armJson(['cognitiveservices','account','show',...args]);
  const deployment=armJson(['cognitiveservices','account','deployment','show',...args,'--deployment-name',name]);
- const url=verifiedRegionalUrl(resource,deployment);
+ const url=verifiedRegionalUrl(resource,deployment,allowGlobalSynthetic);
  const model=deployment.properties.model;
  if(!process.env.LUMEN8_AZURE_MODEL||!process.env.LUMEN8_AZURE_MODEL_VERSION||model.name!==process.env.LUMEN8_AZURE_MODEL||model.version!==process.env.LUMEN8_AZURE_MODEL_VERSION)
   throw Error('Actual deployment model/version must match explicitly approved configuration');
@@ -59,16 +59,17 @@ export function interpret(response,c){
 }
 async function run(){
  const args=process.argv.slice(2);
- if(args.some(a=>!['--live','--all'].includes(a)&&!a.startsWith('--cases=')))throw Error('Use --cases=id,id or --all; add --live explicitly.');
+ if(args.some(a=>!['--live','--all','--allow-global-synthetic'].includes(a)&&!a.startsWith('--cases=')))throw Error('Use --cases=id,id or --all; add --live explicitly; --allow-global-synthetic is only for the approved synthetic benchmark.');
+ const allowGlobalSynthetic=args.includes('--allow-global-synthetic');
  const all=args.includes('--all'),chosenArg=args.find(a=>a.startsWith('--cases='));
  if(all&&chosenArg)throw Error('Choose either --all or --cases');
  const chosen=selectFixtures(all?cases.map(c=>c.id):chosenArg?chosenArg.slice(8).split(','):['ex1-b1','ex1-b2','ex1-b3']);
  const deployment=process.env.LUMEN8_AZURE_DEPLOYMENT||'lumi-coach-v1';
  if(!/^[a-zA-Z0-9_-]{1,64}$/.test(deployment))throw Error('Invalid deployment name');
  if(!args.includes('--live')){
-  console.log(JSON.stringify({mode:'dry-run',examProfile:examProfile.id,requiredDeployment:'UK regional Standard',count:chosen.length,maxOutputTokens:chosen.length*1100,fixtures:chosen.map(c=>c.id)},null,2));return;
+  console.log(JSON.stringify({mode:'dry-run',examProfile:examProfile.id,requiredDeployment:allowGlobalSynthetic?'UK resource Standard or GlobalStandard (synthetic only)':'UK regional Standard',count:chosen.length,maxOutputTokens:chosen.length*1100,fixtures:chosen.map(c=>c.id)},null,2));return;
  }
- const url=regionalDeployment(deployment);
+ const url=regionalDeployment(deployment,allowGlobalSynthetic);
  // Access token remains in process memory; never printed or written to disk.
  const token=execFileSync('az',['account','get-access-token','--resource','https://cognitiveservices.azure.com','--query','accessToken','-o','tsv'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
  if(!token)throw Error('No Entra token; authenticate in Azure Cloud Shell');
