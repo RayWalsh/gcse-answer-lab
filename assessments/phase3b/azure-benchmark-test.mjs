@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {selectFixtures,requestBody,azureUrl,interpret} from './azure-benchmark.mjs';
+const [c]=selectFixtures(['ex1-b1']);
+assert.throws(()=>selectFixtures(['invalid']));assert.throws(()=>selectFixtures(['ex1-b1','ex1-b1']));
+assert.throws(()=>azureUrl('https://evil.example/'));assert.throws(()=>azureUrl('https://test.openai.azure.com/path'));
+assert.equal(azureUrl('https://test.openai.azure.com/').pathname,'/openai/v1/chat/completions');
+const r=requestBody(c,'lumi-coach-v1');assert.equal(r.max_completion_tokens,1100);assert.equal(r.messages.length,2);
+assert(!('expected' in JSON.parse(r.messages[1].content)));assert(!('illustrative' in JSON.parse(r.messages[1].content)));
+const good={strength:'Specific plausible idea',evidenceQuote:'AI chatbot',focus:'development',action:'Connect to opportunity',question:'What new opportunity could this create?',change:'not_applicable'};
+assert(interpret({choices:[{finish_reason:'stop',message:{content:JSON.stringify(good)}}]},c).valid);
+assert(!interpret({choices:[{finish_reason:'stop',message:{content:JSON.stringify({...good,evidenceQuote:'invented'})}}]},c).valid);
+assert(!interpret({choices:[{finish_reason:'length',message:{content:JSON.stringify(good)}}]},c).valid);
+console.log('PASS Azure synthetic request, endpoint restrictions, schema validation and incomplete response checks (no network).');
