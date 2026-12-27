@@ -2,6 +2,7 @@
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {cases,coachInstruction,modelTask,validateResponse,focusList,examProfile} from './core.mjs';
+import {semanticProfile,semanticRequest,interpretSemantic} from './semantic-v3.mjs';
 
 export function selectFixtures(ids){
  const chosen=ids.map(id=>cases.find(c=>c.id===id));
@@ -74,15 +75,15 @@ export function interpret(response,c){
 }
 async function run(){
  const args=process.argv.slice(2);
- if(args.some(a=>!['--live','--all','--allow-global-synthetic','--allow-429-cooldown'].includes(a)&&!a.startsWith('--cases=')))throw Error('Use --cases=id,id or --all; add --live explicitly; --allow-global-synthetic is only for the approved synthetic benchmark.');
- const allowGlobalSynthetic=args.includes('--allow-global-synthetic');
+ if(args.some(a=>!['--live','--all','--allow-global-synthetic','--allow-429-cooldown','--semantic-v3'].includes(a)&&!a.startsWith('--cases=')))throw Error('Use --cases=id,id or --all; add --live explicitly; --allow-global-synthetic is only for the approved synthetic benchmark.');
+ const allowGlobalSynthetic=args.includes('--allow-global-synthetic'),semanticV3=args.includes('--semantic-v3');
  const all=args.includes('--all'),chosenArg=args.find(a=>a.startsWith('--cases='));
  if(all&&chosenArg)throw Error('Choose either --all or --cases');
  const chosen=selectFixtures(all?cases.map(c=>c.id):chosenArg?chosenArg.slice(8).split(','):['ex1-b1','ex1-b2','ex1-b3']);
  const deployment=process.env.LUMEN8_AZURE_DEPLOYMENT||'lumi-coach-v1';
  if(!/^[a-zA-Z0-9_-]{1,64}$/.test(deployment))throw Error('Invalid deployment name');
  if(!args.includes('--live')){
-  console.log(JSON.stringify({mode:'dry-run',examProfile:examProfile.id,requiredDeployment:allowGlobalSynthetic?'UK resource Standard or GlobalStandard (synthetic only)':'UK regional Standard',count:chosen.length,maxOutputTokens:chosen.length*1100,fixtures:chosen.map(c=>c.id)},null,2));return;
+  console.log(JSON.stringify({mode:'dry-run',examProfile:semanticV3?semanticProfile:examProfile.id,requiredDeployment:allowGlobalSynthetic?'UK resource Standard or GlobalStandard (synthetic only)':'UK regional Standard',count:chosen.length,maxOutputTokens:chosen.length*(semanticV3?1800:1100),fixtures:chosen.map(c=>c.id)},null,2));return;
  }
  const {url,rateLimits}=regionalDeployment(deployment,allowGlobalSynthetic);
  let paceMs=verifiedPace(rateLimits,process.env.LUMEN8_AZURE_PACE_MS);
@@ -94,7 +95,7 @@ async function run(){
  for(let i=0;i<chosen.length;i++){
   const c=chosen[i],start=Date.now();
   // One accepted response per fixture; optionally wait for a rejected 429 only.
-  const send=()=>fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(requestBody(c,deployment)),redirect:'error',signal:AbortSignal.timeout(90000)});
+  const send=()=>fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(semanticV3?semanticRequest(c,deployment):requestBody(c,deployment)),redirect:'error',signal:AbortSignal.timeout(90000)});
   let res=await send();
   if(res.status===429&&allowCooldown&&throttleCount<4){
    throttleCount++;const delay=retryDelayMs(res.headers);
@@ -102,7 +103,8 @@ async function run(){
    paceMs=Math.max(paceMs,12000);await new Promise(r=>setTimeout(r,delay));res=await send();
   }
   if(!res.ok)throw Error('Azure HTTP '+res.status+' on '+c.id+'; stopped');
-  const result=interpret(await res.json(),c);
+  const payload=await res.json();
+  const result=semanticV3?interpretSemantic(payload,c):interpret(payload,c);
   console.log(JSON.stringify({...result,latencyMs:Date.now()-start}));
   if(i+1<chosen.length)await new Promise(r=>setTimeout(r,paceMs));
  }
