@@ -28,7 +28,7 @@ identification, accessible learner journey. Thresholds are provisional; small
 sets and author labels cannot establish examiner-equivalent accuracy.
 Schema validation is mechanical only, not a guarantee of factual validity.
 
-## Azure proposal (not provisioned)
+## Azure architecture proposal (application gateway not provisioned)
 Keep GitHub Pages static. A separate authenticated Azure Function/App Service
 in Deep Blue calls an eligible Azure AI Foundry model deployment using managed
 identity and least-privilege RBAC; secrets never go to the browser/repository.
@@ -39,8 +39,10 @@ timeouts, model deployment/version pinned, strict server-side output validation,
 safe fallback and metrics without answer text. Data minimisation, region and
 deployment data processing geography, abuse-monitoring/retention, consent,
 parent-facing controls, authentication and deletion policy require review before
-real learner data is ever transmitted. No resources, costs, credentials or
-external processing authorised or incurred by this prototype.
+real learner data is ever transmitted. The static preview itself incurs no model requests; a separate authorised Azure synthetic pilot is documented in the roadmap. Real learner data is not authorised.
 
 ## Live synthetic benchmark runner
-Added `azure-benchmark.mjs` and `azure-benchmark-test.mjs`. Run `node assessments/phase3b/azure-benchmark-test.mjs` offline; default CLI invocation is a dry run of three fixtures. In an authenticated Azure Cloud Shell, use `LUMEN8_AZURE_ENDPOINT` (Azure OpenAI resource HTTPS origin) and `LUMEN8_AZURE_DEPLOYMENT` (deployment name). Run `node assessments/phase3b/azure-benchmark.mjs --live --cases=ex1-b1,ex1-b2,ex1-b3` for the three synthetic cases; `--all` represents 80 requests and requires deliberate live invocation. No arbitrary answer intake, no API keys or token output, no automatic retries. Responses are checked against a strict structured JSON schema, exact evidence quote, text length and revision-state contract, with rejected responses suppressed. Token totals and latency are reported; a mechanically valid response can still be educationally weak. Keep benchmark outputs synthetic and never store personal/learner data in this repository. The GlobalStandard deployment's processing is not UK-only and is authorised for synthetic testing only. Reassess region, data handling, costs, and permissions before any learner integration.
+Added `azure-benchmark.mjs` and `azure-benchmark-test.mjs`. Run `node assessments/phase3b/azure-benchmark-test.mjs` offline; default CLI invocation is a dry run of three fixtures. In an authenticated Azure Cloud Shell, explicitly configure `LUMEN8_AZURE_RESOURCE_GROUP`, `LUMEN8_AZURE_ACCOUNT`, `LUMEN8_AZURE_DEPLOYMENT`, `LUMEN8_AZURE_MODEL` and `LUMEN8_AZURE_MODEL_VERSION` for the approved deployment. The runner reads actual ARM account/deployment metadata and rejects anything except a succeeded UK South/UK West regional Standard deployment with Entra-only authentication and matching model version. The existing GlobalStandard deployment remains inactive for this benchmark. Availability, eligible quota, model-specific request compatibility and cost must be checked before resuming. A dry run with `--all` sends nothing; only after the regional gate and a three-case smoke pass should the bounded 80-case live run proceed. No arbitrary answer intake, no API keys, no retries, strictly validated structured output. Synthetic data only.
+
+## UK exam profile v2
+One approved curriculum profile: England Pearson Edexcel GCSE (9–1) Business 1BS0. [Specification](https://qualifications.pearson.com/content/dam/pdf/GCSE/Business/2017/specification-and-sample-assessments/gcse-business-spec-2017.pdf) and [current assessment support](https://qualifications.pearson.com/en/news-policy/subject-updates/business/gcse-business-assessment-support.html). The developer prompt limits assessment conventions to this specification, uses British English, recognises meaningful rather than superficial evidence, avoids over-coaching and accepts sufficient answers. Global business scenarios remain appropriate if relevant to the question. Future school/subject/cohort mapping must be independently verified and select a versioned profile, never guessed by the model. School identity is not included in model requests. Unknown profile IDs fail closed. This is prompt grounding, not model retraining; the prompt has not yet been evaluated live.
