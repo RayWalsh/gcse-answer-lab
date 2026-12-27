@@ -71,3 +71,7 @@ Integration checkpoint: once navigation preview is accepted and Phase 3B has ind
 Learner can always answer: where am I, what is next, how do I return to a question, and is my work safe? Previous questions open previous work by default; still four homes; switching topics and using Back never loses or silently changes work. Measurable acceptance: retrieval in 2–3 taps from Journey, clear one-primary-action hierarchy, accessible touch/keyboard/VoiceOver, immediate interaction acknowledgment (aim <100 ms, feedback within 400 ms where feasible), safe reduced motion, all regressions pass, owner iPhone sign-off and separate production approval.
 
 **Next action:** begin UX-1 in isolated preview lane, with the design system as reference. No live app or Azure changes have been made by this planning decision.
+
+## UX-1 development checkpoint — 27 December 2026
+
+Implemented the isolated candidate and scripted regression; see [test report](LUMEN8_UX1_TEST_REPORT.md) and roadmap. Core navigation and exact review/resume behaviour pass synthetic VM checks, but physical Safari, real browser history/scroll/focus/accessibility, filter interaction and production compatibility are not signed off. Earlier steps are intentionally read-only to protect downstream coaching. Preview artifact is ready in the branch; shared Pages publication blocked pending specifically scoped owner approval; separate private hosting source preparation unsuccessful. No release or Phase 3B change.
