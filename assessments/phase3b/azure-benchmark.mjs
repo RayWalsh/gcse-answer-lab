@@ -1,7 +1,7 @@
 // Synthetic-only Azure OpenAI benchmark. No learner input, no persistent credentials.
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {cases,coachInstruction,modelTask,validateResponse,focusList} from './core.mjs';
+import {cases,coachInstruction,modelTask,validateResponse,focusList,examProfile} from './core.mjs';
 
 export function selectFixtures(ids){
  const chosen=ids.map(id=>cases.find(c=>c.id===id));
@@ -18,6 +18,31 @@ export function azureUrl(endpoint){
  const u=new URL(endpoint);
  if(u.protocol!=='https:'||!/^[-a-z0-9]+\.openai\.azure\.com$/i.test(u.host)||u.username||u.password||u.search||u.hash||u.pathname!=='/')throw Error('Expected an HTTPS Azure OpenAI resource origin only');
  return new URL('/openai/v1/chat/completions',u);
+}
+// Check actual ARM metadata, not a caller-provided region label or endpoint.
+export function verifiedRegionalUrl(account,deployment){
+ const location=String(account?.location||'').toLowerCase().replace(/\s/g,'');
+ if(!['uksouth','ukwest'].includes(location)||deployment?.sku?.name!=='Standard')
+  throw Error('UK regional Standard deployment required; Global/Data Zone/unknown deployments are blocked');
+ if(account?.kind!=='OpenAI'||account?.properties?.disableLocalAuth!==true||deployment?.properties?.provisioningState!=='Succeeded')
+  throw Error('Expected a provisioned Azure OpenAI resource with Entra-only authentication');
+ if(!deployment?.properties?.model?.version)throw Error('Model version must be verified');
+ return azureUrl(account.properties.endpoint);
+}
+function armJson(args){
+ return JSON.parse(execFileSync('az',[...args,'--output','json','--only-show-errors'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}));
+}
+function regionalDeployment(name){
+ const group=process.env.LUMEN8_AZURE_RESOURCE_GROUP,account=process.env.LUMEN8_AZURE_ACCOUNT;
+ if(!group||!account)throw Error('Set resource group and account for UK regional deployment verification');
+ const args=['--resource-group',group,'--name',account];
+ const resource=armJson(['cognitiveservices','account','show',...args]);
+ const deployment=armJson(['cognitiveservices','account','deployment','show',...args,'--deployment-name',name]);
+ const url=verifiedRegionalUrl(resource,deployment);
+ const model=deployment.properties.model;
+ if(!process.env.LUMEN8_AZURE_MODEL||!process.env.LUMEN8_AZURE_MODEL_VERSION||model.name!==process.env.LUMEN8_AZURE_MODEL||model.version!==process.env.LUMEN8_AZURE_MODEL_VERSION)
+  throw Error('Actual deployment model/version must match explicitly approved configuration');
+ return url;
 }
 export function interpret(response,c){
  const choice=response.choices?.[0],usage=response.usage||{};
@@ -41,9 +66,9 @@ async function run(){
  const deployment=process.env.LUMEN8_AZURE_DEPLOYMENT||'lumi-coach-v1';
  if(!/^[a-zA-Z0-9_-]{1,64}$/.test(deployment))throw Error('Invalid deployment name');
  if(!args.includes('--live')){
-  console.log(JSON.stringify({mode:'dry-run',count:chosen.length,maxOutputTokens:chosen.length*1100,fixtures:chosen.map(c=>c.id)},null,2));return;
+  console.log(JSON.stringify({mode:'dry-run',examProfile:examProfile.id,requiredDeployment:'UK regional Standard',count:chosen.length,maxOutputTokens:chosen.length*1100,fixtures:chosen.map(c=>c.id)},null,2));return;
  }
- const url=azureUrl(process.env.LUMEN8_AZURE_ENDPOINT||'');
+ const url=regionalDeployment(deployment);
  // Access token remains in process memory; never printed or written to disk.
  const token=execFileSync('az',['account','get-access-token','--resource','https://cognitiveservices.azure.com','--query','accessToken','-o','tsv'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
  if(!token)throw Error('No Entra token; authenticate in Azure Cloud Shell');
