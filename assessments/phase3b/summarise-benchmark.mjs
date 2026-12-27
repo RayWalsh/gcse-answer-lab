@@ -21,6 +21,11 @@ const stats=rows=>{
  regressionCorrect:regress.filter(({row})=>row.feedback.change==='regressed').length,regressionLabelled:regress.length, improvementCorrect:improve.filter(({row})=>row.feedback.change==='improved').length,improvementLabelled:improve.length,
  nullEvidence:valid.filter(({row})=>row.feedback.evidenceQuote===null).length};
 };
+const accepted=records.filter(r=>r.valid);
+const studentText=r=>r.feedback.action+' '+r.feedback.question;
+const examples=r=>/for example|e\.g\.|\(eg\b|\(e\.g\b/i.test(studentText(r));
+const quantification=r=>/how many|by how many|quantify|estimate how much/i.test(studentText(r));
+const lengths=accepted.map(r=>r.feedback.action.length+r.feedback.question.length);
 const sums=key=>records.reduce((n,r)=>n+(r.usage?.[key]||0),0);
 const latency=records.map(r=>r.latencyMs).filter(Number.isFinite).sort((a,b)=>a-b);
 console.log(JSON.stringify({
@@ -29,6 +34,8 @@ console.log(JSON.stringify({
  splits:Object.fromEntries(['development','reserved'].map(s=>[s,stats(pair.filter(({c})=>c.split===s))])),
  invalid:pair.filter(({row})=>!row.valid).map(({c,row})=>({id:c.id,diagnostic:row.diagnostic})),
  focusMismatches:pair.filter(({c,row})=>row.valid&&row.feedback.focus!==c.expected.focus).map(({c,row})=>({id:c.id,expected:c.expected.focus,actual:row.feedback.focus})),
+ lexicalReviewFlags:{explicitExampleCue:accepted.filter(examples).length,quantificationCue:accepted.filter(quantification).length,averageActionQuestionChars:lengths.length?Math.round(lengths.reduce((a,b)=>a+b,0)/lengths.length):null,maxActionQuestionChars:lengths.length?Math.max(...lengths):null},
+ caseSummary:pair.map(({c,row})=>({id:c.id,format:c.question.type,category:c.category,expectedFocus:c.expected.focus,actualFocus:row.feedback?.focus??null,change:row.feedback?.change??null,valid:row.valid,exampleCue:row.valid&&examples(row),quantificationCue:row.valid&&quantification(row)})),
  tokens:{input:sums('input'),output:sums('output'),total:sums('total')},latencyMs:{min:latency[0]??null,median:latency[Math.floor(latency.length/2)]??null,max:latency.at(-1)??null},
  models:[...new Set(records.map(r=>r.model))]
 },null,2));
