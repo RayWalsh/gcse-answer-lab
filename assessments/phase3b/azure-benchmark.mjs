@@ -51,6 +51,14 @@ export function verifiedPace(rateLimits,requested){
  if(ms<18000&&(!rateLimits.some(r=>r.key==='token'&&r.renewalPeriod===60&&r.count>=100000)||!rateLimits.some(r=>r.key==='request'&&r.renewalPeriod===60&&r.count>=100)))throw Error('Faster benchmark requires verified 100k TPM / 100 RPM capacity');
  return ms;
 }
+export function retryDelayMs(headers,now=Date.now()){
+ const ms=[headers.get('retry-after-ms'),headers.get('x-ms-retry-after-ms')].filter(v=>v!==null).map(Number).filter(Number.isFinite);
+ const raw=headers.get('retry-after');
+ if(raw!==null){const n=Number(raw);if(Number.isFinite(n))ms.push(n*1000);else if(Number.isFinite(Date.parse(raw)))ms.push(Date.parse(raw)-now);}
+ const delay=Math.max(65000,...ms);
+ if(delay>180000)throw Error('Service requested cooldown beyond pilot limit; stop and resume later');
+ return delay;
+}
 export function interpret(response,c){
  const choice=response.choices?.[0],usage=response.usage||{};
  let feedback=null,diagnostic='incomplete';
@@ -66,7 +74,7 @@ export function interpret(response,c){
 }
 async function run(){
  const args=process.argv.slice(2);
- if(args.some(a=>!['--live','--all','--allow-global-synthetic'].includes(a)&&!a.startsWith('--cases=')))throw Error('Use --cases=id,id or --all; add --live explicitly; --allow-global-synthetic is only for the approved synthetic benchmark.');
+ if(args.some(a=>!['--live','--all','--allow-global-synthetic','--allow-429-cooldown'].includes(a)&&!a.startsWith('--cases=')))throw Error('Use --cases=id,id or --all; add --live explicitly; --allow-global-synthetic is only for the approved synthetic benchmark.');
  const allowGlobalSynthetic=args.includes('--allow-global-synthetic');
  const all=args.includes('--all'),chosenArg=args.find(a=>a.startsWith('--cases='));
  if(all&&chosenArg)throw Error('Choose either --all or --cases');
@@ -77,15 +85,23 @@ async function run(){
   console.log(JSON.stringify({mode:'dry-run',examProfile:examProfile.id,requiredDeployment:allowGlobalSynthetic?'UK resource Standard or GlobalStandard (synthetic only)':'UK regional Standard',count:chosen.length,maxOutputTokens:chosen.length*1100,fixtures:chosen.map(c=>c.id)},null,2));return;
  }
  const {url,rateLimits}=regionalDeployment(deployment,allowGlobalSynthetic);
- const paceMs=verifiedPace(rateLimits,process.env.LUMEN8_AZURE_PACE_MS);
+ let paceMs=verifiedPace(rateLimits,process.env.LUMEN8_AZURE_PACE_MS);
+ const allowCooldown=args.includes('--allow-429-cooldown');
+ let throttleCount=0;
  // Access token remains in process memory; never printed or written to disk.
  const token=execFileSync('az',['account','get-access-token','--resource','https://cognitiveservices.azure.com','--query','accessToken','-o','tsv'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
  if(!token)throw Error('No Entra token; authenticate in Azure Cloud Shell');
  for(let i=0;i<chosen.length;i++){
   const c=chosen[i],start=Date.now();
-  // One request per fixture, no retry, timeout and completion-token ceiling.
-  const res=await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(requestBody(c,deployment)),redirect:'error',signal:AbortSignal.timeout(90000)});
-  if(!res.ok)throw Error('Azure HTTP '+res.status+' on '+c.id+'; stopped without retry');
+  // One accepted response per fixture; optionally wait for a rejected 429 only.
+  const send=()=>fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(requestBody(c,deployment)),redirect:'error',signal:AbortSignal.timeout(90000)});
+  let res=await send();
+  if(res.status===429&&allowCooldown&&throttleCount<4){
+   throttleCount++;const delay=retryDelayMs(res.headers);
+   await res.body?.cancel();console.error('429 cooldown '+delay+' ms on '+c.id+'; one retry only');
+   paceMs=Math.max(paceMs,12000);await new Promise(r=>setTimeout(r,delay));res=await send();
+  }
+  if(!res.ok)throw Error('Azure HTTP '+res.status+' on '+c.id+'; stopped');
   const result=interpret(await res.json(),c);
   console.log(JSON.stringify({...result,latencyMs:Date.now()-start}));
   if(i+1<chosen.length)await new Promise(r=>setTimeout(r,paceMs));
