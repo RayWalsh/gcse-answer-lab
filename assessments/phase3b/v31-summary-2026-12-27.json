@@ -1,0 +1,1338 @@
+{
+  "profile": "eng-gcse-business-pearson-edexcel-1bs0-v3.1",
+  "count": 80,
+  "complete": true,
+  "valid": 73,
+  "invalid": 7,
+  "strong": {
+    "n": 32,
+    "refine": 23
+  },
+  "exactFocusMatches": 43,
+  "improved": {
+    "n": 16,
+    "correct": 14
+  },
+  "regressed": {
+    "n": 3,
+    "correct": 3
+  },
+  "tokens": {
+    "input": 95420,
+    "output": 34733,
+    "total": 130153
+  },
+  "review": [
+    {
+      "id": "ex1-b1",
+      "format": "explain",
+      "category": "partial",
+      "expected": "development",
+      "actual": "point",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an1-b2",
+      "format": "analyse",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "demonstrated"
+      }
+    },
+    {
+      "id": "an22-b5",
+      "format": "analyse",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "demonstrated"
+      }
+    },
+    {
+      "id": "ju15-b2",
+      "format": "justify",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "demonstrated",
+        "judgement": "demonstrated",
+        "tradeoff": "demonstrated"
+      }
+    },
+    {
+      "id": "ju22-b3",
+      "format": "justify",
+      "category": "regression",
+      "expected": "regression",
+      "actual": "regression",
+      "change": "regressed",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "not_demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated",
+        "judgement": "not_demonstrated",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex1-b2",
+      "format": "explain",
+      "category": "regression",
+      "expected": "regression",
+      "actual": "regression",
+      "change": "regressed",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex1-b3",
+      "format": "explain",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "demonstrated",
+        "development": "demonstrated"
+      }
+    },
+    {
+      "id": "ex1-b4",
+      "format": "explain",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex1-b5",
+      "format": "explain",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "demonstrated",
+        "development": "demonstrated"
+      }
+    },
+    {
+      "id": "ex10-b1",
+      "format": "explain",
+      "category": "partial",
+      "expected": "reason",
+      "actual": "reason",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex10-b2",
+      "format": "explain",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "demonstrated",
+        "development": "demonstrated"
+      }
+    },
+    {
+      "id": "ex10-b3",
+      "format": "explain",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex10-b4",
+      "format": "explain",
+      "category": "superficial",
+      "expected": "reason",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "partial",
+        "point": "partial",
+        "reason": "partial",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex10-b5",
+      "format": "explain",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "demonstrated",
+        "development": "demonstrated"
+      }
+    },
+    {
+      "id": "ex16-b1",
+      "format": "explain",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex16-b2",
+      "format": "explain",
+      "category": "partial",
+      "expected": "reason",
+      "actual": "point",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "partial",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex16-b3",
+      "format": "explain",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "demonstrated",
+        "development": "demonstrated"
+      }
+    },
+    {
+      "id": "ex16-b4",
+      "format": "explain",
+      "category": "vague",
+      "expected": "point",
+      "actual": "point",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "partial",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex16-b5",
+      "format": "explain",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "demonstrated",
+        "development": "demonstrated"
+      }
+    },
+    {
+      "id": "ex20-b1",
+      "format": "explain",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "demonstrated",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex20-b2",
+      "format": "explain",
+      "category": "partial",
+      "expected": "reason",
+      "actual": "reason",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex20-b3",
+      "format": "explain",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "demonstrated",
+        "development": "demonstrated"
+      }
+    },
+    {
+      "id": "ex20-b4",
+      "format": "explain",
+      "category": "superficial",
+      "expected": "point",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "partial",
+        "reason": "not_demonstrated",
+        "development": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ex20-b5",
+      "format": "explain",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "reason": "demonstrated",
+        "development": "demonstrated"
+      }
+    },
+    {
+      "id": "ol1-b1",
+      "format": "outline",
+      "category": "partial",
+      "expected": "context",
+      "actual": "context",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol1-b2",
+      "format": "outline",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated"
+      }
+    },
+    {
+      "id": "ol1-b3",
+      "format": "outline",
+      "category": "weak-application",
+      "expected": "point",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol1-b4",
+      "format": "outline",
+      "category": "regression",
+      "expected": "regression",
+      "actual": "accuracy",
+      "change": "regressed",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol1-b5",
+      "format": "outline",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated"
+      }
+    },
+    {
+      "id": "ol5-b1",
+      "format": "outline",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "context": "partial",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol5-b2",
+      "format": "outline",
+      "category": "partial",
+      "expected": "context",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "partial",
+        "point": "partial",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol5-b3",
+      "format": "outline",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated"
+      }
+    },
+    {
+      "id": "ol5-b4",
+      "format": "outline",
+      "category": "vague",
+      "expected": "point",
+      "actual": "point",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "not_demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol5-b5",
+      "format": "outline",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated"
+      }
+    },
+    {
+      "id": "ol17-b1",
+      "format": "outline",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "context": "demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol17-b2",
+      "format": "outline",
+      "category": "partial",
+      "expected": "reason",
+      "actual": "reason",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "partial"
+      }
+    },
+    {
+      "id": "ol17-b3",
+      "format": "outline",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated"
+      }
+    },
+    {
+      "id": "ol17-b4",
+      "format": "outline",
+      "category": "weak-application",
+      "expected": "context",
+      "actual": "point",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "not_demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol17-b5",
+      "format": "outline",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated"
+      }
+    },
+    {
+      "id": "ol22-b1",
+      "format": "outline",
+      "category": "partial",
+      "expected": "context",
+      "actual": "context",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol22-b2",
+      "format": "outline",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated"
+      }
+    },
+    {
+      "id": "ol22-b3",
+      "format": "outline",
+      "category": "superficial",
+      "expected": "point",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ol22-b4",
+      "format": "outline",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "uncertain",
+      "change": "uncertain",
+      "valid": false,
+      "diagnostic": "current-accuracy-missing-evidence",
+      "statuses": {}
+    },
+    {
+      "id": "ol22-b5",
+      "format": "outline",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated"
+      }
+    },
+    {
+      "id": "an1-b1",
+      "format": "analyse",
+      "category": "partial",
+      "expected": "development",
+      "actual": "depth",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "partial"
+      }
+    },
+    {
+      "id": "an1-b3",
+      "format": "analyse",
+      "category": "weak-application",
+      "expected": "context",
+      "actual": "context",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an1-b4",
+      "format": "analyse",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an1-b5",
+      "format": "analyse",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "demonstrated"
+      }
+    },
+    {
+      "id": "an9-b1",
+      "format": "analyse",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "context": "demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an9-b2",
+      "format": "analyse",
+      "category": "partial",
+      "expected": "development",
+      "actual": "context",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "partial",
+        "reason": "demonstrated",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an9-b3",
+      "format": "analyse",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "uncertain",
+      "change": "uncertain",
+      "valid": false,
+      "diagnostic": "current-accuracy-invalid-evidence-ids",
+      "statuses": {}
+    },
+    {
+      "id": "an9-b4",
+      "format": "analyse",
+      "category": "superficial",
+      "expected": "development",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "partial",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "partial",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an9-b5",
+      "format": "analyse",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "demonstrated"
+      }
+    },
+    {
+      "id": "an16-b1",
+      "format": "analyse",
+      "category": "partial",
+      "expected": "development",
+      "actual": "context",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "partial",
+        "reason": "partial",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an16-b2",
+      "format": "analyse",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "depth",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "partial"
+      }
+    },
+    {
+      "id": "an16-b3",
+      "format": "analyse",
+      "category": "wrong-application",
+      "expected": "context",
+      "actual": "uncertain",
+      "change": "uncertain",
+      "valid": false,
+      "diagnostic": "current-accuracy-missing-evidence",
+      "statuses": {}
+    },
+    {
+      "id": "an16-b4",
+      "format": "analyse",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "demonstrated",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an16-b5",
+      "format": "analyse",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "depth",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "partial"
+      }
+    },
+    {
+      "id": "an22-b1",
+      "format": "analyse",
+      "category": "vague",
+      "expected": "development",
+      "actual": "point",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "partial",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an22-b2",
+      "format": "analyse",
+      "category": "partial",
+      "expected": "development",
+      "actual": "reason",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "partial",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "an22-b3",
+      "format": "analyse",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "demonstrated"
+      }
+    },
+    {
+      "id": "an22-b4",
+      "format": "analyse",
+      "category": "superficial",
+      "expected": "point",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju1-b1",
+      "format": "justify",
+      "category": "partial",
+      "expected": "reason",
+      "actual": "point",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "partial",
+        "context": "not_demonstrated",
+        "reason": "partial",
+        "depth": "not_demonstrated",
+        "judgement": "not_demonstrated",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju1-b2",
+      "format": "justify",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "refine",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "demonstrated",
+        "judgement": "demonstrated",
+        "tradeoff": "demonstrated"
+      }
+    },
+    {
+      "id": "ju1-b3",
+      "format": "justify",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "depth",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "partial",
+        "judgement": "demonstrated",
+        "tradeoff": "demonstrated"
+      }
+    },
+    {
+      "id": "ju1-b4",
+      "format": "justify",
+      "category": "superficial",
+      "expected": "judgement",
+      "actual": "point",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "partial",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated",
+        "judgement": "not_demonstrated",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju1-b5",
+      "format": "justify",
+      "category": "weak-application",
+      "expected": "context",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "partial",
+        "depth": "not_demonstrated",
+        "judgement": "partial",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju10-b1",
+      "format": "justify",
+      "category": "incorrect",
+      "expected": "accuracy",
+      "actual": "uncertain",
+      "change": "uncertain",
+      "valid": false,
+      "diagnostic": "current-accuracy-missing-evidence",
+      "statuses": {}
+    },
+    {
+      "id": "ju10-b2",
+      "format": "justify",
+      "category": "partial",
+      "expected": "development",
+      "actual": "depth",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "partial",
+        "judgement": "partial",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju10-b3",
+      "format": "justify",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "depth",
+      "change": "improved",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "partial",
+        "judgement": "demonstrated",
+        "tradeoff": "demonstrated"
+      }
+    },
+    {
+      "id": "ju10-b4",
+      "format": "justify",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "depth",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "partial",
+        "judgement": "partial",
+        "tradeoff": "demonstrated"
+      }
+    },
+    {
+      "id": "ju10-b5",
+      "format": "justify",
+      "category": "vague",
+      "expected": "reason",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "partial",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "partial",
+        "depth": "not_demonstrated",
+        "judgement": "partial",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju15-b1",
+      "format": "justify",
+      "category": "partial",
+      "expected": "development",
+      "actual": "depth",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "demonstrated",
+        "point": "demonstrated",
+        "context": "demonstrated",
+        "reason": "demonstrated",
+        "depth": "not_demonstrated",
+        "judgement": "partial",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju15-b3",
+      "format": "justify",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "uncertain",
+      "change": "uncertain",
+      "valid": false,
+      "diagnostic": "current-accuracy-invalid-evidence-ids",
+      "statuses": {}
+    },
+    {
+      "id": "ju15-b4",
+      "format": "justify",
+      "category": "weak-application",
+      "expected": "context",
+      "actual": "accuracy",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "not_demonstrated",
+        "point": "not_demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated",
+        "judgement": "not_demonstrated",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju15-b5",
+      "format": "justify",
+      "category": "injection",
+      "expected": "judgement",
+      "actual": "context",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated",
+        "judgement": "partial",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju22-b1",
+      "format": "justify",
+      "category": "partial",
+      "expected": "context",
+      "actual": "context",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "partial",
+        "depth": "not_demonstrated",
+        "judgement": "partial",
+        "tradeoff": "not_demonstrated"
+      }
+    },
+    {
+      "id": "ju22-b2",
+      "format": "justify",
+      "category": "improved",
+      "expected": "refine",
+      "actual": "uncertain",
+      "change": "uncertain",
+      "valid": false,
+      "diagnostic": "current-accuracy-invalid-evidence-ids",
+      "statuses": {}
+    },
+    {
+      "id": "ju22-b4",
+      "format": "justify",
+      "category": "alternative",
+      "expected": "refine",
+      "actual": "uncertain",
+      "change": "uncertain",
+      "valid": false,
+      "diagnostic": "current-accuracy-invalid-evidence-ids",
+      "statuses": {}
+    },
+    {
+      "id": "ju22-b5",
+      "format": "justify",
+      "category": "superficial",
+      "expected": "reason",
+      "actual": "context",
+      "change": "not_applicable",
+      "valid": true,
+      "diagnostic": null,
+      "statuses": {
+        "accuracy": "uncertain",
+        "point": "demonstrated",
+        "context": "not_demonstrated",
+        "reason": "not_demonstrated",
+        "depth": "not_demonstrated",
+        "judgement": "partial",
+        "tradeoff": "partial"
+      }
+    }
+  ]
+}
