@@ -38,6 +38,17 @@ All 52 accepted responses passed structural validation; 17 exact focus matches; 
 
 Descriptive lexical check on first 43 accepted results: 24 contain explicit example cues in action/question (e.g. or for example), 4 contain quantification request wording; mean combined action/question length 244 characters, maximum 351. These are wording flags for review, not automatic evidence of educational failure.
 
+## Further representative findings from Analyse and Justify responses
+
+| Fixture | Observation | Why this matters |
+|---|---|---|
+| an22-b3 | A developed contextual chain on cheaper rival lunches, revenue, fixed costs and fast-service differentiation was acknowledged, then the coach asked how many office workers visit and their price sensitivity. | The case does not provide these figures, and a strong answer should not be penalised for not inventing them. |
+| an22-b5 | A valid alternative chain concerning menu expansion, sales, ingredient costs and slower service was recognised, but coaching moved to how the business could adapt its kitchen and measure the effect. | This changes a six-mark analysis into an operational recommendation; a brief refinement check would be better. |
+| ju1-b2 / b3 | Both supported conditional recommendations were accepted as relevant, but the model requested current appointments and repair-capacity figures that were absent. | Distinguish an appropriate conditional judgement from unsupported speculation; both options may be defensible. |
+| ju1-b4 | Recognised an attempted choice but asked for comparisons and numerical estimates of costs and repairs. | Too many improvements at once, and data not given. |
+| ju15-b2 | Revised a one-sentence tasting point into a developed contextual chain, included time and sample limitations, and justified the choice conditionally against a questionnaire. Model classified change as `mixed` rather than `improved`, requiring a balanced evaluation of the other option. | The learner has made a clear improvement; 1BS0 Justify does not mandate evaluating both options. |
+| ju15-b3 | Recognised a valid alternate questionnaire decision, conditional judgement and trade-off, then asked for a specific numerical trigger threshold not in the case. | Do not invent numeric thresholds or demand additional justification when answer is already developed. |
+
 ## Recommended next design (proposal only)
 
 Do not deploy this prompt directly to learners. Split the semantic assessment from student-facing coaching. Use the 82 authored question rubrics and exam profile to provide criteria IDs and question demands; require evidence for each assessed requirement and explicit states `demonstrated / partial / not demonstrated / uncertain`. Do not use indicative answer wording as mandatory. Let the semantic layer choose a single missing link or accept sufficient responses. Select a pre-approved local coaching question for that focus and demand rather than free-form action text; show earned strength only when it is genuinely supported. If uncertain, use neutral self-review. Allow progressive hints only at the learner's request. Preserve independent write, revise, compare and model-last flow. Validate the revised design against educator-reviewed, unseen examples, including correct alternative answer paths, before seeking separate consent for any real learner data.
