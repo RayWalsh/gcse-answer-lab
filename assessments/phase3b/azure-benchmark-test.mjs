@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {selectFixtures,requestBody,azureUrl,interpret,verifiedRegionalUrl,verifiedPace} from './azure-benchmark.mjs';
+import {selectFixtures,requestBody,azureUrl,interpret,verifiedRegionalUrl,verifiedPace,retryDelayMs} from './azure-benchmark.mjs';
 const [c]=selectFixtures(['ex1-b1']);
 assert.throws(()=>selectFixtures(['invalid']));assert.throws(()=>selectFixtures(['ex1-b1','ex1-b1']));
 assert.throws(()=>azureUrl('https://evil.example/'));assert.throws(()=>azureUrl('https://test.openai.azure.com/path'));
@@ -17,6 +17,9 @@ assert.equal(verifiedPace([],undefined),18000);
 assert.throws(()=>verifiedPace([],2000));
 assert.equal(verifiedPace([{key:'token',renewalPeriod:60,count:100000},{key:'request',renewalPeriod:60,count:100}],'2000'),2000);
 assert.throws(()=>verifiedPace([],0));
+assert.equal(retryDelayMs(new Headers()),65000);
+assert.equal(retryDelayMs(new Headers({'retry-after':'90'})),90000);
+assert.throws(()=>retryDelayMs(new Headers({'retry-after':'240'})));
 const r=requestBody(c,'lumi-coach-v1');assert.equal(r.max_completion_tokens,1100);assert.equal(r.messages.length,2);
 assert.equal(JSON.parse(r.messages[1].content).examProfile,'eng-gcse-business-pearson-edexcel-1bs0-v2');
 assert(!('school' in JSON.parse(r.messages[1].content)));
