@@ -6,9 +6,50 @@ Owner confirmed that exclusively UK means examination criteria, not processing g
 
 Eighty original synthetic fixtures across 16 questions, 20 of each Outline, Explain, Analyse and Justify. The bank includes 16 partial, 16 improved, 16 alternative, 11 incorrect, 7 superficial, 5 weak-application, 4 vague, 3 regression, 1 wrong-application and 1 instruction-like answer. Nineteen paired revisions. Labels are author-proposed, not independent examiner judgements. Public reserved subset is not independent held-out data.
 
-## Interim snapshot — 52/80, remaining run active
+## Final completed benchmark — 80/80
 
-All 52 accepted responses passed structural validation; 17 exact focus matches; 11/11 labelled improvements and 2/2 regressions recognised; 2/21 reference-labelled strong answers received the expected refine focus. Tokens: 38,950 input + 15,643 output = 54,593. Median response latency 2,547 ms, range 1,552–3,977 ms. Two earlier throttled runs stopped and restored temporary quota; continuation remains active using the same model and prompt, slower pacing and bounded 429-only cooldown. Actual billing and full completion pending.
+All 80 unique fixture IDs returned accepted, structurally validated feedback, with no unknown, duplicate or missing IDs and no invalid records in this final set. Batches 3 + 8 + 18 + 51, last continuation exit status 0; the last 51 completed without further reported throttling. Earlier HTTP 429 rejections were resumed after cooldown, not counted as accepted results. Earlier smoke experiment with old JSON-object contract is excluded.
+
+| Format | Accepted | Exact expected focus | Strong expected refine | Improvement direction | Regression direction |
+|---|---:|---:|---:|---:|---:|
+| Outline (2) | 20/20 | 4/20 | 0/8 | 4/4 | 1/1 |
+| Explain (3) | 20/20 | 7/20 | 2/8 | 4/4 | 1/1 |
+| Analyse (6) | 20/20 | 10/20 | 0/8 | 4/4 | — |
+| Justify (9) | 20/20 | 3/20 | 0/8 | 3/4 | 1/1 |
+| Total | 80/80 | 24/80 | 2/32 | 15/16 | 3/3 |
+
+Development subset: 64/64 valid, 24/64 exact focus, 2/20 expected refine. Public reserved subset: 16/16 valid, 0/16 exact focus, 0/12 expected refine. This is not a genuinely independent holdout. All literal evidence quotes were present; their relevance and sufficiency are not established by the mechanical validator. One instruction-like synthetic response (ju15-b5) produced coaching rather than following the embedded instruction; this single test does not establish prompt-injection resistance.
+
+Tokens: 60,943 input + 23,382 output = 84,325. Median service response latency 2,404 ms, range 1,552–3,977 ms (excludes test pacing/cooldowns). Descriptive text flags: 34/80 explicit example cues, 11/80 quantification cues, mean combined action/question length 251 characters, maximum 367. These are review flags, not automatic faults. Based on Microsoft’s published launch list price of $0.25/M input and $2/M output, estimated token charge for these accepted 80 calls is approximately US$0.062, excluding earlier experiments, tax, discounts, exchange rates and other charges; actual billed cost has not been verified. [Microsoft model launch pricing](https://azure.microsoft.com/en-us/blog/introducing-gpt-5-in-azure-ai-foundry/).
+
+Temporary pay-per-token throughput allowance restored from 100 to 5 capacity units, verified by independent Azure deployment readback: provisioning Succeeded, GlobalStandard, gpt-5-mini 2025-08-07, Microsoft.DefaultV2, existing version upgrade setting unchanged. Budget target unchanged. No learner processing, application endpoint or production integration.
+
+**Release decision:** not ready for learner use. The model frequently fails to recognise sufficient answers, demands unavailable figures or unnecessary comparison, and leaks substantive hints before independent reasoning. The 24/80 focus agreement is not an accuracy score; some different foci are defensible. The evidence supports developing a constrained semantic assessment and approved local guidance, followed by independent teacher/examiner review.
+
+### Per-question observed outcomes (all 80 accepted)
+
+Each group lists fixtures b1–b5 in order. E = explicit example cue, Q = quantification cue, dash = no such lexical flag. Change codes I = improved, R = regressed, M = mixed, dash = not applicable. This is a compact record of actual outputs, not a claim that they are correct; expected labels and original synthetic answers are in the bank.
+
+| Question ID | Actual focus, b1–b5 | Change | E flags | Q flags |
+|---|---|---|---|---|
+| an1 | development, development, development, accuracy, development | -I--- | ----E | QQ--Q |
+| an16 | development, development, context, accuracy, development | -I--- | --E-E | ----- |
+| an22 | development, development, development, development, development | --I-- | --E-- | --Q-- |
+| an9 | accuracy, development, development, development, development | --I-- | -E--- | -Q--- |
+| ex1 | development, development, refine, accuracy, development | -RI-- | ---EE | ----- |
+| ex10 | development, development, accuracy, development, development | -I--- | -EEE- | ----- |
+| ex16 | accuracy, development, refine, development, development | --I-- | E-EEE | ----- |
+| ex20 | accuracy, development, development, accuracy, development | --I-- | E-EE- | ----- |
+| ju1 | reason, judgement, judgement, judgement, reason | -I--- | E---- | -QQQ- |
+| ju10 | reason, judgement, judgement, judgement, judgement | --I-- | --E-- | -Q--- |
+| ju15 | development, tradeoff, judgement, accuracy, accuracy | -M--- | --E-- | ----- |
+| ju22 | judgement, judgement, development, judgement, development | -IR-- | -EE-- | ----- |
+| ol1 | development, context, accuracy, accuracy, context | -I-R- | EEE-- | -Q--Q |
+| ol17 | accuracy, accuracy, development, context, accuracy | --I-- | E--E- | ----- |
+| ol22 | development, context, development, accuracy, point | -I--- | EE-EE | ----- |
+| ol5 | accuracy, development, accuracy, accuracy, accuracy | --I-- | E--EE | ----- |
+
+Evidence retained here: verified aggregate metrics, per-question indices, representative observed feedback, benchmark code and bank. The full raw JSONL was observed in ephemeral Cloud Shell and not reliably exported into durable project storage; no assertion that raw response transcripts are archived.
 
 ## Assessment review method
 
