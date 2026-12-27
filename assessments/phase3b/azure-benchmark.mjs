@@ -42,7 +42,14 @@ function regionalDeployment(name,allowGlobalSynthetic){
  const model=deployment.properties.model;
  if(!process.env.LUMEN8_AZURE_MODEL||!process.env.LUMEN8_AZURE_MODEL_VERSION||model.name!==process.env.LUMEN8_AZURE_MODEL||model.version!==process.env.LUMEN8_AZURE_MODEL_VERSION)
   throw Error('Actual deployment model/version must match explicitly approved configuration');
- return url;
+ return {url,rateLimits:deployment.properties.rateLimits||[]};
+}
+export function verifiedPace(rateLimits,requested){
+ if(requested===undefined)return 18000;
+ const ms=Number(requested);
+ if(!Number.isInteger(ms)||ms<2000||ms>18000)throw Error('Benchmark pace must be 2000–18000 ms');
+ if(ms<18000&&(!rateLimits.some(r=>r.key==='token'&&r.renewalPeriod===60&&r.count>=100000)||!rateLimits.some(r=>r.key==='request'&&r.renewalPeriod===60&&r.count>=100)))throw Error('Faster benchmark requires verified 100k TPM / 100 RPM capacity');
+ return ms;
 }
 export function interpret(response,c){
  const choice=response.choices?.[0],usage=response.usage||{};
@@ -69,7 +76,8 @@ async function run(){
  if(!args.includes('--live')){
   console.log(JSON.stringify({mode:'dry-run',examProfile:examProfile.id,requiredDeployment:allowGlobalSynthetic?'UK resource Standard or GlobalStandard (synthetic only)':'UK regional Standard',count:chosen.length,maxOutputTokens:chosen.length*1100,fixtures:chosen.map(c=>c.id)},null,2));return;
  }
- const url=regionalDeployment(deployment,allowGlobalSynthetic);
+ const {url,rateLimits}=regionalDeployment(deployment,allowGlobalSynthetic);
+ const paceMs=verifiedPace(rateLimits,process.env.LUMEN8_AZURE_PACE_MS);
  // Access token remains in process memory; never printed or written to disk.
  const token=execFileSync('az',['account','get-access-token','--resource','https://cognitiveservices.azure.com','--query','accessToken','-o','tsv'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
  if(!token)throw Error('No Entra token; authenticate in Azure Cloud Shell');
@@ -80,7 +88,7 @@ async function run(){
   if(!res.ok)throw Error('Azure HTTP '+res.status+' on '+c.id+'; stopped without retry');
   const result=interpret(await res.json(),c);
   console.log(JSON.stringify({...result,latencyMs:Date.now()-start}));
-  if(i+1<chosen.length)await new Promise(r=>setTimeout(r,18000));
+  if(i+1<chosen.length)await new Promise(r=>setTimeout(r,paceMs));
  }
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)run().catch(e=>{console.error(e.message);process.exitCode=1});
