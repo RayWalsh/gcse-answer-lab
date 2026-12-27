@@ -1,0 +1,14 @@
+# Phase 3B refinement: semantic v3
+
+## Decision and scope
+Following the 80-case live baseline, separate the private AI assessment from learner-facing language. Retain GPT-5-mini for this experiment. Only the existing authorised Azure synthetic-development deployment and the approved UK Pearson Edexcel Business 1BS0 profile. No production, learner data, new Azure resources, external endpoint or school mapping. No retraining, mark estimates or assessment awards.
+
+## Architecture
+- All 82 existing authored written-question rubrics supply non-exhaustive topic guidance, case facts, demand and assessment objectives; they are not mark schemes or preferred answer keys. Explain does not require context. Outline stops at one contextual point and linked development. Analyse needs meaningful contextual depth not mandated judgement or calculation. Justify accepts either supported choice and meaningful evaluation without requiring both options.
+- The model returns only a fixed, strict per-criterion status and exact evidence substring, for current and previous answer independently: demonstrated / partial / not_demonstrated / uncertain. No free-form coach text. Absence may be null; demonstrated/partial, and explicit accuracy errors, require a quote. Server checks exact keys, enums, quote and revision contract; invalid response falls back to a neutral self-check.
+- The local renderer selects one priority based on a material misconception, regression, missing relevant point, context, reasoning, depth, judgement or evaluation; uncertainty triggers self-review. When sufficient, stop and move on. First question is restrained and cannot invent numbers, prescribe extra paragraphs or supply an answer. Optional opt-in hint is a local authored scaffold; targeted question-specific hint is drawn from existing rubric and needs educator review before deployment. The actual learner hint UI and secure app gateway are not connected.
+- Compare criterion transitions instead of word counts; mixed and uncertain retained. A gain in one criterion does not prove overall examiner improvement. Avoid displaying criterion counts as marks.
+- Synthetic runner flag `--semantic-v3` preserves the baseline default and Entra metadata checks; dry run by default, only known fixture IDs, no arbitrary learner text. Responses are isolated in Cloud Shell. Record live metrics and representative evidence without keys.
+
+## Live test sequence
+Start with ten previously observed challenge cases, deliberately not an independent sample: ex1-b1/b2/b3, ol17-b5, an1-b2, an22-b5, ju15-b2, ju1-b3, ju15-b5, ju22-b3. Inspect accuracy, evidence, sufficiency and revised-answer direction. Do not scale to the other 70 until inspecting failures; a structural pass is not educational readiness. Then run 80-case regression and independent educator review under the companion protocol. No release without explicit owner consent.
