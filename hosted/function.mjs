@@ -1,6 +1,6 @@
 import {app} from '@azure/functions';
 import fs from 'node:fs';
-import {fixtures,ownerAllowed,makeReview} from './pilot.mjs';
+import {fixtures,ownerAllowed,makeReview,parsePilotRequest} from './pilot.mjs';
 import {ledger,invoke} from './azure-adapter.mjs';
 const review=makeReview({ledger,invoke});
 const html=fs.readFileSync(new URL('index.html',import.meta.url),'utf8');
@@ -14,8 +14,8 @@ app.http('pilotHome',{methods:['GET'],route:'pilot',authLevel:'anonymous',handle
 app.http('pilotFixtures',{methods:['GET'],route:'fixtures',authLevel:'anonymous',handler:async req=>allowed(req)?json(200,{fixtures}):json(403,{error:'Owner-only preview'})});
 app.http('pilotReview',{methods:['POST'],route:'review',authLevel:'anonymous',handler:async req=>{
  if(!allowed(req))return json(403,{error:'Owner-only preview'});
- if(req.headers.get('origin')!==process.env.PILOT_ORIGIN||req.headers.get('content-type')!=='application/json')return json(403,{error:'Same-origin JSON required'});
- const length=Number(req.headers.get('content-length'));if(!Number.isInteger(length)||length<2||length>128)return json(413,{error:'Invalid request length'});
- let payload;try{const text=await req.text();if(Buffer.byteLength(text)>128)return json(413,{error:'Invalid request length'});payload=JSON.parse(text)}catch{return json(400,{error:'Invalid JSON'})}
+ const parsed=await parsePilotRequest(req,process.env.PILOT_ORIGIN);
+ if(parsed.status)return json(parsed.status,parsed.body);
+ const payload=parsed.payload;
  const r=await review(payload);return json(r.status,r.body);
 }});
