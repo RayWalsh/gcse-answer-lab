@@ -1,6 +1,8 @@
 // Prototype UI. All learning decisions come from the engine modules bundled above.
 'use strict';
-const store=createStore(window.localStorage);
+// Some viewers forbid storage altogether: keep the demo working in memory and say so.
+let backing;try{backing=window.localStorage;backing.getItem(P4_KEY);}catch{const m=new Map();backing={getItem:k=>m.get(k)??null,setItem(k,v){m.set(k,v);throw Error('memory only');},removeItem:k=>m.delete(k)};}
+const store=createStore(backing);
 const examiner=createMockExaminer(SAMPLES);
 const main=document.getElementById('main'),nav=document.querySelector('nav'),picker=document.getElementById('persona');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
