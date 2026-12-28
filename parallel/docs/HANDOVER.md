@@ -3,7 +3,8 @@
 ## Branch and baseline
 `lumen8-parallel-learning-intelligence`, from `main` at `98d970c` (UX-4 live). Examiner
 contract read at `d30c8830ca39def90db67afbc15e033513064082`
-(`lumen8-phase3b-hosted-pilot`). Commit list: `git log 98d970c..HEAD`.
+(`lumen8-phase3b-hosted-pilot`). Commits: `f8f32c0` calibration and examiner tests, `dc12246` engine and prototype, then documentation (`git log 98d970c..HEAD`).
+Tests run and results: `TEST_REPORT.md`.
 
 ## What changed and why
 Only new files under `parallel/`; see `parallel/README.md`. Analyse/Justify calibration was
