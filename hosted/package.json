@@ -1,0 +1,1 @@
+{"name":"lumen8-hosted-synthetic-pilot","version":"1.0.0","private":true,"type":"module","main":"hosted/function.mjs","engines":{"node":">=22 <23"},"dependencies":{"@azure/functions":"4.8.0"}}
