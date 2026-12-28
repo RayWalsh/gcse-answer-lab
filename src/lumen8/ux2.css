@@ -1,0 +1,26 @@
+/* UX-2: connected learning flow. No new fixed action bar, delay, or motion layer. */
+.ux2-superseded{display:none!important}
+.ux2-flow-header{margin-bottom:16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.ux2-toolbar{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px}
+.ux2-toolbar .ghost{min-height:44px;min-width:44px}
+.ux2-location{font-size:.875rem;line-height:1.45;color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}
+.ux2-location span{display:block;font-weight:750;color:var(--ink)}
+.ux2-stage-title{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-bottom:8px}
+.ux2-stage-title strong{font-size:1.2rem}
+.ux2-stage-track{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--ux2-count),minmax(0,1fr));gap:5px}
+.ux2-stage-track li{min-width:0}
+.ux2-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:58px;padding:5px 2px;font:inherit;font-size:.8rem;font-weight:700;line-height:1.2;text-align:center;border-radius:12px;border:1px solid var(--line);background:#f7f8f3;color:var(--muted)}
+button.ux2-stage{cursor:pointer}.ux2-stage.complete{background:#e7f5eb;color:#176c49;border-color:#a4c9b2}
+.ux2-stage.resume{background:#f1edff;border-color:#b9ade6;color:#5d4c9a}.ux2-stage.current{background:#d5f3e0;border:2px solid var(--action);color:var(--action)}
+.ux2-stage.locked{background:#f6f7f3;color:#657574}.ux2-stage-symbol{font-size:1rem;line-height:1}
+.ux2-stage:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ux2-revision-context{margin:12px 0}.ux2-previous summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:750;color:var(--action)}.ux2-previous summary::before{content:"▸";margin-right:8px}.ux2-previous[open] summary::before{content:"▾"}
+.ux2-result-actions{display:grid;gap:10px;margin-top:20px}.ux2-result-actions .wide{min-height:48px}
+.lessoncard .actions>.button{min-height:48px}.lessoncard textarea,.lessoncard input{font-size:1rem;scroll-margin-bottom:24px}
+@media(max-width:640px){
+ .ux2-flow-header{padding:12px 9px;margin-bottom:12px}.ux2-stage-track{gap:3px}.ux2-stage{font-size:.75rem;min-height:55px}
+ .ux2-stage-title{display:grid;gap:4px}.lessoncard .actions{display:grid;grid-template-columns:1fr;gap:10px}
+ .lessoncard .actions>.button{width:100%}.lessoncard .actions>.ghost{width:100%;min-height:44px}
+ .lessoncard textarea{font-size:16px}.ux2-result-actions{gap:8px}
+ .keyboard-open main{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
