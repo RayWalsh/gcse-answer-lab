@@ -13,6 +13,7 @@ replace('UX-1 navigation preview · separate test progress. Use fictional answer
 replace('modelRevealed:false,p2:{plan,index:0',"modelRevealed:false,...(mode==='independent'?{ux2Origin:ux2OriginForMode()}:{}),p2:{plan,index:0");
 replace('const featuredStatus=uxStatus(featured),fq=featuredStatus.q,done=', 'const featuredStatus=uxStatus(featured),fq=pending?byQ(pending.q):(state.completed[featured.id]||featuredStatus.a.length?featuredStatus.q:pickQuestion(featured)),done=');
 replace("act('continue',()=>pending?resume(draftKey(pending)):uxOpenMission(featured.id));", "act('continue',()=>pending?resume(draftKey(pending)):state.completed[featured.id]||featuredStatus.a.length?uxOpenMission(featured.id):start(pickQuestion(featured),'path'));");
+replace("'data-ux-question'];","'data-ux-question','data-ux2-stage'];");
 replace('</style>',read('src/lumen8/ux2.css')+'\n</style>');
 replace('\nload();\nuxBoot();','\n'+read('src/lumen8/ux2.js')+'\nload();\nuxBoot();');
 const out=new URL('docs/lumen8-ux2/index.html',root);

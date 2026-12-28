@@ -79,8 +79,8 @@ function ux2ResultActions(){
  if(options.local||options.other){if(!fresh){fresh=document.createElement('button');fresh.id='p2Transfer';card.append(fresh)}
  fresh.className='ghost wide';fresh.textContent=options.local?'Try a fresh '+types[q.type].title+' in Topic 1.'+u.module:'Explore a fresh '+types[q.type].title+' in Topic 1.'+uxUnit(options.other).module;fresh.onclick=()=>ux2BeginFresh(q.type,q.id)}
  else if(fresh){fresh.className='ghost wide';fresh.textContent='Choose another question';fresh.onclick=()=>uxNavigate({...uxRoute,view:'questions',unit:u.id,back:{...uxRoute},scroll:0,focus:null})}
- const actions=document.createElement('div');actions.className='ux2-result-actions';ret.className='button wide';ret.style.marginTop='0';actions.append(ret);
- if(review){review.className='ghost wide';review.style.marginTop='0';actions.append(review)}
+ const actions=document.createElement('div');actions.className='ux2-result-actions';ret.className='button wide';ret.style.marginTop='0';ret.textContent=({path:'Continue my journey',lab:'Return to Exam Lab',practice:'Return to Training',progress:'Return to Progress'})[uxRoute.tab]||'Continue learning';actions.append(ret);
+ if(review){review.className='ghost wide';review.style.marginTop='0';review.onclick=()=>uxOpenReview(uxRoute.i,true);actions.append(review)}
  if(fresh){fresh.style.marginTop='0';actions.append(fresh)}
  const finishToday=document.createElement('button');finishToday.id='ux2FinishToday';finishToday.className='ghost wide';finishToday.textContent='Finish for today';finishToday.onclick=()=>{uxExit();notify(storageOK?'Session finished. Your work is saved on this device.':'Session finished. Your work is not saved — export a backup.')};actions.append(finishToday);
  if(progressLink){progressLink.className='ghost wide';progressLink.style.marginTop='0';actions.append(progressLink)}

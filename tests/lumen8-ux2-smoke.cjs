@@ -45,6 +45,7 @@ assert(!t.markup().includes(t.run('esc(byQ(state.draft.q).model)')));
 t.action('data-ux2-stage','reflect');assert.equal(t.route().mark.step,5);assert.match(t.markup(),/Model answer still hidden/);
 t.click('revealModel');t.click('finish');assert.equal(t.route().view,'result');
 const done=t.snapshot();assert.equal(done.history.length,1);assert.equal(done.xp,45);
+t.click('uxReviewResult');assert.equal(t.route().view,'review');assert.match(t.markup(),/Synthetic technology answer here/);assert.deepEqual(t.snapshot(),done);t.click('uxBack');assert.equal(t.route().view,'result');assert.deepEqual(t.snapshot(),done);
 t.click('ux2FinishToday');assert.equal(t.route().view,'path');assert.deepEqual(t.snapshot(),done);
 t.action('data-unit','t1');assert.equal(t.route().view,'review');assert.match(t.markup(),/Synthetic technology answer here/);assert.match(t.markup(),/Synthetic revised technology answer/);
 t.click('uxExit');t.action('data-ux-topic',2);t.run("go('lab')");t.click('independent');assert.equal(t.route().tab,'lab');assert.equal(draft().mode,'independent');assert.equal(draft().ux2Origin,'lab');assert.equal(t.run('uxUnit(byQ(state.draft.q)).module'),2);
