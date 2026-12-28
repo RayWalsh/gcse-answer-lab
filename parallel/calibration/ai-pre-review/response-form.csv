@@ -1,0 +1,41 @@
+code,reviewer,accuracy,point,context,reason,depth,judgement,tradeoff,outcome(sufficient|developing|misconception|uncertain),missing_criterion,would_require_more_work(yes|no),confidence(high|medium|low),notes
+R01,AI pre-review,U,N,N,N,N,n/a,n/a,developing,point,yes,high,"Circular. No direction of impact, no mechanism, nothing from the case beyond the name."
+R02,AI pre-review,D,D,D,D,P,n/a,n/a,developing,depth,yes,low,"BORDERLINE. Sound contextual chain but stops at keeping sales; no further effect on costs, profit or cash."
+R03,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,high,Lost trade to revenue chain plus response and waste cost. Fully contextual.
+R04,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,medium,"New customers, set-up costs, profit depends on repeat sales. Makes little use of the regulars."
+R05,AI pre-review,D,D,D,P,N,n/a,n/a,developing,depth,yes,high,Correct risk identified; one step only. No effect on the owner beyond losing money.
+R06,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,medium,"Behavioural impact (caution, research, less unsold stock) is valid. Spelling not penalised."
+R07,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,high,"Savings at risk, no wage, price cutting, harder recovery."
+R08,AI pre-review,N,N,P,P,N,n/a,n/a,misconception,accuracy,yes,high,False: savings lost in a failed business are not given back. Encourages unlimited spending.
+R09,AI pre-review,N,P,P,P,N,n/a,n/a,misconception,accuracy,yes,high,"Higher cost does not create added value, and added value is not profit."
+R10,AI pre-review,P,P,N,P,P,n/a,n/a,developing,context,yes,high,Generic USP chain. No divider or cost; shops and growth are unsupported.
+R11,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,high,"Cost, price or margin choice, unsold stock, cash tied up."
+R12,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,low,"BORDERLINE. Short, but goes from difference to premium price to covering cost."
+R13,AI pre-review,D,P,N,P,N,n/a,n/a,developing,context,yes,high,Generic textbook statement that could apply to any business.
+R14,AI pre-review,D,P,N,P,P,n/a,n/a,developing,context,yes,medium,"Waste and adapting are relevant, but no low-allergen range, demand or shop detail. Pronouns vague."
+R15,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,high,"Demand, order size, stock going out of date, limit of research."
+R16,AI pre-review,D,P,D,N,N,n/a,n/a,developing,reason,yes,high,"Says what research finds out, not how that reduces risk."
+R17,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,low,BORDERLINE. Price to lost sales to rent pressure. Collection point is only briefly developed.
+R18,AI pre-review,D,D,D,D,D,n/a,n/a,sufficient,none,no,high,"Advice as differentiation, trust and repeat custom, training cost and limit."
+R19,AI pre-review,U,N,N,N,N,n/a,n/a,developing,point,yes,high,List of terms with no explained impact.
+R20,AI pre-review,D,D,D,D,N,n/a,n/a,developing,depth,yes,high,One link (price to switching); no consequence for the business.
+R21,AI pre-review,D,D,D,D,D,D,D,sufficient,none,no,high,"Clear choice, developed benefit, drawback, and a condition that would change it."
+R22,AI pre-review,D,D,D,D,P,D,D,developing,depth,yes,low,"BORDERLINE. Good comparison and verdict, but the effect on FreshStep stops at customers keeping using it."
+R23,AI pre-review,D,D,D,D,D,D,D,sufficient,none,no,medium,Other option well argued. Work-hours cause is stated as conditional. Revenue effect only implied.
+R24,AI pre-review,U,P,N,N,N,P,N,developing,reason,yes,high,Asserts collection is better; 'depending on the situation' names no condition.
+R25,AI pre-review,N,P,P,P,N,P,N,misconception,accuracy,yes,high,Lower cost does not always mean higher profit; assumes sales and price are unaffected.
+R26,AI pre-review,P,D,D,D,P,P,N,developing,tradeoff,yes,high,One-sided. Ignores the higher cost and assumes more sales.
+R27,AI pre-review,D,D,D,D,D,D,D,sufficient,none,no,medium,"Conditional verdict with a clear test; weighs margin, price and loss of difference."
+R28,AI pre-review,D,D,D,D,D,D,D,sufficient,none,no,high,"Supported verdict, margin risk, condition for dropping the divider."
+R29,AI pre-review,D,D,D,D,D,D,D,sufficient,none,no,high,Compares both options; queue and waste risks. Dismisses lost queue customers a little quickly.
+R30,AI pre-review,D,D,D,D,P,P,N,developing,tradeoff,yes,high,No drawback and no comparison with pre-ordering.
+R31,AI pre-review,D,D,D,D,P,D,P,developing,tradeoff,yes,low,BORDERLINE. Rush-hour limit is named but not developed; vegetarian option not weighed.
+R32,AI pre-review,P,P,N,P,P,P,P,developing,context,yes,low,BORDERLINE with misconception: 'worth it for any business' is a false generalisation. No commuters or queues.
+R33,AI pre-review,N,P,P,P,N,P,N,misconception,accuracy,yes,high,A map gap does not prove demand or guarantee success; seven cafes are competitors.
+R34,AI pre-review,D,D,D,D,D,D,D,sufficient,none,no,high,"Demand and margin doubt, delay risk weighed, clear verdict."
+R35,AI pre-review,U,P,N,N,N,P,N,developing,reason,yes,high,Circular: research because research is important.
+R36,AI pre-review,D,D,D,D,P,D,N,developing,tradeoff,yes,medium,"Relevant reason, but no cost or delay of research and no case for launching."
+R37,AI pre-review,D,D,D,D,P,D,D,developing,depth,yes,low,"BORDERLINE. Good comparison; effect on the shop is only 'stay and pay'. One-hour readiness is a proposal, not case fact."
+R38,AI pre-review,D,D,D,D,D,D,D,sufficient,none,no,high,"Targeted cut, margin and price-war drawbacks, condition favouring collection."
+R39,AI pre-review,U,U,N,P,N,U,N,uncertain,judgement,yes,medium,"Recommends collection, then calls lower prices the best choice. Cannot tell which is chosen."
+R40,AI pre-review,P,P,N,P,P,P,P,developing,context,yes,medium,"Wrong business: writes about a cafe, students and sandwiches, not the stationery shop."

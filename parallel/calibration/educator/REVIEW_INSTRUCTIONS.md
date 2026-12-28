@@ -15,7 +15,21 @@ An unseen bank written by the educator is still required (see the Phase 3B
 2. Whether a 9-mark Justify can reach the top level by evaluating one option only.
 3. Whether a 6-mark Analyse needs no judgement and no balance.
 4. The cohort's specification code (assumed 1BS0).
+5. Say, in your own words, how far a single short chain must go to be "sufficient". We have not
+   defined a threshold for you on purpose.
 If any assumption is wrong, say so first; it may change many labels.
+
+## What the form's letters and columns mean
+**D** demonstrated · **P** partial · **N** not demonstrated · **U** uncertain (cannot be assessed).
+| Column | Question to ask |
+|---|---|
+| accuracy | Is there no material business error in the ideas offered? |
+| point | Is there a valid, specific claim that answers this exact question? |
+| context | Is a case fact, or a clear inference from the case, used in the reasoning? A name alone is not enough. |
+| reason | Is there a real explanatory link showing how or why? Connective words alone do not count. |
+| depth | Is that reasoning developed into detailed, contextual analysis of the impact? |
+| judgement (Justify) | Is there a supported decision for one of the choices? |
+| tradeoff (Justify) | Is a relevant limitation, condition or trade-off weighed, and does it matter to the decision? Comparing both options is not required by this definition; say if you disagree. |
 
 ## Pass 1: blind (about 2 to 3 hours)
 Work from `BLIND_REVIEW.md` only. For each code record in the form:
