@@ -19,3 +19,9 @@ app.http('pilotReview',{methods:['POST'],route:'review',authLevel:'anonymous',ha
  const payload=parsed.payload;
  const r=await review(payload);return json(r.status,r.body);
 }});
+
+// Isolated UX-4-derived Phase 3C preview. Same owner gate and fixture-only API.
+app.http('phase3cHome',{methods:['GET'],route:'phase3c',authLevel:'anonymous',handler:async req=>{
+ if(!allowed(req))return json(403,{error:'Owner-only preview'});
+ return {status:200,headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':headers['content-security-policy']+"; img-src data: blob:; object-src 'none'"},body:fs.readFileSync(new URL('phase3c.html',import.meta.url),'utf8')};
+}});
