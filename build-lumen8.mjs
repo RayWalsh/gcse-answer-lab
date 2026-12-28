@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-// Phase 1 preview remains frozen; working Lumen8 now uses the approved Phase 2 builder.
-if (process.argv.includes('--production')) { await import('./build-lumen8-phase2.mjs'); process.exit(0); }
+// Phase 1 preview remains frozen; working Lumen8 now uses the approved UX-4 production builder.
+if (process.argv.includes('--production')) { await import('./build-lumen8-ux4-production.mjs'); process.exit(0); }
 const root = new URL('.', import.meta.url);
 const read = name => fs.readFileSync(new URL('src/lumen8/'+name, root),'utf8');
 const production = process.argv.includes('--production');

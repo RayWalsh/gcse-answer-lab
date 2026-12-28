@@ -89,6 +89,118 @@ textarea::placeholder{color:#526866}
 .p2-goal h2{font-size:1.2rem;margin:0 0 8px;color:#173b2c}.p2-goal .p2-goal-aim{font-weight:700;font-size:1.05rem;margin:0 0 14px;color:#193c2d}
 .p2-goal-steps{list-style:none;counter-reset:goal-step;margin:0;padding:0;display:grid;gap:10px}.p2-goal-steps li{counter-increment:goal-step;display:grid;grid-template-columns:2.15rem minmax(0,1fr);column-gap:12px;row-gap:4px;background:#fff;border:1px solid #c9e0d1;padding:13px;border-radius:12px}.p2-goal-steps li::before{content:counter(goal-step);grid-row:1 / 3;display:grid;place-items:center;align-self:start;width:2.15rem;height:2.15rem;border-radius:50%;background:#176342;color:#fff;font-weight:800}.p2-goal-steps li strong{grid-column:2;font-size:1.05rem;color:#16452f}.p2-goal-steps li span{grid-column:2;color:#334c3e}.p2-goal-note{margin:14px 0 0;color:#415b4a}.p2-writing-aim{background:#edf9f1;border-left:4px solid #176342;border-radius:10px;padding:12px 15px;margin:12px 0}.p2-writing-aim p{font-weight:750;color:#16452f;margin:5px 0}.p2-writing-aim .small{color:#415b4a}.p2-goal+h2{margin-top:8px}
 @media(max-width:480px){.p2-goal-steps li{padding:10px;column-gap:9px}.p2-goal{margin-bottom:18px}}
+/* UX-1: approved Phase 2 palette and typography; only navigation/review layout additions. */
+.ux-topics{margin-bottom:18px;padding:16px}.ux-topics h2{font-size:1rem;margin:0 0 12px}
+.ux-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ux-topic{font:inherit;text-align:left;min-height:64px;border:1px solid var(--control-line);background:#fff;color:var(--ink);border-radius:15px;padding:12px;cursor:pointer;display:grid;gap:5px;line-height:1.3}
+.ux-topic.selected{background:#d9f3e3;border:2px solid var(--action);padding:11px}
+.ux-topic small{color:var(--muted);font-size:.85rem}.ux-topic.selected strong::after{content:" ✓";color:var(--action)}
+.ux-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 12px}
+.ux-detail-head .ghost{min-height:44px;min-width:44px}.ux-crumb{font-size:.86rem;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;margin:0 0 12px}
+.ux-saved p{white-space:pre-wrap;overflow-wrap:anywhere}.ux-example summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:750;color:var(--action)}
+.ux-example summary::before{content:"▸";margin-right:8px}.ux-example[open] summary::before{content:"▾"}
+.ux-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.ux-filters label{display:grid;gap:6px;font-weight:700;font-size:.875rem;min-width:0}
+.ux-filters input,.ux-filters select{font:inherit;font-size:1rem;min-height:48px;min-width:0;width:100%;background:#fff;color:var(--ink);border:1px solid var(--control-line);border-radius:12px;padding:8px}
+#uxHistory{scroll-margin-top:16px}#uxHistoryResults .draft-tile{margin:8px 0}#uxReviewResult{margin-top:10px}
+.ux-topics button:focus-visible,.ux-filters input:focus-visible,.ux-filters select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:640px){.ux-topics{padding:12px}.ux-topic-grid{gap:8px}.ux-topic{font-size:.92rem;padding:10px;min-height:92px}.ux-topic.selected{padding:9px}.ux-topic small{font-size:.8rem}.ux-filters{grid-template-columns:1fr}.ux-detail-head{gap:6px}.ux-crumb{font-size:.85rem}.lessonhead{flex-wrap:wrap}}
+
+/* UX-2: connected learning flow. No new fixed action bar, delay, or motion layer. */
+.ux2-superseded{display:none!important}
+.ux2-flow-header{margin-bottom:16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.ux2-toolbar{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px}
+.ux2-toolbar .ghost{min-height:44px;min-width:44px}
+.ux2-location{font-size:.875rem;line-height:1.45;color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}
+.ux2-location span{display:block;font-weight:750;color:var(--ink)}
+.ux2-stage-title{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-bottom:8px}
+.ux2-stage-title strong{font-size:1.2rem}
+.ux2-stage-track{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--ux2-count),minmax(0,1fr));gap:5px}
+.ux2-stage-track li{min-width:0}
+.ux2-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:58px;padding:5px 2px;font:inherit;font-size:.8rem;font-weight:700;line-height:1.2;text-align:center;border-radius:12px;border:1px solid var(--line);background:#f7f8f3;color:var(--muted)}
+button.ux2-stage{cursor:pointer}.ux2-stage.complete{background:#e7f5eb;color:#176c49;border-color:#a4c9b2}
+.ux2-stage.resume{background:#f1edff;border-color:#b9ade6;color:#5d4c9a}.ux2-stage.current{background:#d5f3e0;border:2px solid var(--action);color:var(--action)}
+.ux2-stage.locked{background:#f6f7f3;color:#657574}.ux2-stage-symbol{font-size:1rem;line-height:1}
+.ux2-stage:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ux2-revision-context{margin:12px 0}.ux2-previous summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:750;color:var(--action)}.ux2-previous summary::before{content:"▸";margin-right:8px}.ux2-previous[open] summary::before{content:"▾"}
+.ux2-result-actions{display:grid;gap:10px;margin-top:20px}.ux2-result-actions .wide{min-height:48px}
+.lessoncard .actions>.button{min-height:48px}.lessoncard textarea,.lessoncard input{font-size:1rem;scroll-margin-bottom:24px}
+@media(max-width:640px){
+ .ux2-flow-header{padding:12px 9px;margin-bottom:12px}.ux2-stage-track{gap:3px}.ux2-stage{font-size:.75rem;min-height:55px}
+ .ux2-stage-title{display:grid;gap:4px}.lessoncard .actions{display:grid;grid-template-columns:1fr;gap:10px}
+ .lessoncard .actions>.button{width:100%}.lessoncard .actions>.ghost{width:100%;min-height:44px}
+ .lessoncard textarea{font-size:16px}.ux2-result-actions{gap:8px}
+ .keyboard-open main{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+
+/* UX-3: motion and refinement, not assessment or storage logic. All tokens in milliseconds. */
+:root{
+ --ux3-press:100ms;--ux3-select:130ms;--ux3-nav:220ms;--ux3-step:320ms;
+ --ux3-reveal:280ms;--ux3-sheet:350ms;--ux3-progress:500ms;--ux3-celebration:650ms;
+ --ux3-out:cubic-bezier(.25,.35,.35,1);--ux3-inout:cubic-bezier(.35,0,.25,1);--ux31-press-ease:cubic-bezier(.2,.6,.3,1);--ux31-select-ease:cubic-bezier(.2,.55,.3,1);
+ --ux3-depth:0 3px 0 #e3e9de,0 9px 22px #1b3d2910;
+ --ux3-gold-ink:#73510b;--ux3-gold-surface:#fff4d8;
+}
+.ux3-icon{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.22em;flex:none}
+.navbtn .ux3-icon{width:24px;height:24px;display:block}
+.navbtn>span{display:grid;place-items:center;width:28px;height:28px}
+.navbtn.active{background:#def5e8;color:#155f42;box-shadow:inset 0 0 0 1px #a8d6ba}
+.navbtn.active>span{color:#155f42}
+#mobile .navbtn{gap:2px;min-height:54px}
+#mobile .navbtn>span{height:26px}
+.ux2-stage-symbol .ux3-icon{width:19px;height:19px;display:block}
+.node .orb .ux3-icon{width:28px;height:28px}
+.node.active{border-color:#86c7a5}
+.node.active .orb{background:#c6f0d7;color:#176c49}
+.node.done .orb{color:#176c49}
+.card,.game,.ux2-flow-header{box-shadow:var(--ux3-depth)}
+.ux2-flow-header{border-radius:20px}
+.ux2-stage{min-height:58px}
+.ux2-stage.current{box-shadow:0 2px 0 #addbc0}
+.ux2-stage.locked{border-color:#dce6da;color:#53675e}
+.ux-topic.selected{box-shadow:0 3px 0 #c5e8d3}
+.ux-topic,.ux2-stage,.draft-tile,.node,.game,.option,.navbtn{touch-action:manipulation}
+.button,.ghost{touch-action:manipulation}
+.ux3-back .ux3-icon{width:18px;height:18px;margin-inline-end:4px}
+.ux3-save{display:inline-flex;align-items:baseline;gap:5px;font-weight:700}
+.ux3-save[data-ux3-save="saved"]{color:#176342}
+.ux3-save[data-ux3-save="saved"]::before{content:"✓";font-weight:900}
+.ux3-save[data-ux3-save="failed"]{color:#80521c}
+.ux3-save[data-ux3-save="failed"]::before{content:"!";font-weight:900}
+.meter{overflow:hidden;border:1px solid #dce6da;height:11px}
+.meter i{transform-origin:left center;border-radius:inherit}
+.meter:not(.purple) i{background:#197e55}
+.result.p2-celebrate .lumi{animation:none}
+.result{border-color:#a5d8b7;box-shadow:var(--ux3-depth)}
+.result>.metric{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #dfc384;border-radius:20px;background:var(--ux3-gold-surface);padding:10px 20px;color:var(--ux3-gold-ink);font-size:clamp(1.75rem,5vw,2.35rem)}
+.result>.metric .ux3-icon{width:24px;height:24px}
+.result .grid .card{border:1px solid #c5dfce;padding:15px}
+.result .grid .metric{font-size:1.6rem;color:var(--ink)}
+.result .grid p{font-size:.875rem;line-height:1.4}
+.p2-milestone{border-color:#c8b6ea}
+.p2-achievement.earned .miniicon{background:var(--ux3-gold-surface);color:var(--ux3-gold-ink)}
+.coach-panel{border-color:#d8cdeb;box-shadow:0 2px 0 #eee8f6}
+.coach-top{align-items:center}
+.coach-top .small{line-height:1.4}
+.coach-focus{border-left:4px solid #7864cf}
+.coach-details summary,.ux2-previous summary,.ux-example summary{min-height:48px}
+.coach-details>summary{list-style-position:inside}
+#toast{max-width:min(480px,calc(100% - 24px));box-shadow:0 4px 20px #173f3829}
+@media(max-width:870px){#toast{bottom:calc(83px + env(safe-area-inset-bottom));margin-inline:auto}}
+@media(max-width:640px){.ux2-stage{min-height:58px}.result .grid{gap:8px}.result .grid .card{padding:12px 8px}.result{padding:24px 16px}}
+@media(prefers-reduced-motion:no-preference){
+ .button,.ghost,.navbtn,.node,.ux-topic,.ux2-stage,.draft-tile,.game,.option{transition:background-color var(--ux3-select) var(--ux31-select-ease),border-color var(--ux3-select) var(--ux31-select-ease),box-shadow var(--ux3-press) var(--ux31-press-ease),transform var(--ux3-press) var(--ux31-press-ease)}
+ .button:not(:disabled):active{transform:translateY(2px) scale(.97);box-shadow:0 1px #10593e}
+ .button.purple:not(:disabled):active{box-shadow:0 1px #53408e}
+ .ghost:not(:disabled):active,.option:not(:disabled):active,.game:active,.draft-tile:active{background-color:#e8f4ea;box-shadow:0 1px #c8ddcd;transform:translateY(1px)}
+ .navbtn>span,.ux-topic>strong,.node>.orb,.ux2-stage-symbol{transition:transform var(--ux3-press) var(--ux31-press-ease)}
+ .navbtn:active>span,.ux-topic:active>strong,.node:active>.orb,button.ux2-stage:active .ux2-stage-symbol{transform:scale(.95)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .button:active,.ghost:active,.option:active,.game:active,.draft-tile:active{transform:none!important}
+}
+
 </style></head><body><a class="skip" href="#main">Skip to content</a><nav class="side" id="side" aria-label="Main navigation"></nav><main id="main" tabindex="-1"></main><nav id="mobile" aria-label="Mobile navigation"></nav><div id="saveWarning" role="alert" hidden></div><div id="toast" role="status" aria-live="polite"></div><script>// Original practice material. Topic numbering follows Pearson Edexcel 1BS0, 1.1–1.2.
 const units = [
 ["1.1.1","Changing technology","New technology changes what businesses can offer and how they operate. An entrepreneur may exploit new ways of meeting existing customer needs.","Technology, innovation, opportunity","A mobile payment app lets a market stall accept cards without a till."],
@@ -280,7 +392,7 @@ function examinerPacket(q,attempt,previous=''){
 }
 </script><script>'use strict';
 const KEY='lumen8-business-v1';
-const PREVIEW=KEY!=='lumen8-business-v1';
+
 const fresh=()=>({xp:0,completed:{},history:[],draft:null,drafts:{},dates:{},goal:50});
 let state=fresh(), storageOK=true, lastSaved=null, readFailed=false;
 const $=id=>document.getElementById(id), main=$('main');
@@ -310,9 +422,9 @@ function nextScreen(){render();focusHeading();window.scrollTo(0,0)}
 function act(id,fn){const e=$(id);if(e)e.onclick=fn}
 function bind(attr,fn){document.querySelectorAll('['+attr+']').forEach(e=>e.onclick=()=>fn(e.getAttribute(attr),e))}
 function meter(p,cls=''){return '<div class="meter '+cls+'" role="progressbar" aria-valuenow="'+Math.min(100,Math.round(p))+'" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i style="width:'+Math.min(100,Math.max(0,p))+'%"></i></div>'}
-const nav=[['path','✦','Journey'],['lab','◈','Exam lab'],['practice','◎','Training'],['progress','★','Progress']];
+const nav=[['path',ux3Icon('path'),'Journey'],['lab',ux3Icon('lab'),'Exam Lab'],['practice',ux3Icon('practice'),'Training'],['progress',ux3Icon('progress'),'Progress']];
 function navigation(){const html=nav.map(([id,icon,label])=>'<button class="navbtn '+(page===id?'active':'')+'" data-nav="'+id+'" '+(page===id?'aria-current="page"':'')+'><span aria-hidden="true">'+icon+'</span>'+label+'</button>').join('');$('side').innerHTML='<div class="logo"><span class="mark">✦</span>lumen<em>8</em></div><div class="subbrand">Every mark makes a difference.</div>'+html+'<div class="sidefoot"><strong>GCSE Business</strong>Pearson Edexcel · 1BS0<br>Topics 1.1 &amp; 1.2</div>';$('mobile').innerHTML=html;bind('data-nav',go)}
-function renderHeader(){return (PREVIEW?'<div class="preview-note">Phase 2 test preview · separate progress. Import a backup only if you want to test a copy.</div>':'')+'<div class="top"><div class="mobile-logo"><span class="mark">✦</span>lumen<em>8</em></div><div class="desktop-subject"><strong>GCSE Business</strong><small>Edexcel · Exam mastery</small></div><div class="stats"><span class="stat">⚡ <b>'+state.xp+'</b> XP</span><span class="stat">☀ Practice days: '+Object.values(state.dates).filter(v=>v>0).length+'</span><button class="avatar" id="profile" aria-label="View your progress">L</button></div></div>'}
+function renderHeader(){return '<div class="top"><div class="mobile-logo"><span class="mark">✦</span>lumen<em>8</em></div><div class="desktop-subject"><strong>GCSE Business</strong><small>Edexcel · Exam mastery</small></div><div class="stats"><span class="stat">⚡ <b>'+state.xp+'</b> XP</span><span class="stat">☀ Practice days: '+Object.values(state.dates).filter(v=>v>0).length+'</span><button class="avatar" id="profile" aria-label="View your progress">L</button></div></div>'}
 function render(){navigation();if(page==='path')path();else if(page==='lab')lab();else if(page==='practice')practice();else if(page==='progress')progress();else if(page==='lesson')lesson();else if(page==='result')showResult();act('profile',()=>go('progress'));bindDrafts();updateSaveStatus()}
 function group(n){return n===1?'Enterprise and entrepreneurship':'Spotting a business opportunity'}
 function pickQuestion(u){const existing=allDrafts().find(d=>d.mode==='path'&&byQ(d.q).topic===u.id);if(existing)return byQ(existing.q);const available=questions.filter(q=>q.topic===u.id&&q.type!=='mc');const tried=new Set(state.history.filter(h=>h.topic===u.id).map(h=>h.q));const ordered=available.filter(q=>!tried.has(q.id));const preferred=u.module===1?(Number(u.id.slice(1))%3===0?'analyse':Number(u.id.slice(1))%2===0?'outline':'explain'):(Number(u.id.slice(1))%3===0?'justify':Number(u.id.slice(1))%2===0?'analyse':'outline');return ordered.find(q=>q.type===preferred)||ordered[0]||available.find(q=>q.type===preferred)||available[0]}
@@ -329,7 +441,7 @@ const stageNames=['Your answer goal','Decode the question','Write your answer','
 function setupCoachDraft(d){d.rounds=Array.isArray(d.rounds)?d.rounds:[];d.aiNotes=d.aiNotes&&typeof d.aiNotes==='object'?d.aiNotes:{};d.modelRevealed=!!d.modelRevealed;}
 function coachMarkup(q,d,attempt,key,prior=''){
  const c=coachReview(q,attempt), note=d.aiNotes[key]||'';
- return '<div class="coach-panel"><div class="coach-top"><span class="coach-avatar" aria-hidden="true">•ᴗ•</span><div><strong>Lumi · Examiner Coach</strong><div class="small">Guided review · not an official mark</div></div><span class="coach-badge">COACH</span></div><p class="coach-intro">You have made a start. I can help you check the structure without writing the answer for you.</p>'+
+ return '<div class="coach-panel"><div class="coach-top"><span class="coach-avatar" aria-hidden="true">•ᴗ•</span><div><strong>Lumi · Examiner Coach</strong><div class="small">On-device technique checks · not an official mark</div></div></div><p class="coach-intro">You have made a start. I can help you check the structure without writing the answer for you.</p>'+
  (c.observed.length?'<div class="coach-observation"><strong>What I noticed</strong><p>'+esc(c.observed.map(a=>a.observed).join(' '))+' These are useful clues, not proof that the reasoning is correct.</p></div>':'<div class="coach-observation"><strong>What I noticed</strong><p>Your attempt gives us something to build on. Let’s check one feature at a time.</p></div>')+
  '<div class="coach-focus"><span class="small">YOUR NEXT SKILL</span><h2>'+esc(c.focus.name)+'</h2><p>'+esc(c.focus.prompt)+'</p><div class="coach-tip"><strong>Before you move on:</strong> '+esc(c.focus.check)+'</div></div>'+
  '<details class="coach-details"><summary>See other exam technique checks</summary>'+c.criteria.map(a=>'<div class="coach-check"><span aria-hidden="true">'+(a.present?'◉':'○')+'</span><div><strong>'+esc(a.name)+'</strong><p>'+esc(a.observed)+' '+esc(a.check)+'</p></div></div>').join('')+'<p class="small">Built-in checks use wording and structure. They can miss valid answers or flag strong answers; a teacher or AI can consider meaning more deeply.</p></details>'+
@@ -796,7 +908,7 @@ start=(q,mode,meta={})=>{
  if(!q)return;const key=draftKey({q:q.id,mode});if(allDrafts().some(d=>draftKey(d)===key))return resume(key);
  if(state.draft)state.drafts[draftKey(state.draft)]=state.draft;
  const freshQuestion=!p2Seen().has(q.id),plan=mode==='independent'?[]:p2Plan(q);
- state.draft={q:q.id,mode,step:mode==='independent'?2:0,choice:-1,checked:false,commandCorrect:false,answer:'',rewrite:'',firstChecks:[],finalChecks:[],hint:false,rounds:[],aiNotes:{},modelRevealed:false,p2:{plan,index:0,records:Object.fromEntries(plan.map(id=>[id,p2Record()])),fresh:freshQuestion,...(meta.transferFrom?{transferFrom:meta.transferFrom}:{}),...(meta.milestone?{milestone:meta.milestone}:{})}};
+ state.draft={q:q.id,mode,step:mode==='independent'?2:0,choice:-1,checked:false,commandCorrect:false,answer:'',rewrite:'',firstChecks:[],finalChecks:[],hint:false,rounds:[],aiNotes:{},modelRevealed:false,...(mode==='independent'?{ux2Origin:ux2OriginForMode()}:{}),p2:{plan,index:0,records:Object.fromEntries(plan.map(id=>[id,p2Record()])),fresh:freshQuestion,...(meta.transferFrom?{transferFrom:meta.transferFrom}:{}),...(meta.milestone?{milestone:meta.milestone}:{})}};
  if(!state.p2.seen.includes(q.id))state.p2.seen.push(q.id);save();go('lesson');
 };
 function p2RecordCheck(a,r){
@@ -869,9 +981,474 @@ finish=()=>{
 const legacyResult=showResult;
 showResult=()=>{if(!result?.p2)return legacyResult();const q=byQ(result.q),fresh=p2FreshQuestion(q.type,q.id);main.innerHTML=renderHeader()+'<div class="lessonwrap"><section class="card result p2-celebrate">'+p2Lumi()+'<h1>'+ (result.p2.milestone?'Milestone complete!':result.mode==='independent'?'Independent challenge complete!':'Mission complete!')+'</h1><p>You practised a written exam response and reflected on your reasoning.</p><div class="metric" style="margin:15px 0">+'+result.xp+' XP</div><p>'+(result.xp?'Reward for the written learning cycle'+(result.improved?' and revision effort.':'.'):'Replay completed — your practice still matters.')+' Drill XP is awarded separately as you play. XP is not a mark.</p><div class="grid" style="margin:22px 0"><div class="card"><div class="metric">'+result.firstChecks.length+'/'+result.total+'</div><p>First self-review</p></div><div class="card"><div class="metric">'+result.finalChecks.length+'/'+result.total+'</div><p>Final self-review</p></div></div><p class="small">Self-assessment checks, not official grades. Changed wording is not proof of improved quality.</p>'+(fresh?'<button class="button purple wide" id="p2Transfer">Try a fresh '+esc(types[q.type].title)+' question</button>':'<p class="small">No unseen questions of this type remain. Keep practising in Exam Lab.</p>')+'<button class="button wide" id="return" style="margin-top:12px">Return to pathway</button><button class="ghost wide" id="progressLink" style="margin-top:12px">See my progress</button></section></div>';act('p2Transfer',()=>p2StartFresh(q.type,q.id));act('return',()=>go('path'));act('progressLink',()=>go('progress'))};
 
-load();
+// UX-1 additive route and review layer, based on released Phase 2.
+// Never store answer content in navigation state. Existing question, coaching, reward and backup logic remains authoritative.
+const UX_PREF=KEY+':navigation';
+const UX_TABS=nav.map(n=>n[0]), UX_MODULES=[...new Set(units.map(u=>u.module))];
+const uxMode=m=>({path:'Journey',lab:'Exam Lab',practice:'Training',progress:'Progress',independent:'Independent'}[m]||'Practice');
+const uxTopic=u=>'1.'+u.module+' '+group(u.module);
+const uxUnit=q=>byU(q.topic);
+const uxQuestion=q=>esc(types[q.type].title)+' · '+q.marks+' marks';
+const uxHistory=u=>state.history.map((h,i)=>({h,i})).filter(({h})=>byQ(h.q)?.topic===u.id).reverse();
+const uxDrafts=u=>allDrafts().filter(d=>byQ(d.q)?.topic===u.id);
+const uxDraft=k=>allDrafts().find(d=>draftKey(d)===k);
+let uxPrefs={topic:1,scroll:{},epoch:0}, uxRoute=null, uxRendering=false, uxScrollTimer, uxClickFocus=null;
+let uxFilters={topic:'all',type:'all',status:'all',question:''};
+function uxReadPref(){try{const p=JSON.parse(localStorage.getItem(UX_PREF)||'null');if(p&&UX_MODULES.includes(p.topic)){uxPrefs.topic=p.topic;uxPrefs.epoch=Number.isSafeInteger(p.epoch)&&p.epoch>=0?p.epoch:0;for(const n of UX_MODULES){const y=p.scroll?.[n];if(Number.isFinite(y)&&y>=0)uxPrefs.scroll[n]=y}}}catch{}}
+function uxWritePref(){try{localStorage.setItem(UX_PREF,JSON.stringify(uxPrefs))}catch{}}
+function uxHome(tab=uxRoute?.tab||'path',topic=uxPrefs.topic){return {tab,view:tab,topic,epoch:uxPrefs.epoch,scroll:tab==='path'?(uxPrefs.scroll[topic]||0):0}}
+function uxOrigin(){return UX_TABS.includes(uxRoute?.view)?{...uxRoute,origin:undefined}:uxRoute?.origin||uxHome()}
+function uxMark(d){return d?{step:d.step,drill:d.p2?.index||0,rounds:d.rounds?.length||0,model:!!d.modelRevealed}:null}
+function uxSameMark(a,b){return !!a&&!!b&&a.step===b.step&&a.drill===b.drill&&a.rounds===b.rounds&&a.model===b.model}
+const uxFocusAttrs=['data-unit','data-ux-topic','data-ux-attempt','data-resume','data-type','data-p2-skill','data-retry','data-nav','data-ux-question','data-ux2-stage'];
+function uxFocusKey(e){if(!e)return null;for(const a of uxFocusAttrs){const v=e.getAttribute?.(a);if(v)return {a,v}}if(e.id&&/^[\w-]+$/.test(e.id)&&!['answer','rewrite','aiFeedback','aiPacket'].includes(e.id))return {id:e.id};return null}
+function uxFocusTarget(f){if(!f)return null;if(f.id)return $(f.id);if(!uxFocusAttrs.includes(f.a))return null;return [...document.querySelectorAll('['+f.a+']')].find(e=>e.getAttribute(f.a)===f.v&&e.getClientRects().length)}
+function uxSnapshot(){if(!uxRoute||uxRendering)return;uxRoute.scroll=Math.max(0,window.scrollY||0);uxRoute.focus=uxClickFocus||uxFocusKey(document.activeElement)||uxRoute.focus;if(uxRoute.view==='path'){uxPrefs.scroll[uxRoute.topic]=uxRoute.scroll;uxWritePref()}try{history.replaceState({lumen8ux:1,route:uxRoute},'')}catch{}}
+document.addEventListener('click',e=>{uxClickFocus=uxFocusKey(e.target.closest?.('button,a,select'));if(uxClickFocus)uxSnapshot();queueMicrotask(()=>uxClickFocus=null)},true);
+window.addEventListener('scroll',()=>{if(uxRendering)return;clearTimeout(uxScrollTimer);uxScrollTimer=setTimeout(uxSnapshot,100)},{passive:true});
+window.addEventListener('pagehide',uxSnapshot);
+function uxValid(r){return r&&UX_TABS.includes(r.tab)&&UX_MODULES.includes(r.topic)&&['path','lab','practice','progress','lesson','drill','result','review','attempts','questions'].includes(r.view)}
+function uxAttempt(r){const h=state.history[r.i];return h&&h.q===r.q&&h.mode===r.mode?h:null}
+function uxLatest(q,mode){for(let i=state.history.length-1;i>=0;i--){const h=state.history[i];if(h.q===q&&(!mode||h.mode===mode))return {h,i}}return null}
+function uxReviewRoute(i,extra={}){const h=state.history[i];return h?{tab:uxRoute.tab,view:'review',topic:uxRoute.topic,origin:uxOrigin(),q:h.q,mode:h.mode,i,...extra}:uxHome()}
+function uxRestoreDraft(k){const d=uxDraft(k);if(!d)return null;if(state.draft!==d){delete state.drafts[k];if(state.draft)state.drafts[draftKey(state.draft)]=state.draft;state.draft=d;save()}return d}
+function uxResolve(r){
+ if(!uxValid(r)||(r.epoch??uxPrefs.epoch)!==uxPrefs.epoch)return uxHome();
+ if(UX_TABS.includes(r.view))return {...r,tab:r.view,origin:undefined};
+ if(!r.origin||!UX_TABS.includes(r.origin.view))r={...r,origin:uxHome(r.tab,r.topic)};
+ if(r.view==='lesson'){const d=uxRestoreDraft(r.key);if(!d){const q=String(r.key||'').split(':')[0],mode=String(r.key||'').split(':')[1],last=uxLatest(q,mode);return last?{...r,view:'review',q,mode,i:last.i}:r.origin}if(!r.mark||r.mark.step>d.step&&r.mark.rounds>=uxMark(d).rounds)r={...r,mark:uxMark(d)}}
+ if((r.view==='review'||r.view==='result')&&!uxAttempt(r))return r.origin;
+ if(['attempts','questions'].includes(r.view)&&!byU(r.unit))return r.origin;
+ if(r.view==='drill'&&(!P2_BY(r.drill)||!state.p2.training[r.drill]))return r.origin;
+ return r;
+}
+function uxNavigate(r,{replace=false,restore=false,pop=false}={}){
+ clearTimeout(uxScrollTimer);
+ if(!pop)uxSnapshot();
+ uxRendering=true;uxRoute={...uxResolve(r),epoch:uxPrefs.epoch};uxPrefs.topic=uxRoute.topic;uxWritePref();
+ try{if(!pop||uxRoute!==r)history[replace||pop?'replaceState':'pushState']({lumen8ux:1,route:uxRoute},'')}catch{}
+ page=uxRoute.view;if(page==='drill')p2TrainingId=uxRoute.drill;if(page==='result')result=uxAttempt(uxRoute);
+ render();uxRendering=false;
+ const target=restore?uxFocusTarget(uxRoute.focus):null;
+ if(target)target.focus({preventScroll:true});else focusHeading();
+ window.scrollTo(0,restore?(uxRoute.scroll||0):0);
+}
+function uxBoot(){uxReadPref();if('scrollRestoration' in history)history.scrollRestoration='manual';const r=history.state?.lumen8ux===1?history.state.route:null;uxNavigate(r||uxHome('path'),{replace:true,restore:true,pop:true})}
+window.addEventListener('popstate',e=>uxNavigate(e.state?.lumen8ux===1?e.state.route:uxHome('path'),{restore:true,pop:true}));
+go=p=>{
+ if(UX_TABS.includes(p)){const dest=uxHome(p);if(uxRoute?.view===p)return;return uxNavigate(dest,{restore:p==='path'})}
+ const base={tab:uxRoute?.tab||'path',topic:uxPrefs.topic,origin:uxOrigin(),view:p};
+ if(p==='lesson'&&state.draft)return uxNavigate({...base,key:draftKey(state.draft),mark:uxMark(state.draft)});
+ if(p==='drill')return uxNavigate({...base,drill:p2TrainingId});
+ if(p==='result'&&result){const i=state.history.lastIndexOf(result);return uxNavigate({...base,i,q:result.q,mode:result.mode})}
+ return uxNavigate(uxHome());
+};
+nextScreen=()=>{if(page==='lesson'&&state.draft)return uxNavigate({...uxRoute,mark:uxMark(state.draft),scroll:0,focus:null});render();focusHeading();window.scrollTo(0,0)};
+function uxExit(){uxNavigate(uxRoute.origin||uxHome(),{restore:true})}
+function uxBack(){if(uxRoute.view==='lesson'){
+ const d=state.draft,m=uxRoute.mark;if(d&&m){
+ let prev=null;
+ if(m.step===1&&m.drill>0)prev={...m,drill:m.drill-1};
+ else if(m.step===2&&d.mode!=='independent')prev={...m,step:1,drill:Math.max(0,(d.p2?.plan.length||1)-1)};
+ else if(m.step===5&&m.model)prev={...m,model:false};
+ else if(m.step>(d.mode==='independent'?2:0))prev={...m,step:m.step-1};
+ if(prev)return uxNavigate({...uxRoute,mark:prev,focus:null,scroll:0});
+ }}
+ if(uxRoute.back)return uxNavigate(uxRoute.back,{restore:true});
+ uxExit();
+}
+const uxBaseNavigation=navigation;
+navigation=()=>{const old=page;page=uxRoute?.tab||page;uxBaseNavigation();page=old};
+function uxOpenReview(i,fromList=false){const back=fromList?{...uxRoute}:undefined;uxNavigate(uxReviewRoute(i,back?{back}:{}))}
+function uxOpenMission(id){const u=byU(id);if(!u)return;const hs=uxHistory(u),ds=uxDrafts(u);
+ if(hs.length===1&&!ds.length)return uxOpenReview(hs[0].i);
+ if(ds.length===1&&!hs.length)return resume(draftKey(ds[0]));
+ if(!hs.length&&!ds.length&&!state.completed[id])return start(pickQuestion(u),'path');
+ uxNavigate({tab:uxRoute.tab,view:'attempts',topic:uxPrefs.topic,origin:uxOrigin(),unit:id});
+}
+function uxStatus(u){const a=uxHistory(u),d=uxDrafts(u);const q=byQ(d[0]?.q||a[0]?.h.q||pickQuestion(u)?.id);return {a,d,q,label:d.length&&a.length?'Resume or review previous answer':d.length?'Unfinished · Resume':a.length?'Completed · Review answer':state.completed[u.id]?'Completed · View records':'New · Start'}}
+path=()=>{
+ const n=uxPrefs.topic,us=units.filter(u=>u.module===n),pending=allDrafts().find(d=>d.mode==='path'&&uxUnit(byQ(d.q)).module===n),next=us.find(u=>!state.completed[u.id])||us[0],featured=pending?uxUnit(byQ(pending.q)):next;
+ const featuredStatus=uxStatus(featured),fq=pending?byQ(pending.q):(state.completed[featured.id]||featuredStatus.a.length?featuredStatus.q:pickQuestion(featured)),done=us.filter(u=>state.completed[u.id]).length;
+ const selector='<section class="card ux-topics"><h2>Choose your topic</h2><div class="ux-topic-grid">'+UX_MODULES.map(m=>'<button class="ux-topic '+(n===m?'selected':'')+'" data-ux-topic="'+m+'" aria-pressed="'+(n===m)+'"><strong>1.'+m+' '+esc(group(m))+'</strong><small>'+units.filter(u=>u.module===m&&state.completed[u.id]).length+'/'+units.filter(u=>u.module===m).length+' missions complete</small></button>').join('')+'</div></section>';
+ const tiles=us.map(u=>{const {a,d,q,label}=uxStatus(u);return '<button class="node '+(a.length||state.completed[u.id]?'done':featured.id===u.id?'active':'')+'" data-unit="'+u.id+'"><span class="orb" aria-hidden="true">'+ux3Icon(a.length||state.completed[u.id]?'check':d.length?'resume':'book')+'</span><span class="nodetext"><strong>'+esc(u.code)+' · '+esc(u.title)+'</strong><small>'+esc(label)+(q?' · '+uxQuestion(q):'')+'</small></span></button>'}).join('');
+ main.innerHTML=renderHeader()+selector+'<div class="layout"><div><section class="hero"><div><span class="tag">'+(pending?'YOUR UNFINISHED MISSION':done===us.length?'YOUR TOPIC REVIEW':'YOUR NEXT MISSION')+'</span><h1>Every mark makes a difference.</h1><p class="mission-detail">'+esc(featured.title)+(fq?' · '+uxQuestion(fq):'')+'</p><button class="button" id="continue">'+(pending?'Resume mission':featuredStatus.a.length?'Review answer':'Start mission')+'</button></div>'+p2Lumi()+'</section><div class="sectionhead"><div><h2>1.'+n+' '+esc(group(n))+'</h2><p>'+done+' of '+us.length+' missions complete</p></div></div><div class="path">'+tiles+'</div>'+p2PathExtras()+'</div><aside class="aside"><section class="card"><h3>Daily goal</h3><strong class="metric">'+todayXP()+'</strong> <span class="small">/ '+state.goal+' XP</span>'+meter(todayXP()/state.goal*100)+'<p>'+(todayXP()>=state.goal?'Goal achieved! Great work today.':'Take your time — a little practice counts.')+'</p></section><section class="card"><h3>Your level</h3><strong>Level '+(1+Math.floor(state.xp/150))+'</strong>'+meter(state.xp%150/150*100,'purple')+'<p>'+(150-state.xp%150)+' XP to next level</p></section><section class="card"><h3>Exam toolkit</h3><p>Coach first. Model answer last.</p><button class="ghost wide" id="toolkit">Go to Exam Lab</button></section></aside></div>';
+ bind('data-ux-topic',v=>{const topic=Number(v);if(topic!==n){uxSnapshot();uxNavigate(uxHome('path',topic),{restore:true})}});
+ bind('data-unit',uxOpenMission);act('continue',()=>pending?resume(draftKey(pending)):state.completed[featured.id]||featuredStatus.a.length?uxOpenMission(featured.id):start(pickQuestion(featured),'path'));act('toolkit',()=>go('lab'));p2BindPath();
+};
+function uxDetailHead(u,q,label){return '<div class="ux-detail-head"><button class="ghost" id="uxBack">← Back</button><button class="ghost" id="uxExit">Save &amp; exit</button></div><p class="ux-crumb">'+esc(uxTopic(u))+' › '+esc(u.code)+' '+esc(u.title)+'</p>'+(q?'<p class="tag">'+uxQuestion(q)+' · '+esc(label)+'</p>':'')}
+function uxPrompt(q){return (q.context?'<div class="case"><strong>CASE STUDY</strong><p>'+esc(q.context)+'</p></div>':'')+'<div class="question">'+esc(q.prompt)+' <span class="small">('+q.marks+' marks)</span></div>'}
+function uxSavedText(title,s){return '<div class="case ux-saved"><strong>'+esc(title)+'</strong><p>'+esc(s||'No saved text.')+'</p></div>'}
+function uxReview(){
+ const h=uxAttempt(uxRoute),q=byQ(h.q),u=uxUnit(q),all=uxHistory(u).filter(x=>x.h.q===q.id),drafts=uxDrafts(u).filter(d=>d.q===q.id);
+ // Completed Phase 2 records can only be written after model reveal. Legacy records without evidence are conservative.
+ const unlocked=h.modelRevealed===true||!!h.p2;
+ const rounds=Array.isArray(h.rounds)?h.rounds:[],notes=Object.entries(h.aiNotes||{}).filter(([,v])=>typeof v==='string'&&v.trim());
+ main.innerHTML=renderHeader()+'<div class="lessonwrap">'+uxDetailHead(u,q,'Completed attempt')+'<section class="card lessoncard"><h1>Review your answer</h1><p class="small">'+esc(h.date||'Date not recorded')+' · '+esc(uxMode(h.mode))+' · Attempt '+(all.length-all.findIndex(a=>a.i===uxRoute.i))+' of '+all.length+'</p>'+uxPrompt(q)+uxSavedText('Your first answer',h.answer)+uxSavedText('Your revised answer',h.rewrite)+(rounds.length?'<h2>Saved revision rounds</h2>'+rounds.map((r,i)=>uxSavedText('Revision '+(i+1),r.answer)+(r.focus?'<p class="small">Saved coaching focus: '+esc(r.focus)+'</p>':'')).join(''):'')+(notes.length?'<h2>Saved coaching feedback</h2>'+notes.map(([k,v])=>uxSavedText(k==='first'?'First answer feedback':'Revision feedback: '+k,v)).join(''):'<p class="small">No pasted coaching feedback was saved with this attempt.</p>')+(h.coachFocus?'<p class="small">Last recorded local coaching focus: '+esc(h.coachFocus)+'. This is not a mark.</p>':'')+'<p class="small">Self-review: '+h.firstChecks.length+'/'+h.total+' → '+h.finalChecks.length+'/'+h.total+' checks (not exam grades).</p>'+(unlocked?'<details class="ux-example"><summary>View previously unlocked example</summary>'+uxSavedText('One possible answer',q.model)+'</details>':'<p class="small">Example unlock was not recorded for this older attempt.</p>')+'</section><section class="card"><h2>Keep practising</h2>'+drafts.map(d=>'<button class="draft-tile" data-resume="'+esc(draftKey(d))+'"><span><strong>Resume unfinished attempt</strong><small>'+esc(uxMode(d.mode))+' · '+esc(stageNames[d.step])+'</small></span>→</button>').join('')+'<div class="actions"><button class="button" id="uxReplay">Practise again</button><button class="ghost" id="uxAnother">Try another question</button></div><p class="small">Your previous answers stay saved. Replaying a question does not earn duplicate written XP.</p></section>'+(all.length>1?'<section class="card"><h2>Other attempts for this question</h2>'+all.filter(x=>x.i!==uxRoute.i).map(uxHistoryButton).join('')+'</section>':'')+'</div>';
+ act('uxReplay',()=>start(q,h.mode&&['path','lab','practice','independent'].includes(h.mode)?h.mode:'path'));act('uxAnother',()=>uxNavigate({...uxRoute,view:'questions',unit:u.id,back:{...uxRoute},scroll:0,focus:null}));bind('data-ux-attempt',i=>uxOpenReview(+i));
+}
+function uxHistoryButton({h,i}){const q=byQ(h.q),ordinal=state.history.slice(0,i+1).filter(a=>a.q===h.q).length;return '<button class="draft-tile" data-ux-attempt="'+i+'"><span><strong>'+esc(q.prompt)+'</strong><small>'+uxQuestion(q)+' · '+esc(uxMode(h.mode))+' · '+esc(h.date||'Date not recorded')+' · Attempt '+ordinal+' · Completed · Review answer</small></span><span aria-hidden="true">→</span></button>'}
+function uxDraftButton(d){const q=byQ(d.q);return '<button class="draft-tile" data-resume="'+esc(draftKey(d))+'"><span><strong>'+esc(q.prompt)+'</strong><small>'+uxQuestion(q)+' · '+esc(uxMode(d.mode))+' · Unfinished · '+esc(stageNames[d.step])+'</small></span><span aria-hidden="true">→</span></button>'}
+function uxAttemptList(){const u=byU(uxRoute.unit),hs=uxHistory(u),ds=uxDrafts(u);
+ main.innerHTML=renderHeader()+'<div class="lessonwrap">'+uxDetailHead(u,null,'')+'<section class="card lessoncard"><h1>'+esc(u.title)+'</h1><p>Choose the exact question and attempt you want to reopen.</p>'+(ds.length?'<h2>Unfinished · Resume</h2>'+ds.map(uxDraftButton).join(''):'')+(hs.length?'<h2>Completed · Review</h2>'+hs.map((a,i)=>(i===0?'<p class="small">Latest completed attempt</p>':'')+uxHistoryButton(a)).join(''):'<p>No completed answer is recorded for this mission on this device.</p>')+'<button class="ghost wide" id="uxAnother">Try another question</button></section></div>';
+ bind('data-ux-attempt',i=>uxOpenReview(+i,true));act('uxAnother',()=>uxNavigate({...uxRoute,view:'questions',back:{...uxRoute},scroll:0,focus:null}));
+}
+function uxQuestions(){const u=byU(uxRoute.unit),qs=questions.filter(q=>q.topic===u.id&&q.type!=='mc'),seen=p2Seen();main.innerHTML=renderHeader()+'<div class="lessonwrap">'+uxDetailHead(u,null,'')+'<section class="card lessoncard"><h1>Choose a question</h1><p>Stay in this mission. Previous answers open in review; new questions begin a new attempt.</p>'+[...qs].sort((a,b)=>Number(seen.has(a.id))-Number(seen.has(b.id))).map(q=>'<button class="draft-tile" data-ux-question="'+esc(q.id)+'"><span><strong>'+esc(q.prompt)+'</strong><small>'+uxQuestion(q)+' · '+(uxLatest(q.id)?'Review previous answer':allDrafts().some(d=>d.q===q.id)?'Resume unfinished':'Start new question')+'</small></span>→</button>').join('')+'</section></div>';
+ bind('data-ux-question',id=>{const a=uxLatest(id),ds=allDrafts().filter(d=>d.q===id);if(a)return uxOpenReview(a.i,true);if(ds.length)return resume(draftKey(ds[0]));start(byQ(id),'path')});
+}
+const uxBaseProgress=progress;
+function uxHistoryMarkup(){
+ const f=uxFilters,filtered=q=>(f.topic==='all'||String(uxUnit(q).module)===f.topic)&&(f.type==='all'||q.type===f.type)&&(!f.question||q.prompt.toLowerCase().includes(f.question.toLowerCase())||q.id.toLowerCase().includes(f.question.toLowerCase()));
+ const hs=state.history.map((h,i)=>({h,i})).reverse().filter(({h})=>filtered(byQ(h.q))),ds=allDrafts().filter(d=>filtered(byQ(d.q)));
+ return '<h2 id="uxHistoryTitle">Answer history</h2><p>Reopen your exact question and saved work.</p><div class="ux-filters"><label>Topic<select id="uxFilterTopic"><option value="all">All topics</option>'+UX_MODULES.map(n=>'<option value="'+n+'" '+(f.topic===String(n)?'selected':'')+'>1.'+n+' '+esc(group(n))+'</option>').join('')+'</select></label><label>Command word<select id="uxFilterType"><option value="all">All command words</option>'+Object.entries(types).map(([k,t])=>'<option value="'+k+'" '+(f.type===k?'selected':'')+'>'+esc(t.title)+'</option>').join('')+'</select></label><label>Attempt status<select id="uxFilterStatus">'+[['all','All attempts'],['completed','Completed'],['unfinished','Unfinished']].map(([k,v])=>'<option value="'+k+'" '+(f.status===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Find a question<input id="uxFilterQuestion" type="search" placeholder="Search question wording" value="'+esc(f.question)+'"></label></div><div id="uxHistoryResults">'+uxHistoryResults(hs,ds,f.status)+'</div>';
+}
+function uxHistoryResults(hs,ds,status){return (status!=='completed'&&ds.length?'<h3>Unfinished</h3>'+ds.map(uxDraftButton).join(''):'')+(status!=='unfinished'&&hs.length?'<h3>Completed</h3>'+hs.map(uxHistoryButton).join(''):'')+((status==='completed'||!ds.length)&&(status==='unfinished'||!hs.length)?'<p>No matching saved attempts.</p>':'')}
+function uxUpdateHistory(){
+ const f=uxFilters,filtered=q=>(f.topic==='all'||String(uxUnit(q).module)===f.topic)&&(f.type==='all'||q.type===f.type)&&(!f.question||q.prompt.toLowerCase().includes(f.question.toLowerCase())||q.id.toLowerCase().includes(f.question.toLowerCase()));
+ $('uxHistoryResults').innerHTML=uxHistoryResults(state.history.map((h,i)=>({h,i})).reverse().filter(({h})=>filtered(byQ(h.q))),allDrafts().filter(d=>filtered(byQ(d.q))),f.status);
+ bind('data-ux-attempt',i=>uxOpenReview(+i));bindDrafts();
+}
+progress=()=>{
+ uxBaseProgress();
+ const historyCard=[...main.querySelectorAll('section.card')].find(e=>e.querySelector('h2')?.textContent==='Answer history');
+ if(!historyCard)return;
+ historyCard.id='uxHistory';historyCard.innerHTML=uxHistoryMarkup();
+ const section=main.querySelector('.sectionhead');section.after(historyCard);
+ const shortcut=document.createElement('button');shortcut.className='ghost';shortcut.id='uxHistoryShortcut';shortcut.textContent='View answer history ↓';section.append(shortcut);
+ shortcut.onclick=()=>{$('uxHistoryTitle').tabIndex=-1;$('uxHistoryTitle').focus({preventScroll:true});historyCard.scrollIntoView({block:'start',behavior:'instant'})};
+ for(const [id,k] of [['uxFilterTopic','topic'],['uxFilterType','type'],['uxFilterStatus','status'],['uxFilterQuestion','question']]){const el=$(id);el[id==='uxFilterQuestion'?'oninput':'onchange']=()=>{uxFilters[k]=el.value;uxUpdateHistory()}}
+ bind('data-ux-attempt',i=>uxOpenReview(+i));
+ // A backup is an explicit replacement; stale review routes must not identify unrelated imported entries.
+ const input=$('file'),old=input.onchange;input.onchange=async e=>{const before=state;await old(e);if(page==='progress'&&before!==state){uxPrefs.epoch++;uxWritePref();uxRoute={...uxHome('progress'),scroll:window.scrollY};history.replaceState({lumen8ux:1,route:uxRoute},'')}};
+};
+const uxBasePractice=practice;
+practice=()=>{uxBasePractice();document.querySelectorAll('[data-retry]').forEach(e=>e.textContent='Review answer');bind('data-retry',id=>{const a=uxLatest(id);if(a)uxOpenReview(a.i)})};
+function uxEarlier(d,m){
+ const q=byQ(d.q),u=uxUnit(q),t=types[q.type];let body='';
+ if(m.step===0)body=p2Intro(q,u,t).replace(/<div class="actions">[\s\S]*?<\/div>/,'');
+ else if(m.step===1&&d.p2){const a=P2_BY(d.p2.plan[m.drill]),r=a&&d.p2.records[a.id];body=a?'<h1>'+esc(a.title)+'</h1><p>'+esc(a.prompt)+'</p>'+uxSavedText('Your selected response',r?.selection?.map(i=>a.choices[i]).join(' → '))+(r?.checked?'<p>'+esc(a.why)+'</p>':''):'<h1>Practise the technique</h1>'}
+ else if(m.step===1)body='<h1>Decode the question</h1><p>'+esc(t.how)+'</p>';
+ else if(m.step===2)body='<h1>Your written answer</h1>'+uxPrompt(q)+uxSavedText('Saved first answer',d.answer);
+ else if(m.step===3)body='<h1>Examiner Coach</h1>'+uxPrompt(q)+uxSavedText('Saved first answer',d.answer)+(d.aiNotes.first?uxSavedText('Saved feedback',d.aiNotes.first):'<p>No pasted coaching feedback saved.</p>');
+ else if(m.step===4)body='<h1>Revision</h1>'+uxPrompt(q)+uxSavedText('Saved revision',d.rounds?.[Math.max(0,m.rounds-1)]?.answer||d.rewrite);
+ else body='<h1>Reflection</h1>'+uxPrompt(q)+uxSavedText('Your first answer',d.answer)+uxSavedText('Your revised answer',d.rewrite)+(m.model&&d.modelRevealed?uxSavedText('Previously unlocked example',q.model):'<p>Example not shown in this earlier step.</p>');
+ main.innerHTML=renderHeader()+'<div class="lessonwrap">'+uxDetailHead(u,q,'Earlier stage · Read only')+'<section class="card lessoncard"><p class="note">You are reviewing an earlier stage. Your current draft and coaching are unchanged.</p>'+body+'<button class="button wide" id="uxCurrent">Return to current stage</button></section></div>';
+ act('uxCurrent',()=>uxNavigate({...uxRoute,mark:uxMark(d),scroll:0,focus:null}));
+}
+const uxBaseRender=render;
+render=()=>{
+ if(!uxRoute)return uxBaseRender();
+ if(['review','attempts','questions'].includes(page)||(page==='lesson'&&state.draft&&!uxSameMark(uxRoute.mark,uxMark(state.draft)))){navigation();if(page==='review')uxReview();else if(page==='attempts')uxAttemptList();else if(page==='questions')uxQuestions();else uxEarlier(state.draft,uxRoute.mark);act('profile',()=>go('progress'));bindDrafts();updateSaveStatus()}
+ else{uxBaseRender();
+  if(page==='lesson'&&state.draft){const d=state.draft,q=byQ(d.q),u=uxUnit(q),head=main.querySelector('.lessonhead');if(head){
+    const exit=$('exit');if(exit){exit.textContent='Save & exit';exit.setAttribute('aria-label','Save and exit to '+uxMode(uxRoute.tab));exit.onclick=uxExit}
+    const shell=document.createElement('div');shell.innerHTML='<div class="ux-detail-head"><button class="ghost" id="uxBack">← Back</button></div><p class="ux-crumb">'+esc(uxTopic(u))+' › '+esc(u.code)+' '+esc(u.title)+' · '+uxQuestion(q)+'</p>';head.before(shell);
+  }}
+  if(page==='drill')act('p2Back',uxExit);
+  if(page==='result'&&result){const q=byQ(result.q),u=uxUnit(q),card=main.querySelector('.result');if(card){const prefix=document.createElement('div');prefix.innerHTML=uxDetailHead(u,q,'Completed');card.before(prefix);const ret=$('return');if(ret){ret.textContent='Continue '+(uxRoute.tab==='path'?'my journey':uxMode(uxRoute.tab));ret.onclick=uxExit;const b=document.createElement('button');b.className='ghost wide';b.textContent='Review answer';b.id='uxReviewResult';ret.after(b);b.onclick=()=>uxOpenReview(uxRoute.i)}
+    const fresh=$('p2Transfer');if(fresh){const seen=p2Seen(),next=questions.find(x=>x.type===q.type&&uxUnit(x).module===u.module&&!seen.has(x.id));if(next){fresh.onclick=()=>start(next,'independent',{transferFrom:q.id});fresh.textContent='Try a fresh '+types[q.type].title+' in Topic 1.'+u.module}else{fresh.textContent='Choose another question';fresh.onclick=()=>uxNavigate({...uxRoute,view:'questions',unit:u.id,back:{...uxRoute},scroll:0,focus:null})}}
+  }}
+ }
+ act('uxBack',uxBack);act('uxExit',uxExit);
+};
 
-render();
+// UX-2 connected learning shell: UX-1 routes and Phase 2 educational state remain authoritative.
+const UX2_STAGES=[{id:'learn',name:'Learn',step:0},{id:'practise',name:'Practise',step:1},{id:'write',name:'Write',step:2},{id:'improve',name:'Improve',step:3},{id:'reflect',name:'Reflect',step:5}];
+const ux2Stages=d=>UX2_STAGES.filter(s=>d.mode!=='independent'||s.step>=2);
+const ux2StageFor=step=>step===4?'improve':UX2_STAGES.find(s=>s.step===step)?.id;
+function ux2OriginForMode(){return UX_TABS.includes(uxRoute?.tab)?uxRoute.tab:'lab'}
+function ux2OriginOf(d){return d.mode==='independent'?(UX_TABS.includes(d.ux2Origin)?d.ux2Origin:'lab'):d.mode}
+function ux2Pending(tab){return allDrafts().find(d=>d.mode==='independent'&&!d.p2?.milestone&&ux2OriginOf(d)===tab)}
+function ux2StageState(d,view=uxMark(d)){
+ const stages=ux2Stages(d),current=stages.findIndex(s=>s.id===ux2StageFor(view.step)),saved=stages.findIndex(s=>s.id===ux2StageFor(d.step));
+ return stages.map((s,i)=>({...s,i,status:i===current?'current':i<saved?'complete':i===saved?'resume':'locked',available:i<=saved,viewed:i===current,saved:i===saved}));
+}
+function ux2StageTarget(d,id){
+ const stages=ux2Stages(d),s=stages.find(x=>x.id===id),saved=stages.findIndex(x=>x.id===ux2StageFor(d.step));
+ if(!s||stages.indexOf(s)>saved)return null;
+ if(stages.indexOf(s)===saved)return uxMark(d);
+ return {...uxMark(d),step:s.step,drill:s.step===1?0:uxMark(d).drill,model:false};
+}
+function ux2StageOpen(id){const d=state.draft;if(page!=='lesson'||!d)return;const mark=ux2StageTarget(d,id);if(mark&&!uxSameMark(mark,uxRoute.mark))uxNavigate({...uxRoute,mark,scroll:0,focus:null})}
+function ux2HeaderMarkup(d,m=uxMark(d)){
+ const q=byQ(d.q),u=uxUnit(q),stages=ux2StageState(d,m),current=stages.find(s=>s.viewed),earlier=!uxSameMark(m,uxMark(d));
+ const subtitle=m.step===1&&d.p2?'Drill '+Math.min(m.drill+1,d.p2.plan.length)+' of '+d.p2.plan.length:m.step===3?'Read your coaching feedback':m.step===4?'Improve your own answer':m.step===5?'Compare and reflect':'';
+ return '<div class="ux2-toolbar"><button class="ghost" id="ux2Back" aria-label="Back to previous stage or page">← Back</button><button class="ghost" id="ux2Exit" aria-label="Save and exit to '+esc(uxMode(uxRoute?.tab||d.mode))+'">Save &amp; exit</button></div><p class="ux2-location">'+esc(uxTopic(u))+' › '+esc(u.code)+' · '+esc(u.title)+' <span>'+uxQuestion(q)+'</span></p><div class="ux2-stage-title"><strong>'+esc(current?.name||'Learn')+'</strong><span class="small">'+(earlier?'Reviewing an earlier stage · ':'')+'Stage '+((current?.i??0)+1)+' of '+stages.length+(subtitle?' · '+esc(subtitle):'')+'</span></div><ol class="ux2-stage-track" style="--ux2-count:'+stages.length+'" aria-label="Learning stages">'+stages.map(s=>{
+ const text=ux3Icon(s.status==='complete'?'check':s.status==='current'?'current':s.status==='resume'?'resume':'lock'),label=s.name+(s.status==='current'?' — viewing':s.status==='complete'?' — completed, review only':s.status==='resume'?' — return to current saved stage':' — not yet available');
+ const inner='<span class="ux2-stage-symbol" aria-hidden="true">'+text+'</span><span>'+esc(s.name)+'</span>';
+ if(s.available&&!s.viewed)return '<li><button type="button" class="ux2-stage '+s.status+'" data-ux2-stage="'+s.id+'" aria-label="'+esc(label)+'">'+inner+'</button></li>';
+ return '<li><span class="ux2-stage '+s.status+'" '+(s.viewed?'aria-current="step"':'aria-disabled="true"')+' aria-label="'+esc(label)+'">'+inner+'</span></li>';
+ }).join('')+'</ol>';
+}
+function ux2Hide(e){if(e){e.hidden=true;e.classList?.add('ux2-superseded');e.setAttribute?.('aria-hidden','true')}}
+function ux2MountHeader(d){
+ const wrap=main.querySelector('.lessonwrap');if(!wrap)return;
+ const oldBack=$('uxBack'),head=wrap.querySelector('.lessonhead'),toolbar=oldBack?.closest('.ux-detail-head');
+ if(toolbar){const parent=toolbar.parentElement;if(parent&&parent!==wrap)ux2Hide(parent);else ux2Hide(toolbar)}
+ if(head)ux2Hide(head);
+ Array.from(wrap.children).filter(e=>e.matches('.ux-crumb,.row,p.tag')).forEach(ux2Hide);
+ const h=document.createElement('header');h.className='ux2-flow-header';h.innerHTML=ux2HeaderMarkup(d,uxRoute.mark);wrap.prepend(h);
+ act('ux2Back',uxBack);act('ux2Exit',uxExit);bind('data-ux2-stage',ux2StageOpen);
+ if(uxSameMark(uxRoute.mark,uxMark(d))&&d.step===4){
+  const label=wrap.querySelector('label[for="rewrite"]'),q=byQ(d.q);
+  if(label){const prior=d.rounds.length?d.rounds.at(-1).answer:d.answer,context=document.createElement('div');context.className='ux2-revision-context';context.innerHTML=(d.mode==='independent'?'':p2WritingAim(q))+'<details class="ux2-previous"><summary>See your previous answer</summary>'+uxSavedText(d.rounds.length?'Previous revision':'First answer',prior)+'</details>';label.before(context)}
+ }
+}
+function ux2FreshOptions(type,from,topic=uxPrefs.topic){
+ const seen=p2Seen(),available=questions.filter(q=>q.type!=='mc'&&q.id!==from&&!seen.has(q.id)&&(!type||q.type===type));
+ return {local:available.find(q=>uxUnit(q).module===topic)||null,other:available.find(q=>uxUnit(q).module!==topic)||null,topic};
+}
+function ux2BeginFresh(type,from,milestone){
+ const topic=from&&byQ(from)?uxUnit(byQ(from)).module:uxPrefs.topic,{local,other}=ux2FreshOptions(type,from,topic);
+ if(local)return start(local,'independent',{transferFrom:from,milestone});
+ if(other)return uxNavigate({tab:uxRoute.tab,topic:uxRoute.topic,view:'transfer',origin:uxOrigin(),sourceTopic:topic,transferType:type||null,from:from||null,milestone:milestone||null,back:{...uxRoute}});
+ notify('No unseen question of this type remains. Review an existing answer or choose another skill.');
+}
+p2StartFresh=ux2BeginFresh;
+const ux2BaseValid=uxValid;
+uxValid=r=>ux2BaseValid(r)||!!(r&&r.view==='transfer'&&UX_TABS.includes(r.tab)&&UX_MODULES.includes(r.topic)&&UX_MODULES.includes(r.sourceTopic)&&(!r.transferType||Object.hasOwn(types,r.transferType))&&(!r.from||byQ(r.from)?.type!=='mc'&&byQ(r.from))&&(!r.milestone||[3,6,12,22].includes(r.milestone)));
+function ux2Transfer(){
+ navigation();
+ const r=uxRoute,{local,other}=ux2FreshOptions(r.transferType,r.from,r.sourceTopic),q=local||other,dest=q?uxUnit(q).module:null;
+ main.innerHTML=renderHeader()+'<div class="lessonwrap"><div class="ux-detail-head"><button class="ghost" id="ux2TransferBack">← Back</button><button class="ghost" id="ux2TransferExit">Save &amp; exit</button></div><section class="card lessoncard"><h1>'+(q&&dest!==r.sourceTopic?'Try a different topic?':q?'A fresh question is ready':'No fresh question available')+'</h1><p>'+(q&&dest!==r.sourceTopic?'There are no unseen '+(r.transferType?esc(types[r.transferType].title)+' ':'')+'written questions left in Topic 1.'+r.sourceTopic+'. The next unseen question is in Topic 1.'+dest+' — '+esc(group(dest))+'.':q?'This question is in your current topic.':'Review an existing answer or choose another skill.')+'</p>'+(q?'<div class="note"><strong>Topic 1.'+dest+' · '+esc(group(dest))+'</strong><p>'+uxQuestion(q)+' · Independent exam challenge</p></div><div class="actions"><button class="button" id="ux2TransferAccept">'+(dest!==r.sourceTopic?'Start in Topic 1.'+dest:'Start fresh question')+'</button><button class="ghost" id="ux2TransferStay">Stay in Topic 1.'+r.sourceTopic+'</button></div>':'<button class="button wide" id="ux2TransferStay">Return</button>')+'</section></div>';
+ act('ux2TransferAccept',()=>{const now=ux2FreshOptions(r.transferType,r.from,r.sourceTopic),a=local?now.local:now.other;if(a&&uxUnit(a).module===dest)start(a,'independent',{transferFrom:r.from||undefined,milestone:r.milestone||undefined});else render()});
+ act('ux2TransferStay',()=>r.back?uxNavigate(r.back,{restore:true}):uxExit());act('ux2TransferBack',()=>r.back?uxNavigate(r.back,{restore:true}):uxExit());act('ux2TransferExit',uxExit);act('profile',()=>go('progress'));updateSaveStatus();
+}
+const ux2DraftsMarkup=draftsMarkup;
+draftsMarkup=(filter=()=>true)=>ux2DraftsMarkup(d=>filter(d)&&(!['lab','practice'].includes(page)||d.mode!=='independent'||ux2OriginOf(d)===page));
+const ux2BaseLab=lab;
+lab=()=>{ux2BaseLab();act('independent',()=>{const d=ux2Pending('lab');if(d)return resume(draftKey(d));ux2BeginFresh()})};
+const ux2BasePractice=practice;
+practice=()=>{ux2BasePractice();act('p2Fresh',()=>{const d=ux2Pending('practice');if(d)return resume(draftKey(d));ux2BeginFresh()})};
+function ux2JourneyIndependent(){
+ const ds=allDrafts().filter(d=>d.mode==='independent'&&!d.p2?.milestone&&ux2OriginOf(d)==='path'&&uxUnit(byQ(d.q)).module===uxPrefs.topic);
+ const p=main.querySelector('.p2-path-card');if(!ds.length||!p)return;
+ const s=document.createElement('section');s.className='card saved-drafts';s.innerHTML='<h2>Unfinished independent challenges</h2><p>Return to your saved written answer when you are ready.</p>'+ds.map(uxDraftButton).join('');p.before(s);bindDrafts();
+}
+function ux2ResultActions(){
+ const card=main.querySelector('.result');if(!card||!result)return;
+ const q=byQ(result.q),u=uxUnit(q),ret=$('return'),review=$('uxReviewResult'),progressLink=$('progressLink');if(!ret)return;
+ let fresh=$('p2Transfer');
+ const options=ux2FreshOptions(q.type,q.id,u.module);
+ if(options.local||options.other){if(!fresh){fresh=document.createElement('button');fresh.id='p2Transfer';card.append(fresh)}
+ fresh.className='ghost wide';fresh.textContent=options.local?'Try a fresh '+types[q.type].title+' in Topic 1.'+u.module:'Explore a fresh '+types[q.type].title+' in Topic 1.'+uxUnit(options.other).module;fresh.onclick=()=>ux2BeginFresh(q.type,q.id)}
+ else if(fresh){fresh.className='ghost wide';fresh.textContent='Choose another question';fresh.onclick=()=>uxNavigate({...uxRoute,view:'questions',unit:u.id,back:{...uxRoute},scroll:0,focus:null})}
+ const actions=document.createElement('div');actions.className='ux2-result-actions';ret.className='button wide';ret.style.marginTop='0';ret.textContent=({path:'Continue my journey',lab:'Return to Exam Lab',practice:'Return to Training',progress:'Return to Progress'})[uxRoute.tab]||'Continue learning';actions.append(ret);
+ if(review){review.className='ghost wide';review.style.marginTop='0';review.onclick=()=>uxOpenReview(uxRoute.i,true);actions.append(review)}
+ if(fresh){fresh.style.marginTop='0';actions.append(fresh)}
+ const finishToday=document.createElement('button');finishToday.id='ux2FinishToday';finishToday.className='ghost wide';finishToday.textContent='Finish for today';finishToday.onclick=()=>{uxExit();notify(storageOK?'Session finished. Your work is saved on this device.':'Session finished. Your work is not saved — export a backup.')};actions.append(finishToday);
+ if(progressLink){progressLink.className='ghost wide';progressLink.style.marginTop='0';actions.append(progressLink)}
+ card.append(actions);
+}
+function ux2ArrangeActions(){for(const group of main.querySelectorAll('.lessoncard > .actions')){const primary=group.querySelector('button.button');if(primary&&group.firstElementChild!==primary)group.prepend(primary)}}
+const ux2BaseRender=render;
+render=()=>{
+ if(page==='transfer')return ux2Transfer();
+ ux2BaseRender();
+ if(page==='lesson'&&state.draft)ux2MountHeader(state.draft);
+ if(page==='lesson'||page==='drill')ux2ArrangeActions();
+ if(page==='result')ux2ResultActions();
+ if(page==='path')ux2JourneyIndependent();
+};
+
+// UX-3 presentation only. No timers, synthetic grades, data migration or network calls.
+function ux3Icon(name){
+ const glyphs={
+  path:'<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a4 4 0 0 0 0-8h-4a3 3 0 0 1 0-6h7"/>',
+  lab:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h4"/><path d="m14 17 2 2 4-4"/>',
+  practice:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  progress:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V9M16 16V5"/>',
+  check:'<path d="m5 12 4 4L19 6"/>', current:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>',
+  resume:'<path d="m8 5 11 7-11 7z"/>', lock:'<rect x="6" y="10" width="12" height="11" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+  book:'<path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v14"/>',
+  back:'<path d="M19 12H5m7 7-7-7 7-7"/>',reward:'<path d="m12 3 2.8 6 6.5.8-4.8 4.6 1.1 6.6-5.6-3.1-5.6 3.1 1.1-6.6-4.8-4.6 6.5-.8z"/>'
+ };
+ return '<svg class="ux3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(glyphs[name]||glyphs.book)+'</svg>';
+}
+const UX3_DURATION={"press":100,"select":130,"nav":220,"step":320,"reveal":280,"sheet":350,"progress":500,"celebration":650};
+const UX3_EASE={"press":"cubic-bezier(.2,.6,.3,1)","select":"cubic-bezier(.2,.55,.3,1)","nav":"cubic-bezier(.25,.35,.35,1)","step":"cubic-bezier(.25,.35,.35,1)","reveal":"cubic-bezier(.24,.32,.3,1)","sheet":"cubic-bezier(.24,.32,.3,1)","progress":"cubic-bezier(.35,0,.25,1)","celebration":"linear"};
+const ux3Preference=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+const ux3Running=new Set();
+let ux3Previous=null;
+const ux3MeterMemory=new Map();
+const ux3MotionAllowed=()=>!!ux3Preference&&!ux3Preference.matches;
+function ux3Cancel(){for(const a of [...ux3Running]){a.cancel();ux3Running.delete(a)}}
+function ux3Animate(node,frames,token){
+ if(!node||!ux3MotionAllowed()||typeof node.animate!=='function')return null;
+ try{
+  // State and focus are already committed. Unsupported animation APIs fail open.
+  const a=node.animate(frames,{duration:UX3_DURATION[token],easing:UX3_EASE[token]||UX3_EASE.step,fill:'none'});
+  ux3Running.add(a);
+  a.onfinish=a.oncancel=()=>ux3Running.delete(a);
+  return a;
+ }catch{return null}
+}
+const ux3OnPreference=()=>{if(!ux3MotionAllowed())ux3Cancel()};
+if(ux3Preference?.addEventListener)ux3Preference.addEventListener('change',ux3OnPreference);
+else ux3Preference?.addListener?.(ux3OnPreference);
+window.addEventListener('pagehide',ux3Cancel);
+function ux3RouteCopy(r){return r?{tab:r.tab,view:r.view,topic:r.topic,epoch:r.epoch,key:r.key,i:r.i,unit:r.unit,drill:r.drill,mark:r.mark?{...r.mark}:null,scroll:r.scroll||0,back:r.back?{view:r.back.view,i:r.back.i}:null}:null}
+function ux3CompareMark(a,b){for(const key of ['rounds','step','drill','model']){const diff=Number(b?.[key]||0)-Number(a?.[key]||0);if(diff)return Math.sign(diff)}return 0}
+function ux3Transition(a,b){
+ if(!a||!b)return null;
+ if(a.tab!==b.tab)return {token:'nav',direction:0};
+ if(a.view===b.view&&a.topic!==b.topic)return {token:'nav',direction:Math.sign(b.topic-a.topic)};
+ if(a.view===b.view){
+  if(a.view==='lesson'&&a.key===b.key){const direction=ux3CompareMark(a.mark,b.mark);return direction?{token:'step',direction}:null}
+  if(a.key!==b.key||a.i!==b.i||a.unit!==b.unit||a.drill!==b.drill)return {token:'step',direction:1};
+  return null;
+ }
+ if(UX_TABS.includes(b.view))return {token:'nav',direction:-1};
+ if(UX_TABS.includes(a.view))return {token:'step',direction:1};
+ if(a.back?.view===b.view)return {token:'step',direction:-1};
+ if(b.back?.view===a.view)return {token:'step',direction:1};
+ const rank={attempts:1,questions:2,transfer:2,lesson:3,drill:3,result:4,review:5};
+ return {token:'step',direction:Math.sign((rank[b.view]||0)-(rank[a.view]||0))||1};
+}
+function ux3Enter(node,{token,direction},restore=false){
+ const x=restore?0:direction*(token==='step'?12:8);
+ ux3Animate(node,[{opacity:.94,transform:'translateX('+x+'px)'},{opacity:1,transform:'translateX(0)'}],token);
+}
+function ux3Reveal(node,token='reveal'){
+ if(!node||node.hidden)return;
+ ux3Animate(node,[{opacity:.9,transform:'translateY(-7px) scale(.985)',transformOrigin:'top left'},{opacity:1,transform:'translateY(0) scale(1)',transformOrigin:'top left'}],token);
+}
+function ux3Decorate(){
+ for(const id of ['uxBack','ux2Back','ux2TransferBack','p2Back']){
+  const b=$(id);
+  if(b&&typeof b.textContent==='string'&&b.textContent.startsWith('←')){
+   const text=b.textContent.slice(1).trim();
+   b.classList?.add('ux3-back');b.innerHTML=ux3Icon('back')+esc(text);
+  }
+ }
+ // Only explicit disclosure, not every rerender or initially open saved feedback.
+ for(const detail of main.querySelectorAll('details')){
+  let open=detail.open;
+  detail.addEventListener?.('toggle',()=>{
+   if(detail.open&&!open)for(const child of detail.children)if(child.tagName!=='SUMMARY')ux3Reveal(child,'sheet');
+   open=detail.open;
+  });
+ }
+ const reward=main.querySelector('.result > .metric');
+ if(reward&&result){
+  reward.innerHTML=(result.xp>0?ux3Icon('reward'):'')+'<span>'+esc(result.xp>0?'+'+result.xp+' XP':'0 XP')+'</span>';
+ }
+}
+const ux3BaseSaveStatus=updateSaveStatus;
+updateSaveStatus=()=>{
+ ux3BaseSaveStatus();
+ const status=storageOK?'saved':'failed';
+ document.querySelectorAll('[data-save-status]').forEach(e=>{
+  e.classList?.add('ux3-save');if(e.getAttribute?.('data-ux3-save')!==status)e.setAttribute?.('data-ux3-save',status)
+ });
+};
+function ux3Snapshot(){
+ const d=state.draft,route=ux3RouteCopy(uxRoute);
+ // Scope visual meter continuity by page and topic. Never use answer text or persist animation state.
+ const meters=Array.from(main.querySelectorAll('.meter')).filter(e=>!e.closest('.ux2-superseded')).map(e=>({value:Number(e.getAttribute('aria-valuenow')),bar:e.querySelector('i')}));
+ return {route,xp:state.xp,count:state.history.length,hint:!!d?.hint,meters};
+}
+function ux3Progress(previous,now){
+ const r=now.route,scope=r&&['path','progress'].includes(r.view)?[r.epoch,r.view,r.topic].join(':'):null;
+ const prior=scope?ux3MeterMemory.get(scope):previous?.route?.view===r?.view&&previous?.route?.topic===r?.topic?previous?.meters:null;
+ if(scope){
+  // Numeric prior values only, bounded to the two topics and current import epoch.
+  for(const key of ux3MeterMemory.keys())if(!key.startsWith(r.epoch+':'))ux3MeterMemory.delete(key);
+  ux3MeterMemory.set(scope,now.meters.map(({value})=>({value})));
+ }
+ if(!prior||prior.length!==now.meters.length)return;
+ for(let i=0;i<now.meters.length;i++){
+  const from=prior[i].value,to=now.meters[i].value;
+  if(Number.isFinite(from)&&Number.isFinite(to)&&from!==to&&to>0&&now.meters[i].bar)
+   ux3Animate(now.meters[i].bar,[{transform:'scaleX('+Math.max(0,from/to)+')'},{transform:'scaleX(1)'}],'progress');
+ }
+}
+function ux3After(previous,now){
+ ux3Progress(previous,now);
+ if(!previous)return; // No entrance or reward celebration on first load.
+ const motion=ux3Transition(previous.route,now.route);
+ if(motion){
+  const target=main.querySelector('.lessoncard,.result')||main.querySelector('.hero')||main.querySelector('.sectionhead');
+  ux3Enter(target, motion, !!now.route?.scroll);
+ }
+ if(!motion&&now.hint&&!previous.hint&&now.route?.view==='lesson')ux3Reveal($('hint')?.nextElementSibling);
+ // Actual new saved history only. Back/Forward, review, reload and replay XP do not re-award.
+ if(storageOK&&now.route?.view==='result'&&now.count>previous.count&&result===state.history.at(-1)){
+  ux3Animate(main.querySelector('.result .lumi'),[{transform:'scale(1) translateY(0)',offset:0,easing:'cubic-bezier(.3,.1,.45,1)'},{transform:'scale(1.04,.97) translateY(-2px)',offset:.20,easing:'cubic-bezier(.25,.35,.35,1)'},{transform:'scale(.99,1.03) translateY(-7px)',offset:.46,easing:'cubic-bezier(.35,0,.25,1)'},{transform:'scale(1) translateY(0)',offset:.88},{transform:'scale(1) translateY(0)',offset:1}],'celebration');
+  if(result.xp>0&&now.xp>previous.xp)ux3Animate(main.querySelector('.result > .metric .ux3-icon'),[{transform:'scale(.94) rotate(-4deg)',offset:0,easing:'cubic-bezier(.25,.35,.35,1)'},{transform:'scale(1.08) rotate(3deg)',offset:.43,easing:'cubic-bezier(.35,0,.25,1)'},{transform:'scale(1) rotate(0)',offset:.91},{transform:'scale(1) rotate(0)',offset:1}],'celebration');
+ }
+ // Correct drill feedback, only on an actual ledger increase, not retry or selecting options.
+ if(storageOK&&!motion&&now.xp>previous.xp&&['lesson','drill'].includes(now.route?.view))ux3Reveal(main.querySelector('.feedback:not(.warn)'));
+}
+const ux3BaseRender=render;
+render=()=>{
+ const before=ux3Previous;
+ ux3Cancel();
+ ux3BaseRender();
+ ux3Decorate();
+ const after=ux3Snapshot();
+ ux3Previous=after;
+ ux3After(before,after);
+};
+// Native controls retain instant actions and focus; only reveal a genuinely opened panel.
+document.addEventListener('click',e=>{
+ const button=e.target.closest?.('button');
+ if(button?.id==='p2Explain')ux3Reveal($('p2Explanation'),'sheet');
+ if(button?.id==='showPacket')ux3Reveal($('packetBox'),'sheet');
+});
+
+// Release safeguards: retain the exact saved payload until an explicit, successful replacement.
+const UX4_MODE=['path','lab','practice','independent'];
+const ux4Plain=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+const ux4Optional=(o,k,ok)=>!(k in o)||ok(o[k]);
+const ux4Checks=(list,q)=>Array.isArray(list)&&list.every(i=>Number.isInteger(i)&&i>=0&&i<q.points.length);
+const ux4Written=o=>ux4Plain(o)&&ux4Optional(o,'rounds',a=>Array.isArray(a)&&a.every(r=>ux4Plain(r)&&typeof r.answer==='string'))&&ux4Optional(o,'aiNotes',n=>ux4Plain(n)&&Object.values(n).every(v=>typeof v==='string'))&&ux4Optional(o,'modelRevealed',v=>typeof v==='boolean');
+const ux4DraftValid=validDraft,ux4BackupValid=validBackup;
+validDraft=d=>ux4Plain(d)&&ux4DraftValid(d)&&ux4Written(d)&&ux4Checks(d.firstChecks,byQ(d.q))&&ux4Checks(d.finalChecks,byQ(d.q))&&(!d.p2||(d.p2.plan.every(id=>Object.hasOwn(d.p2.records,id))&&(d.step!==1||d.p2.index<d.p2.plan.length)));
+validBackup=x=>{
+ try{return ux4Plain(x)&&ux4Plain(x.completed)&&ux4Plain(x.dates)&&ux4BackupValid(x)&&x.history.every(h=>{
+   const q=byQ(h.q);
+   return ux4Written(h)&&q.type!=='mc'&&q.topic===h.topic&&Number.isInteger(h.total)&&h.total>0&&ux4Checks(h.firstChecks,q)&&ux4Checks(h.finalChecks,q)&&ux4Optional(h,'mode',m=>UX4_MODE.includes(m))&&ux4Optional(h,'p2',p=>ux4Plain(p)&&typeof p.fresh==='boolean'&&Array.isArray(p.drills)&&p.drills.every(id=>P2_BY(id))&&(!p.milestone||[3,6,12,22].includes(p.milestone))&&(!p.transferFrom||byQ(p.transferFrom)));
+ })}catch{return false}
+};
+function ux4Conflict(){storageOK=false;updateSaveStatus();notify('Progress changed in another tab or storage is unavailable. Export your current work, then close other tabs and reload.');return false}
+function ux4ReadForRestore(){try{const before=localStorage.getItem(KEY);if(before===lastSaved)return {before}}catch{}ux4Conflict();return null}
+function ux4Restore(x,token){
+ if(!token||!validBackup(x)){notify('This backup could not be imported. Existing progress was not replaced.');return false}
+ const next=normalise(x),raw=JSON.stringify(next);
+ if(!confirm('Replace the current progress with this backup? Export your current progress first if you need to keep it.'))return false;
+ try{
+   if(token.before!==lastSaved||localStorage.getItem(KEY)!==token.before)return ux4Conflict();
+   localStorage.setItem(KEY,raw);
+ }catch{return ux4Conflict()}
+ state=next;lastSaved=raw;readFailed=false;storageOK=true;result=null;
+ uxPrefs.epoch++;uxPrefs.scroll={};uxFilters={topic:'all',type:'all',status:'all',question:''};
+ uxNavigate(uxHome('progress'),{replace:true,pop:true});notify('Progress restored');return true;
+}
+async function ux4ImportFile(e){
+ const file=e.target.files[0];if(!file)return;
+ const token=ux4ReadForRestore();if(!token)return;
+ try{const x=JSON.parse(await file.text());ux4Restore(x,token)}
+ catch{notify('This backup could not be imported. Existing progress was not replaced.')}
+ finally{e.target.value=''}
+}
+function ux4RawExport(){
+ if(!readFailed||typeof lastSaved!=='string')return;
+ const blob=new Blob([lastSaved],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='lumen8-unreadable-progress.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)
+}
+const ux4BaseProgress=progress;
+progress=()=>{
+ ux4BaseProgress();$('file').onchange=ux4ImportFile;
+ if(readFailed&&typeof lastSaved==='string'){
+   const panel=document.createElement('section');panel.className='card';panel.innerHTML='<h2>Recover unreadable progress</h2><p>The saved data could not be opened. It has not been overwritten. Download the original data before importing a verified backup.</p><button class="ghost" id="ux4Raw">Download original saved data</button>';main.append(panel);act('ux4Raw',ux4RawExport)
+ }
+};
+// Keep the legacy completion gate as strict as Phase 2; a historical screen cannot finish a draft.
+const ux4BaseFinish=finish;
+finish=()=>{const d=state.draft;if(page!=='lesson'||!d||d.step!==5||!d.modelRevealed||!uxSameMark(uxRoute.mark,uxMark(d))||d.answer.trim().length<3)return;return ux4BaseFinish()};
+
+load();
+uxBoot();
 
 // Safari's visual viewport shrinks on keyboard opening; hide bottom nav only while editing.
 const viewport=window.visualViewport;
