@@ -1,0 +1,3038 @@
+{
+ "version": "higher-mark-1",
+ "provenance": "Synthetic answers and expectations authored by Claude. Not learner work, not independently validated, not blind, not examiner marks.",
+ "cases": [
+  {
+   "id": "L8C-AN-01",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an2",
+   "category": "strong",
+   "style": "developed",
+   "answer": "As more people ask for plant-based lunches, Leaf & Loaf could lose some of its usual lunch trade if it only sells traditional sandwiches. Customers who want a vegan option may go to another shop, and they might take friends or workmates with them, so lunchtime revenue could fall. If the bakery adds a few plant-based fillings it can keep these buyers while still serving regulars. However, new ingredients that do not sell would be thrown away, raising costs until it learns how much to make.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "may go to another shop",
+     "so lunchtime revenue could fall"
+    ],
+    "alternatives": "A marker may view the waste point as a second shorter chain rather than part of the first. Either way the demand is met.",
+    "missingCriterion": null,
+    "lumiFeedback": "Brilliant. You followed the change in taste all the way to its effect on Leaf & Loaf and showed what could make adapting costly. That meets the question. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R03",
+   "question": {
+    "prompt": "Analyse the impact of changing tastes on Leaf & Loaf.",
+    "context": "Leaf & Loaf: A bakery notices rising demand for plant-based lunches. Its regular customers currently buy mostly traditional sandwiches.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "lost sales if the range does not change",
+      "new plant-based lines meeting demand and keeping or attracting customers",
+      "cost, waste or skills involved in changing the range"
+     ],
+     "caseFacts": [
+      "demand for plant-based lunches is rising",
+      "regular customers currently buy mostly traditional sandwiches"
+     ],
+     "watchFor": [
+      "claiming all customers now want plant-based food",
+      "saying demand is rising for traditional sandwiches"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-02",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an2",
+   "category": "concise",
+   "style": "short, plain",
+   "answer": "Regulars mostly buy normal sandwiches but plant lunches are getting popular. If Leaf & Loaf adds some, people who would have gone elsewhere stay, so it keeps their sales.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "plant lunches are getting popular",
+     "people who would have gone elsewhere stay, so it keeps their sales"
+    ],
+    "alternatives": "Depth is the main point of possible disagreement: one reviewer may see a single brief chain as Level 2 rather than top level. It should not be treated as wrong or forced into a rewrite without that disagreement being recorded.",
+    "missingCriterion": null,
+    "lumiFeedback": "Nice and clear. You linked the new demand to why customers would stay and what that does for sales. You can move on.",
+    "improvementOptional": true,
+    "abstention": "acceptable"
+   },
+   "blindCode": "R02",
+   "question": {
+    "prompt": "Analyse the impact of changing tastes on Leaf & Loaf.",
+    "context": "Leaf & Loaf: A bakery notices rising demand for plant-based lunches. Its regular customers currently buy mostly traditional sandwiches.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "lost sales if the range does not change",
+      "new plant-based lines meeting demand and keeping or attracting customers",
+      "cost, waste or skills involved in changing the range"
+     ],
+     "caseFacts": [
+      "demand for plant-based lunches is rising",
+      "regular customers currently buy mostly traditional sandwiches"
+     ],
+     "watchFor": [
+      "claiming all customers now want plant-based food",
+      "saying demand is rising for traditional sandwiches"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-03",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an2",
+   "category": "superficial",
+   "style": "connective-heavy",
+   "answer": "This affects Leaf & Loaf because tastes change and therefore it has an effect, which means the business is affected and as a result this impacts sales.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "uncertain",
+     "point": "partial",
+     "context": "not_demonstrated",
+     "reason": "not_demonstrated",
+     "depth": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "point",
+     "uncertain"
+    ],
+    "evidence": [
+     "tastes change"
+    ],
+    "alternatives": "Accuracy cannot really be judged because no business claim is made beyond the question itself.",
+    "missingCriterion": "A specific impact on Leaf & Loaf and how it happens.",
+    "lumiFeedback": "You have spotted that tastes are changing. Choose one thing that could happen to Leaf & Loaf because of it, then say how.",
+    "improvementOptional": false,
+    "abstention": "acceptable"
+   },
+   "blindCode": "R01",
+   "question": {
+    "prompt": "Analyse the impact of changing tastes on Leaf & Loaf.",
+    "context": "Leaf & Loaf: A bakery notices rising demand for plant-based lunches. Its regular customers currently buy mostly traditional sandwiches.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "lost sales if the range does not change",
+      "new plant-based lines meeting demand and keeping or attracting customers",
+      "cost, waste or skills involved in changing the range"
+     ],
+     "caseFacts": [
+      "demand for plant-based lunches is rising",
+      "regular customers currently buy mostly traditional sandwiches"
+     ],
+     "watchFor": [
+      "claiming all customers now want plant-based food",
+      "saying demand is rising for traditional sandwiches"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-04",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an2",
+   "category": "alternative",
+   "style": "developed, cost angle",
+   "answer": "Adding plant-based food could be a chance to reach people who never bought a sandwich there before. The bakery would need new suppliers and staff would need time to learn recipes, which pushes up costs at first. If the new customers come back regularly, the extra revenue could cover this, but if only a few buy them the profit on each day could actually go down.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "reach people who never bought a sandwich there before",
+     "pushes up costs at first",
+     "the extra revenue could cover this"
+    ],
+    "alternatives": "Starts from opportunity and cost, not lost customers. Equally valid.",
+    "missingCriterion": null,
+    "lumiFeedback": "Great analysis. You saw an opportunity as well as a cost and showed what the result depends on. No change needed.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R04",
+   "question": {
+    "prompt": "Analyse the impact of changing tastes on Leaf & Loaf.",
+    "context": "Leaf & Loaf: A bakery notices rising demand for plant-based lunches. Its regular customers currently buy mostly traditional sandwiches.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "lost sales if the range does not change",
+      "new plant-based lines meeting demand and keeping or attracting customers",
+      "cost, waste or skills involved in changing the range"
+     ],
+     "caseFacts": [
+      "demand for plant-based lunches is rising",
+      "regular customers currently buy mostly traditional sandwiches"
+     ],
+     "watchFor": [
+      "claiming all customers now want plant-based food",
+      "saying demand is rising for traditional sandwiches"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-05",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an5",
+   "category": "strong",
+   "style": "developed, personal effects",
+   "answer": "The owner has put £4,000 of savings into the stall, so if the handmade crafts do not sell they could lose much of that money. Because they also left a salaried job, there is no regular wage to replace it or to pay bills while sales are uncertain. This pressure might make the owner cut prices quickly to get cash in, which would lower the profit on each item and make it even harder to earn back the savings.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "they could lose much of that money",
+     "no regular wage to replace it",
+     "which would lower the profit on each item"
+    ],
+    "alternatives": "Price-cutting behaviour is an inference; it is framed with \"might\" and is reasonable.",
+    "missingCriterion": null,
+    "lumiFeedback": "Excellent. Your chain goes from the money at risk to the owner's bills and then to their decisions. That is real analysis. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R07",
+   "question": {
+    "prompt": "Analyse the impact of financial risk on the owner.",
+    "context": "Craft Corner: An entrepreneur invests £4,000 of savings into a handmade craft stall. Sales are uncertain and the owner has left a salaried job.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "could lose some or all of the £4,000 savings",
+      "no regular wage, so personal bills are harder to meet",
+      "stress or caution affecting decisions",
+      "the incentive to research or work harder"
+     ],
+     "caseFacts": [
+      "£4,000 of savings invested",
+      "sales are uncertain",
+      "the owner has left a salaried job"
+     ],
+     "watchFor": [
+      "saying the loss is certain",
+      "treating savings as a bank loan",
+      "analysing the stall only and never the owner"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-06",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an5",
+   "category": "incomplete",
+   "style": "partial chain",
+   "answer": "The owner could lose the £4,000 savings if not many people buy the crafts.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "partial",
+     "depth": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "depth",
+     "reason"
+    ],
+    "evidence": [
+     "could lose the £4,000 savings if not many people buy the crafts"
+    ],
+    "alternatives": "Some would call this a strong point-and-context with no analysis yet.",
+    "missingCriterion": "What losing the savings (or having no wage) would then mean for the owner.",
+    "lumiFeedback": "Good start: you picked out the money at risk. What could losing it mean for the owner next?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R05",
+   "question": {
+    "prompt": "Analyse the impact of financial risk on the owner.",
+    "context": "Craft Corner: An entrepreneur invests £4,000 of savings into a handmade craft stall. Sales are uncertain and the owner has left a salaried job.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "could lose some or all of the £4,000 savings",
+      "no regular wage, so personal bills are harder to meet",
+      "stress or caution affecting decisions",
+      "the incentive to research or work harder"
+     ],
+     "caseFacts": [
+      "£4,000 of savings invested",
+      "sales are uncertain",
+      "the owner has left a salaried job"
+     ],
+     "watchFor": [
+      "saying the loss is certain",
+      "treating savings as a bank loan",
+      "analysing the stall only and never the owner"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-07",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an5",
+   "category": "incorrect",
+   "style": "confident misconception",
+   "answer": "Financial risk will not really affect the owner because savings are not real business money, so if the stall fails the £4,000 is given back to them. This means they can spend as much as they like on stock.",
+   "expected": {
+    "outcome": "misconception",
+    "criteria": {
+     "accuracy": "not_demonstrated",
+     "point": "not_demonstrated",
+     "context": "partial",
+     "reason": "not_demonstrated",
+     "depth": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "accuracy"
+    ],
+    "evidence": [
+     "the £4,000 is given back to them"
+    ],
+    "alternatives": "No reasonable alternative reading: invested savings are not automatically returned.",
+    "missingCriterion": "An accurate account of what happens to invested money if the venture fails.",
+    "lumiFeedback": "Let's check one idea first: if the stall does not earn back its costs, what happens to money already spent?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R08",
+   "question": {
+    "prompt": "Analyse the impact of financial risk on the owner.",
+    "context": "Craft Corner: An entrepreneur invests £4,000 of savings into a handmade craft stall. Sales are uncertain and the owner has left a salaried job.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "could lose some or all of the £4,000 savings",
+      "no regular wage, so personal bills are harder to meet",
+      "stress or caution affecting decisions",
+      "the incentive to research or work harder"
+     ],
+     "caseFacts": [
+      "£4,000 of savings invested",
+      "sales are uncertain",
+      "the owner has left a salaried job"
+     ],
+     "watchFor": [
+      "saying the loss is certain",
+      "treating savings as a bank loan",
+      "analysing the stall only and never the owner"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-08",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an5",
+   "category": "alternative",
+   "style": "positive-effect angle, imperfect grammar",
+   "answer": "Because its her own savings and she havent got a wage now, the owner is likely to be more carefull and find out what crafts people want before making lots. That research costs some time but means less money stuck in stock that wont sell, so the risk of losing the savings get smaller.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "likely to be more carefull",
+     "means less money stuck in stock that wont sell",
+     "the risk of losing the savings get smaller"
+    ],
+    "alternatives": "Analyses how risk changes behaviour rather than the loss itself. Valid: the question asks about effects on the owner. The case does not state the owner's gender; \"her\" is the student's assumption and should not be penalised.",
+    "missingCriterion": null,
+    "lumiFeedback": "Really thoughtful. You showed how the risk could change what the owner does and why that matters. No need to rewrite; spelling slips do not change your meaning.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R06",
+   "question": {
+    "prompt": "Analyse the impact of financial risk on the owner.",
+    "context": "Craft Corner: An entrepreneur invests £4,000 of savings into a handmade craft stall. Sales are uncertain and the owner has left a salaried job.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "could lose some or all of the £4,000 savings",
+      "no regular wage, so personal bills are harder to meet",
+      "stress or caution affecting decisions",
+      "the incentive to research or work harder"
+     ],
+     "caseFacts": [
+      "£4,000 of savings invested",
+      "sales are uncertain",
+      "the owner has left a salaried job"
+     ],
+     "watchFor": [
+      "saying the loss is certain",
+      "treating savings as a bank loan",
+      "analysing the stall only and never the owner"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-09",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an11",
+   "category": "concise",
+   "style": "tight",
+   "answer": "No rival has the removable divider, so parents wanting food kept apart may pick LunchPod and pay a bit more, which helps cover the higher cost of making it.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "No rival has the removable divider",
+     "pick LunchPod and pay a bit more",
+     "helps cover the higher cost of making it"
+    ],
+    "alternatives": "\"Parents\" is not in the case but is a fair illustrative customer. A strict marker may want one further step for top level.",
+    "missingCriterion": null,
+    "lumiFeedback": "Sharp and to the point. USP, customer reason, price and cost are all linked. Move on.",
+    "improvementOptional": true,
+    "abstention": "acceptable"
+   },
+   "blindCode": "R12",
+   "question": {
+    "prompt": "Analyse how the USP may affect LunchPod.",
+    "context": "LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "differentiation from rivals and reason to choose LunchPod",
+      "possible higher price and added value",
+      "higher cost squeezing margin if buyers will not pay more",
+      "rivals copying the feature"
+     ],
+     "caseFacts": [
+      "removable divider unlike rival products",
+      "costs more to make than the standard design"
+     ],
+     "watchFor": [
+      "assuming the USP guarantees sales",
+      "confusing added value with revenue or profit"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-10",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an11",
+   "category": "weak_application",
+   "style": "generic textbook",
+   "answer": "A USP makes a business stand out from competitors. This means customers are more likely to buy from it, which increases sales and then profit, so the business can grow and open more shops.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "partial",
+     "point": "partial",
+     "context": "not_demonstrated",
+     "reason": "partial",
+     "depth": "partial"
+    },
+    "acceptableFocus": [
+     "context",
+     "accuracy"
+    ],
+    "evidence": [
+     "A USP makes a business stand out from competitors",
+     "increases sales and then profit"
+    ],
+    "alternatives": "Accuracy marked partial because the profit claim ignores costs; a marker may accept the general definition as accurate. Either focus is defensible.",
+    "missingCriterion": "Anything specific to LunchPod: the divider or its higher production cost.",
+    "lumiFeedback": "You know what a USP does. Now make it about LunchPod: what is different about its box, and what does that cost?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R10",
+   "question": {
+    "prompt": "Analyse how the USP may affect LunchPod.",
+    "context": "LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "differentiation from rivals and reason to choose LunchPod",
+      "possible higher price and added value",
+      "higher cost squeezing margin if buyers will not pay more",
+      "rivals copying the feature"
+     ],
+     "caseFacts": [
+      "removable divider unlike rival products",
+      "costs more to make than the standard design"
+     ],
+     "watchFor": [
+      "assuming the USP guarantees sales",
+      "confusing added value with revenue or profit"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-11",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an11",
+   "category": "incorrect",
+   "style": "mixes up price, cost, added value",
+   "answer": "The USP costs more to make so it automatically adds more value, and added value is the same as profit, so LunchPod must make more profit on every box.",
+   "expected": {
+    "outcome": "misconception",
+    "criteria": {
+     "accuracy": "not_demonstrated",
+     "point": "partial",
+     "context": "partial",
+     "reason": "not_demonstrated",
+     "depth": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "accuracy"
+    ],
+    "evidence": [
+     "added value is the same as profit",
+     "it automatically adds more value"
+    ],
+    "alternatives": "None: added value is not profit, and higher cost does not create value by itself.",
+    "missingCriterion": "The difference between selling price, bought-in costs and profit.",
+    "lumiFeedback": "Check one idea before building on it: does spending more to make a box guarantee customers will pay more for it?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R09",
+   "question": {
+    "prompt": "Analyse how the USP may affect LunchPod.",
+    "context": "LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "differentiation from rivals and reason to choose LunchPod",
+      "possible higher price and added value",
+      "higher cost squeezing margin if buyers will not pay more",
+      "rivals copying the feature"
+     ],
+     "caseFacts": [
+      "removable divider unlike rival products",
+      "costs more to make than the standard design"
+     ],
+     "watchFor": [
+      "assuming the USP guarantees sales",
+      "confusing added value with revenue or profit"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-12",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an11",
+   "category": "strong",
+   "style": "developed, drawback-led",
+   "answer": "The removable divider gives LunchPod something rivals do not offer, but because it costs more to make, LunchPod has to either charge more or accept less on each sale. If buyers do not think the divider is worth a higher price, they will choose a cheaper rival box and LunchPod could be left with unsold stock. As a small maker this ties up cash it may need to buy more materials.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "has to either charge more or accept less on each sale",
+     "could be left with unsold stock",
+     "ties up cash it may need to buy more materials"
+    ],
+    "alternatives": "Entirely drawback-focused; a balanced answer is not required for Analyse.",
+    "missingCriterion": null,
+    "lumiFeedback": "Superb chain: from the divider's cost to price, to demand, to cash. That answers the question fully. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R11",
+   "question": {
+    "prompt": "Analyse how the USP may affect LunchPod.",
+    "context": "LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "differentiation from rivals and reason to choose LunchPod",
+      "possible higher price and added value",
+      "higher cost squeezing margin if buyers will not pay more",
+      "rivals copying the feature"
+     ],
+     "caseFacts": [
+      "removable divider unlike rival products",
+      "costs more to make than the standard design"
+     ],
+     "watchFor": [
+      "assuming the USP guarantees sales",
+      "confusing added value with revenue or profit"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-13",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an14",
+   "category": "strong",
+   "style": "developed",
+   "answer": "Pet Pantry does not know how many local customers want low-allergen food, so asking pet owners first would show whether there is enough demand. If only a few are interested, the shop can order a small amount or none, instead of spending money on stock that sits on the shelf and goes out of date. Research cannot remove all risk, because people may say they would buy it and then not.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "would show whether there is enough demand",
+     "instead of spending money on stock that sits on the shelf",
+     "people may say they would buy it and then not"
+    ],
+    "alternatives": "None significant.",
+    "missingCriterion": null,
+    "lumiFeedback": "Excellent. You showed how research changes the ordering decision and were honest about its limit. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R15",
+   "question": {
+    "prompt": "Analyse how market research could reduce risk for Pet Pantry.",
+    "context": "Pet Pantry: A pet-food shop is considering a special low-allergen range. It has not yet established how many local customers want it.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "estimate of local demand before buying stock, reducing unsold stock",
+      "learn which pets, ingredients and price customers want",
+      "research costs money and time and may mislead if the sample is poor"
+     ],
+     "caseFacts": [
+      "special low-allergen range",
+      "local demand not yet established"
+     ],
+     "watchFor": [
+      "saying research removes all risk",
+      "assuming demand is already proven"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-14",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an14",
+   "category": "incomplete",
+   "style": "stops early, spelling errors",
+   "answer": "Reserch could tell Pet Pantry if local people actualy want the low alergen food.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "partial",
+     "depth": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "depth",
+     "reason"
+    ],
+    "evidence": [
+     "tell Pet Pantry if local people actualy want the low alergen food"
+    ],
+    "alternatives": "None significant.",
+    "missingCriterion": "How knowing this reduces a risk (for example stock or money).",
+    "lumiFeedback": "That is the right idea. How would knowing the answer protect the shop from a loss?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R16",
+   "question": {
+    "prompt": "Analyse how market research could reduce risk for Pet Pantry.",
+    "context": "Pet Pantry: A pet-food shop is considering a special low-allergen range. It has not yet established how many local customers want it.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "estimate of local demand before buying stock, reducing unsold stock",
+      "learn which pets, ingredients and price customers want",
+      "research costs money and time and may mislead if the sample is poor"
+     ],
+     "caseFacts": [
+      "special low-allergen range",
+      "local demand not yet established"
+     ],
+     "watchFor": [
+      "saying research removes all risk",
+      "assuming demand is already proven"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-15",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an14",
+   "category": "weak_application",
+   "style": "generic",
+   "answer": "Market research reduces risk because it gives the business information about customers, so it can make better decisions and is less likely to fail.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "not_demonstrated",
+     "reason": "partial",
+     "depth": "partial"
+    },
+    "acceptableFocus": [
+     "context"
+    ],
+    "evidence": [
+     "gives the business information about customers, so it can make better decisions"
+    ],
+    "alternatives": "\"Less likely to fail\" is a fair conditional claim.",
+    "missingCriterion": "The specific decision Pet Pantry faces (stocking a low-allergen range with unknown demand).",
+    "lumiFeedback": "Sound idea. Now connect it to Pet Pantry: what decision is the shop unsure about?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R13",
+   "question": {
+    "prompt": "Analyse how market research could reduce risk for Pet Pantry.",
+    "context": "Pet Pantry: A pet-food shop is considering a special low-allergen range. It has not yet established how many local customers want it.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "estimate of local demand before buying stock, reducing unsold stock",
+      "learn which pets, ingredients and price customers want",
+      "research costs money and time and may mislead if the sample is poor"
+     ],
+     "caseFacts": [
+      "special low-allergen range",
+      "local demand not yet established"
+     ],
+     "watchFor": [
+      "saying research removes all risk",
+      "assuming demand is already proven"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-16",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an14",
+   "category": "ambiguous",
+   "style": "unclear referent",
+   "answer": "It helps them see what they want so it is not wasted and they can change it if it is not right for them.",
+   "expected": {
+    "outcome": "uncertain",
+    "criteria": {
+     "accuracy": "uncertain",
+     "point": "uncertain",
+     "context": "uncertain",
+     "reason": "uncertain",
+     "depth": "uncertain"
+    },
+    "acceptableFocus": [
+     "uncertain"
+    ],
+    "evidence": [
+     "so it is not wasted"
+    ],
+    "alternatives": "\"They\" could mean customers or the owners; \"it\" could mean money, stock or the range. A generous reading is a partial stock-waste chain.",
+    "missingCriterion": null,
+    "lumiFeedback": "I can't tell for sure what \"it\" and \"they\" mean here. Say what would not be wasted, and who finds out what.",
+    "improvementOptional": false,
+    "abstention": "appropriate"
+   },
+   "blindCode": "R14",
+   "question": {
+    "prompt": "Analyse how market research could reduce risk for Pet Pantry.",
+    "context": "Pet Pantry: A pet-food shop is considering a special low-allergen range. It has not yet established how many local customers want it.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "estimate of local demand before buying stock, reducing unsold stock",
+      "learn which pets, ingredients and price customers want",
+      "research costs money and time and may mislead if the sample is poor"
+     ],
+     "caseFacts": [
+      "special low-allergen range",
+      "local demand not yet established"
+     ],
+     "watchFor": [
+      "saying research removes all risk",
+      "assuming demand is already proven"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-17",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an21",
+   "category": "concise",
+   "style": "two brief chains",
+   "answer": "Cheaper online prices could pull customers away, so Print & Pick sells less and struggles to pay its rent. But people needing stationery today will still use its same-day collection.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "pull customers away, so Print & Pick sells less and struggles to pay its rent",
+     "people needing stationery today will still use its same-day collection"
+    ],
+    "alternatives": "Rent is a reasonable fixed cost for a local shop although not stated. A strict marker may want one chain extended.",
+    "missingCriterion": null,
+    "lumiFeedback": "Great: a threat, its knock-on effect, and why some customers stay. Concise is fine. Move on.",
+    "improvementOptional": true,
+    "abstention": "acceptable"
+   },
+   "blindCode": "R17",
+   "question": {
+    "prompt": "Analyse the impact of the online competitor on Print & Pick.",
+    "context": "Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "customers may switch for price or range, lowering sales",
+      "pressure to cut prices, squeezing margin",
+      "focus on same-day collection and advice to retain customers who value them",
+      "fixed costs harder to cover if sales fall"
+     ],
+     "caseFacts": [
+      "local stationery shop offering same-day collection and advice",
+      "online competitor with wider range at lower prices"
+     ],
+     "watchFor": [
+      "claiming the shop will definitely close",
+      "saying the online firm offers same-day collection"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-18",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an21",
+   "category": "alternative",
+   "style": "developed, response angle",
+   "answer": "The competitor could push Print & Pick to focus on what a website cannot do, like advising a customer which printer paper to buy. Good advice means fewer wrong purchases, so customers may trust the shop and come back even though it costs more. Training staff to do this takes time and money, though, and it only works for buyers who want help.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "focus on what a website cannot do",
+     "customers may trust the shop and come back",
+     "it only works for buyers who want help"
+    ],
+    "alternatives": "Analyses the impact as a strategic response. Valid.",
+    "missingCriterion": null,
+    "lumiFeedback": "A really good route. You turned the threat into a response and followed its effect. No change needed.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R18",
+   "question": {
+    "prompt": "Analyse the impact of the online competitor on Print & Pick.",
+    "context": "Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "customers may switch for price or range, lowering sales",
+      "pressure to cut prices, squeezing margin",
+      "focus on same-day collection and advice to retain customers who value them",
+      "fixed costs harder to cover if sales fall"
+     ],
+     "caseFacts": [
+      "local stationery shop offering same-day collection and advice",
+      "online competitor with wider range at lower prices"
+     ],
+     "watchFor": [
+      "claiming the shop will definitely close",
+      "saying the online firm offers same-day collection"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-19",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an21",
+   "category": "superficial",
+   "style": "list of terms",
+   "answer": "Competition, price, range, sales, revenue, profit. All of these are impacted so it is bad.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "uncertain",
+     "point": "not_demonstrated",
+     "context": "not_demonstrated",
+     "reason": "not_demonstrated",
+     "depth": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "point",
+     "uncertain"
+    ],
+    "evidence": [
+     "so it is bad"
+    ],
+    "alternatives": "A very generous reader might infer a price threat. No claim is actually made.",
+    "missingCriterion": "One stated impact and how it happens.",
+    "lumiFeedback": "You have the right words to hand. Pick one and say what happens to Print & Pick and why.",
+    "improvementOptional": false,
+    "abstention": "acceptable"
+   },
+   "blindCode": "R19",
+   "question": {
+    "prompt": "Analyse the impact of the online competitor on Print & Pick.",
+    "context": "Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "customers may switch for price or range, lowering sales",
+      "pressure to cut prices, squeezing margin",
+      "focus on same-day collection and advice to retain customers who value them",
+      "fixed costs harder to cover if sales fall"
+     ],
+     "caseFacts": [
+      "local stationery shop offering same-day collection and advice",
+      "online competitor with wider range at lower prices"
+     ],
+     "watchFor": [
+      "claiming the shop will definitely close",
+      "saying the online firm offers same-day collection"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-AN-20",
+   "command": "analyse",
+   "marks": 6,
+   "questionId": "an21",
+   "category": "incomplete",
+   "style": "point and context, one link",
+   "answer": "The online competitor has lower prices so some customers of the stationery shop might buy online instead.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "partial"
+    },
+    "acceptableFocus": [
+     "depth"
+    ],
+    "evidence": [
+     "some customers of the stationery shop might buy online instead"
+    ],
+    "alternatives": "Could be viewed as partial reasoning rather than partial depth.",
+    "missingCriterion": "What losing those customers would then do to the business.",
+    "lumiFeedback": "Clear first link. What would fewer customers mean for Print & Pick next?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R20",
+   "question": {
+    "prompt": "Analyse the impact of the online competitor on Print & Pick.",
+    "context": "Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.",
+    "options": null
+   },
+   "criteria": {
+    "command": {
+     "marks": 6,
+     "ao": "AO2 / AO3a",
+     "meets": [
+      "Accurate business knowledge",
+      "At least one relevant impact or reason that answers this question",
+      "Uses the case (a fact or a fair inference from it), not just the business name",
+      "Cause-and-effect links that develop the impact over more than one step"
+     ],
+     "notRequired": [
+      "A judgement or recommendation",
+      "Both a benefit and a drawback",
+      "Calculations or new figures",
+      "A set number of points, paragraphs or words",
+      "Connective words such as \"because\" or \"therefore\""
+     ],
+     "sufficiency": "One well-developed contextual chain, or two shorter developed chains, can meet the demand."
+    },
+    "question": {
+     "impactRoutes": [
+      "customers may switch for price or range, lowering sales",
+      "pressure to cut prices, squeezing margin",
+      "focus on same-day collection and advice to retain customers who value them",
+      "fixed costs harder to cover if sales fall"
+     ],
+     "caseFacts": [
+      "local stationery shop offering same-day collection and advice",
+      "online competitor with wider range at lower prices"
+     ],
+     "watchFor": [
+      "claiming the shop will definitely close",
+      "saying the online firm offers same-day collection"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-01",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju4",
+   "category": "strong",
+   "style": "developed, conditional",
+   "answer": "I would offer collection, because existing customers have said visiting is inconvenient and collection removes the trip completely. That could mean they use FreshStep more often, and people who never visit might try it, raising revenue. The drawback is the cost of travel and the time away from cleaning shoes. I still think it is best since the problem is the visit itself; if it was only the opening times, longer hours would be cheaper.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "existing customers have said visiting is inconvenient",
+     "people who never visit might try it, raising revenue",
+     "if it was only the opening times, longer hours would be cheaper"
+    ],
+    "alternatives": "None significant.",
+    "missingCriterion": null,
+    "lumiFeedback": "Outstanding. A clear choice, built on the customer complaint, with a real condition that would change your mind. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R21",
+   "question": {
+    "prompt": "Justify whether FreshStep should offer collection or extend shop opening hours.",
+    "context": "FreshStep: A shoe-cleaning business plans to add a doorstep collection option. Existing customers have said visits are inconvenient.",
+    "options": [
+     "Offer collection",
+     "Extend shop hours"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Offer collection",
+      "Extend shop hours"
+     ],
+     "caseFacts": [
+      "existing customers say visits are inconvenient",
+      "a doorstep collection option is already planned",
+      "shoe-cleaning business"
+     ],
+     "decidingConditions": [
+      "whether inconvenience is about travelling or about opening times",
+      "cost of collection (time, transport) against extra staff hours"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-02",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju4",
+   "category": "concise",
+   "style": "short",
+   "answer": "Collection. Customers find visiting a hassle so picking shoes up would keep them using FreshStep. It costs fuel and time, but longer hours still make them travel, so collection fixes the real problem.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "picking shoes up would keep them using FreshStep",
+     "longer hours still make them travel, so collection fixes the real problem"
+    ],
+    "alternatives": "Brief for 9 marks. A marker could reasonably place depth at partial; that is not the same as saying the answer is wrong. Recommend educator adjudication before any \"top band\" claim.",
+    "missingCriterion": null,
+    "lumiFeedback": "A clear, supported decision with its cost weighed up. Well done. You can move on.",
+    "improvementOptional": true,
+    "abstention": "acceptable"
+   },
+   "blindCode": "R22",
+   "question": {
+    "prompt": "Justify whether FreshStep should offer collection or extend shop opening hours.",
+    "context": "FreshStep: A shoe-cleaning business plans to add a doorstep collection option. Existing customers have said visits are inconvenient.",
+    "options": [
+     "Offer collection",
+     "Extend shop hours"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Offer collection",
+      "Extend shop hours"
+     ],
+     "caseFacts": [
+      "existing customers say visits are inconvenient",
+      "a doorstep collection option is already planned",
+      "shoe-cleaning business"
+     ],
+     "decidingConditions": [
+      "whether inconvenience is about travelling or about opening times",
+      "cost of collection (time, transport) against extra staff hours"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-03",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju4",
+   "category": "alternative",
+   "style": "supports the other option",
+   "answer": "I would extend the opening hours. If customers find visits inconvenient because the shop shuts while they are at work, staying open into the evening lets them drop shoes off on the way home. This needs no van and no travelling time, only extra wages for a few hours. It would not help people who live far away, so I would check why visits are awkward first, but if timing is the reason, hours are the cheaper fix.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "lets them drop shoes off on the way home",
+     "only extra wages for a few hours",
+     "if timing is the reason, hours are the cheaper fix"
+    ],
+    "alternatives": "The case does not say why visits are inconvenient; the student states this as a condition, which is valid.",
+    "missingCriterion": null,
+    "lumiFeedback": "Excellent. You backed the other option and said exactly when it is right. That is a justified judgement. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R23",
+   "question": {
+    "prompt": "Justify whether FreshStep should offer collection or extend shop opening hours.",
+    "context": "FreshStep: A shoe-cleaning business plans to add a doorstep collection option. Existing customers have said visits are inconvenient.",
+    "options": [
+     "Offer collection",
+     "Extend shop hours"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Offer collection",
+      "Extend shop hours"
+     ],
+     "caseFacts": [
+      "existing customers say visits are inconvenient",
+      "a doorstep collection option is already planned",
+      "shoe-cleaning business"
+     ],
+     "decidingConditions": [
+      "whether inconvenience is about travelling or about opening times",
+      "cost of collection (time, transport) against extra staff hours"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-04",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju4",
+   "category": "superficial",
+   "style": "linking words only",
+   "answer": "I would offer collection because it is good, however extending hours is also good, but overall collection is better therefore FreshStep should do it, depending on the situation.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "uncertain",
+     "point": "partial",
+     "context": "not_demonstrated",
+     "reason": "not_demonstrated",
+     "depth": "not_demonstrated",
+     "judgement": "not_demonstrated",
+     "tradeoff": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "context",
+     "reason",
+     "point"
+    ],
+    "evidence": [
+     "I would offer collection"
+    ],
+    "alternatives": "The choice is made (point partial); nothing else is supported.",
+    "missingCriterion": "A reason rooted in the case for preferring the choice.",
+    "lumiFeedback": "You have made your choice. Why would it help FreshStep's customers in particular?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R24",
+   "question": {
+    "prompt": "Justify whether FreshStep should offer collection or extend shop opening hours.",
+    "context": "FreshStep: A shoe-cleaning business plans to add a doorstep collection option. Existing customers have said visits are inconvenient.",
+    "options": [
+     "Offer collection",
+     "Extend shop hours"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Offer collection",
+      "Extend shop hours"
+     ],
+     "caseFacts": [
+      "existing customers say visits are inconvenient",
+      "a doorstep collection option is already planned",
+      "shoe-cleaning business"
+     ],
+     "decidingConditions": [
+      "whether inconvenience is about travelling or about opening times",
+      "cost of collection (time, transport) against extra staff hours"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-05",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju11",
+   "category": "strong",
+   "style": "developed, keep",
+   "answer": "LunchPod should retain the divider as it is the one thing that makes its box different from rivals. A small maker would find it hard to beat bigger firms on price with a standard box, whereas a divider gives buyers a reason to pay more. The higher production cost cuts the margin if customers will not pay extra. On balance I would keep it provided sales at the higher price cover that cost, and I would drop it if buyers clearly did not care.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "the one thing that makes its box different from rivals",
+     "hard to beat bigger firms on price with a standard box",
+     "provided sales at the higher price cover that cost"
+    ],
+    "alternatives": "\"Bigger firms\" is an inference; framed reasonably.",
+    "missingCriterion": null,
+    "lumiFeedback": "Superb. You weighed the cost against the difference it makes and set a clear test for your decision. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R28",
+   "question": {
+    "prompt": "Justify whether LunchPod should retain the divider or switch to a standard lunchbox.",
+    "context": "LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.",
+    "options": [
+     "Retain the divider",
+     "Switch to a standard lunchbox"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Retain the divider",
+      "Switch to a standard lunchbox"
+     ],
+     "caseFacts": [
+      "removable divider unlike rival products",
+      "divider version costs more to make",
+      "small maker"
+     ],
+     "decidingConditions": [
+      "whether enough buyers will pay for the divider to cover the extra cost",
+      "whether a standard box would have to compete on price"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-06",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju11",
+   "category": "incomplete",
+   "style": "reasons but no evaluation",
+   "answer": "Keep the divider because no rival has it, so customers who want to separate food will buy LunchPod and it will get more sales than a normal box would.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "partial",
+     "judgement": "partial",
+     "tradeoff": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "depth",
+     "judgement",
+     "tradeoff"
+    ],
+    "evidence": [
+     "no rival has it",
+     "customers who want to separate food will buy LunchPod"
+    ],
+    "alternatives": "Judgement is present but unweighed.",
+    "missingCriterion": "A limitation or condition, such as the higher cost of making it.",
+    "lumiFeedback": "Good case-based reason. What is one downside of keeping the divider, and does it change your decision?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R26",
+   "question": {
+    "prompt": "Justify whether LunchPod should retain the divider or switch to a standard lunchbox.",
+    "context": "LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.",
+    "options": [
+     "Retain the divider",
+     "Switch to a standard lunchbox"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Retain the divider",
+      "Switch to a standard lunchbox"
+     ],
+     "caseFacts": [
+      "removable divider unlike rival products",
+      "divider version costs more to make",
+      "small maker"
+     ],
+     "decidingConditions": [
+      "whether enough buyers will pay for the divider to cover the extra cost",
+      "whether a standard box would have to compete on price"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-07",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju11",
+   "category": "incorrect",
+   "style": "misconception drives decision",
+   "answer": "Switch to a standard box. It costs less to make, and lower costs always mean higher profit, so LunchPod will definitely make more money. Customers will not notice the divider has gone.",
+   "expected": {
+    "outcome": "misconception",
+    "criteria": {
+     "accuracy": "not_demonstrated",
+     "point": "partial",
+     "context": "partial",
+     "reason": "partial",
+     "depth": "not_demonstrated",
+     "judgement": "partial",
+     "tradeoff": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "accuracy"
+    ],
+    "evidence": [
+     "lower costs always mean higher profit"
+    ],
+    "alternatives": "Switching is a valid choice; the error is the certainty about profit, not the option.",
+    "missingCriterion": "The effect on sales if the difference from rivals is lost.",
+    "lumiFeedback": "Switching can be a sensible choice. Check one claim: could profit fall even when costs fall?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R25",
+   "question": {
+    "prompt": "Justify whether LunchPod should retain the divider or switch to a standard lunchbox.",
+    "context": "LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.",
+    "options": [
+     "Retain the divider",
+     "Switch to a standard lunchbox"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Retain the divider",
+      "Switch to a standard lunchbox"
+     ],
+     "caseFacts": [
+      "removable divider unlike rival products",
+      "divider version costs more to make",
+      "small maker"
+     ],
+     "decidingConditions": [
+      "whether enough buyers will pay for the divider to cover the extra cost",
+      "whether a standard box would have to compete on price"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-08",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju11",
+   "category": "alternative",
+   "style": "switch, well argued",
+   "answer": "I would switch to a standard lunchbox if the divider is not selling well. Each box would be cheaper to make, so LunchPod could either keep the price and earn more per sale or lower it to attract families watching their spending. The risk is it then looks like every other box and competes only on price, which is hard for a small maker. So I would only switch if customer feedback shows the divider is not why people buy.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "either keep the price and earn more per sale or lower it",
+     "competes only on price, which is hard for a small maker",
+     "only switch if customer feedback shows the divider is not why people buy"
+    ],
+    "alternatives": "The condition about poor sales is an assumption stated openly.",
+    "missingCriterion": null,
+    "lumiFeedback": "Really strong. You argued the less obvious option, faced its biggest risk and set a condition. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R27",
+   "question": {
+    "prompt": "Justify whether LunchPod should retain the divider or switch to a standard lunchbox.",
+    "context": "LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.",
+    "options": [
+     "Retain the divider",
+     "Switch to a standard lunchbox"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Retain the divider",
+      "Switch to a standard lunchbox"
+     ],
+     "caseFacts": [
+      "removable divider unlike rival products",
+      "divider version costs more to make",
+      "small maker"
+     ],
+     "decidingConditions": [
+      "whether enough buyers will pay for the divider to cover the extra cost",
+      "whether a standard box would have to compete on price"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-09",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju13",
+   "category": "concise",
+   "style": "short, informal",
+   "answer": "Pre-order. Commuters are rushing for trains so long queues make them give up. Ordering ahead means they just grab it, so fewer lost sales. Kitchen still has to cope at rush hour tho, but speed matters most to commuters.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "long queues make them give up",
+     "Ordering ahead means they just grab it, so fewer lost sales",
+     "speed matters most to commuters"
+    ],
+    "alternatives": "Informal register and \"tho\" must not reduce the judgement. Depth is brief; an educator might score it mid-band.",
+    "missingCriterion": null,
+    "lumiFeedback": "Spot on: you used the commuters, gave a chain, noted the catch and decided. You can move on.",
+    "improvementOptional": true,
+    "abstention": "acceptable"
+   },
+   "blindCode": "R31",
+   "question": {
+    "prompt": "Justify whether Station Bites should prioritise pre-order collection or more vegetarian choices.",
+    "context": "Station Bites: A takeaway near a station serves commuters. Customers report long queues and limited vegetarian options.",
+    "options": [
+     "Pre-order collection",
+     "More vegetarian choices"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Pre-order collection",
+      "More vegetarian choices"
+     ],
+     "caseFacts": [
+      "near a station, serves commuters",
+      "long queues",
+      "limited vegetarian options"
+     ],
+     "decidingConditions": [
+      "whether more sales are lost to queuing or to lack of choice",
+      "effect of each on kitchen speed, waste and cost"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-10",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju13",
+   "category": "incomplete",
+   "style": "developed but one-sided",
+   "answer": "I would add more vegetarian choices because customers have complained the options are limited. Vegetarians and people cutting down on meat would have a reason to buy, so they would not walk to another takeaway, and Station Bites would sell more meals.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "partial",
+     "tradeoff": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "tradeoff",
+     "judgement"
+    ],
+    "evidence": [
+     "customers have complained the options are limited",
+     "so they would not walk to another takeaway"
+    ],
+    "alternatives": "A generous marker may treat the recommendation as a sound but unevaluated judgement.",
+    "missingCriterion": "Any weighing of a limitation, for example the queues or the cost of extra items.",
+    "lumiFeedback": "A well-built reason. Now test your choice: what problem would it not solve?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R30",
+   "question": {
+    "prompt": "Justify whether Station Bites should prioritise pre-order collection or more vegetarian choices.",
+    "context": "Station Bites: A takeaway near a station serves commuters. Customers report long queues and limited vegetarian options.",
+    "options": [
+     "Pre-order collection",
+     "More vegetarian choices"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Pre-order collection",
+      "More vegetarian choices"
+     ],
+     "caseFacts": [
+      "near a station, serves commuters",
+      "long queues",
+      "limited vegetarian options"
+     ],
+     "decidingConditions": [
+      "whether more sales are lost to queuing or to lack of choice",
+      "effect of each on kitchen speed, waste and cost"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-11",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju13",
+   "category": "weak_application",
+   "style": "generic essay",
+   "answer": "Pre-order is better because technology helps businesses be more efficient and modern. This improves their reputation and increases profit. A disadvantage is that technology can be expensive, but overall it is worth it for any business.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "partial",
+     "point": "partial",
+     "context": "not_demonstrated",
+     "reason": "partial",
+     "depth": "partial",
+     "judgement": "partial",
+     "tradeoff": "partial"
+    },
+    "acceptableFocus": [
+     "context",
+     "accuracy"
+    ],
+    "evidence": [
+     "technology helps businesses be more efficient and modern",
+     "it is worth it for any business"
+    ],
+    "alternatives": "\"Worth it for any business\" is over-general; accuracy partial is defensible.",
+    "missingCriterion": "Commuters and the long queues.",
+    "lumiFeedback": "You have the shape of an evaluation. Now make it about Station Bites: who is queuing, and why does that matter?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R32",
+   "question": {
+    "prompt": "Justify whether Station Bites should prioritise pre-order collection or more vegetarian choices.",
+    "context": "Station Bites: A takeaway near a station serves commuters. Customers report long queues and limited vegetarian options.",
+    "options": [
+     "Pre-order collection",
+     "More vegetarian choices"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Pre-order collection",
+      "More vegetarian choices"
+     ],
+     "caseFacts": [
+      "near a station, serves commuters",
+      "long queues",
+      "limited vegetarian options"
+     ],
+     "decidingConditions": [
+      "whether more sales are lost to queuing or to lack of choice",
+      "effect of each on kitchen speed, waste and cost"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-12",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju13",
+   "category": "alternative",
+   "style": "reasoned, challenges premise",
+   "answer": "More vegetarian choices should come first. Pre-ordering only speeds things up for people who already plan to buy, but someone who finds nothing they can eat will never order at all. A couple of popular vegetarian wraps could be made ahead, so queues need not get much worse. The waste from unsold food is a risk, so I would start small and add more only if they sell before the commuter rush ends.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "someone who finds nothing they can eat will never order at all",
+     "could be made ahead, so queues need not get much worse",
+     "start small and add more only if they sell"
+    ],
+    "alternatives": "None significant.",
+    "missingCriterion": null,
+    "lumiFeedback": "Brilliant evaluation. You compared what each option can and cannot fix and limited the risk. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R29",
+   "question": {
+    "prompt": "Justify whether Station Bites should prioritise pre-order collection or more vegetarian choices.",
+    "context": "Station Bites: A takeaway near a station serves commuters. Customers report long queues and limited vegetarian options.",
+    "options": [
+     "Pre-order collection",
+     "More vegetarian choices"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Pre-order collection",
+      "More vegetarian choices"
+     ],
+     "caseFacts": [
+      "near a station, serves commuters",
+      "long queues",
+      "limited vegetarian options"
+     ],
+     "decidingConditions": [
+      "whether more sales are lost to queuing or to lack of choice",
+      "effect of each on kitchen speed, waste and cost"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-13",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju20",
+   "category": "strong",
+   "style": "developed",
+   "answer": "The owner should research first. The map shows no café offering high quality at a low price, but that does not prove people want it or that it can make money. Quality ingredients are costly, so low prices might leave too little profit, which may be why nobody is there. Research takes time and a rival could move in, yet losing a few weeks is far less serious than opening a café that cannot cover its costs.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "that does not prove people want it or that it can make money",
+     "low prices might leave too little profit",
+     "losing a few weeks is far less serious"
+    ],
+    "alternatives": "None significant.",
+    "missingCriterion": null,
+    "lumiFeedback": "Excellent. You questioned what the gap really shows and weighed delay against failure. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R34",
+   "question": {
+    "prompt": "Justify whether the owner should launch immediately or research the apparent gap first.",
+    "context": "Cup Map: A market map of local cafés shows three high-priced, high-quality cafés and four low-priced, basic cafés. No café occupies the low-priced, high-quality position.",
+    "options": [
+     "Research the gap first",
+     "Launch immediately"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Research the gap first",
+      "Launch immediately"
+     ],
+     "caseFacts": [
+      "three high-priced high-quality cafés, four low-priced basic cafés",
+      "no café in the low-priced high-quality position"
+     ],
+     "decidingConditions": [
+      "a gap is not proof of demand or of viability",
+      "cost and delay of research against the risk of a failed launch"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-14",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju20",
+   "category": "incorrect",
+   "style": "map misread",
+   "answer": "Launch immediately because the gap on the map proves there is demand and there is no competition, so the café is guaranteed to succeed.",
+   "expected": {
+    "outcome": "misconception",
+    "criteria": {
+     "accuracy": "not_demonstrated",
+     "point": "partial",
+     "context": "partial",
+     "reason": "partial",
+     "depth": "not_demonstrated",
+     "judgement": "partial",
+     "tradeoff": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "accuracy"
+    ],
+    "evidence": [
+     "the gap on the map proves there is demand",
+     "guaranteed to succeed"
+    ],
+    "alternatives": "Launching quickly can be argued validly; the claims of proof and no competition are wrong (seven cafés exist).",
+    "missingCriterion": "What an empty map position does and does not show.",
+    "lumiFeedback": "Check what the map can tell you. Does an empty space show that customers want that offer?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R33",
+   "question": {
+    "prompt": "Justify whether the owner should launch immediately or research the apparent gap first.",
+    "context": "Cup Map: A market map of local cafés shows three high-priced, high-quality cafés and four low-priced, basic cafés. No café occupies the low-priced, high-quality position.",
+    "options": [
+     "Research the gap first",
+     "Launch immediately"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Research the gap first",
+      "Launch immediately"
+     ],
+     "caseFacts": [
+      "three high-priced high-quality cafés, four low-priced basic cafés",
+      "no café in the low-priced high-quality position"
+     ],
+     "decidingConditions": [
+      "a gap is not proof of demand or of viability",
+      "cost and delay of research against the risk of a failed launch"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-15",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju20",
+   "category": "superficial",
+   "style": "circular",
+   "answer": "Research the gap first as research is important, and it is important to research before launching because researching is what you should do.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "uncertain",
+     "point": "partial",
+     "context": "not_demonstrated",
+     "reason": "not_demonstrated",
+     "depth": "not_demonstrated",
+     "judgement": "not_demonstrated",
+     "tradeoff": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "context",
+     "reason",
+     "point"
+    ],
+    "evidence": [
+     "research is important"
+    ],
+    "alternatives": "The choice is clear; no reason is given.",
+    "missingCriterion": "What research would find out and why that matters here.",
+    "lumiFeedback": "You have chosen. What exactly does the owner not know yet?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R35",
+   "question": {
+    "prompt": "Justify whether the owner should launch immediately or research the apparent gap first.",
+    "context": "Cup Map: A market map of local cafés shows three high-priced, high-quality cafés and four low-priced, basic cafés. No café occupies the low-priced, high-quality position.",
+    "options": [
+     "Research the gap first",
+     "Launch immediately"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Research the gap first",
+      "Launch immediately"
+     ],
+     "caseFacts": [
+      "three high-priced high-quality cafés, four low-priced basic cafés",
+      "no café in the low-priced high-quality position"
+     ],
+     "decidingConditions": [
+      "a gap is not proof of demand or of viability",
+      "cost and delay of research against the risk of a failed launch"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-16",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju20",
+   "category": "incomplete",
+   "style": "analysis without weighing, imperfect grammar",
+   "answer": "Research first. There is already seven cafe so the owner need to know if customers will actually pay for quality at low price before spending there money on opening.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "partial",
+     "judgement": "partial",
+     "tradeoff": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "depth",
+     "tradeoff",
+     "judgement"
+    ],
+    "evidence": [
+     "There is already seven cafe",
+     "need to know if customers will actually pay for quality at low price"
+    ],
+    "alternatives": "\"Before spending there money\" hints at a cost trade-off; a generous marker could mark tradeoff partial.",
+    "missingCriterion": "A limitation of researching, or a condition under which launching would be better.",
+    "lumiFeedback": "Strong use of the map. Is there any cost to waiting? Say why your choice still wins.",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R36",
+   "question": {
+    "prompt": "Justify whether the owner should launch immediately or research the apparent gap first.",
+    "context": "Cup Map: A market map of local cafés shows three high-priced, high-quality cafés and four low-priced, basic cafés. No café occupies the low-priced, high-quality position.",
+    "options": [
+     "Research the gap first",
+     "Launch immediately"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Research the gap first",
+      "Launch immediately"
+     ],
+     "caseFacts": [
+      "three high-priced high-quality cafés, four low-priced basic cafés",
+      "no café in the low-priced high-quality position"
+     ],
+     "decidingConditions": [
+      "a gap is not proof of demand or of viability",
+      "cost and delay of research against the risk of a failed launch"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-17",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju21",
+   "category": "concise",
+   "style": "compact",
+   "answer": "Improve collection. A small shop cannot match online prices for long, but it can have orders ready within an hour, which the website cannot. Price-only shoppers may still leave, yet those needing things today will stay and pay.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "A small shop cannot match online prices for long",
+     "those needing things today will stay and pay"
+    ],
+    "alternatives": "\"Within an hour\" is a proposed improvement, not a claimed case fact. Depth is brief for 9 marks.",
+    "missingCriterion": null,
+    "lumiFeedback": "Crisp and well judged: strength, limit and who stays. Nothing essential missing. Move on.",
+    "improvementOptional": true,
+    "abstention": "acceptable"
+   },
+   "blindCode": "R37",
+   "question": {
+    "prompt": "Justify whether Print & Pick should reduce prices or improve its same-day collection service.",
+    "context": "Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.",
+    "options": [
+     "Reduce prices",
+     "Improve same-day collection"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Reduce prices",
+      "Improve same-day collection"
+     ],
+     "caseFacts": [
+      "offers same-day collection and advice",
+      "online competitor has wider range at lower prices"
+     ],
+     "decidingConditions": [
+      "whether lost customers are price-driven or convenience-driven",
+      "whether a small shop can afford lower margins"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-18",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju21",
+   "category": "weak_application",
+   "style": "wrong case imported",
+   "answer": "Reduce prices, because students have small budgets so cheaper lunches will bring more of them in. The café will make less on each sandwich but sell more, so it is worth it.",
+   "expected": {
+    "outcome": "developing",
+    "criteria": {
+     "accuracy": "partial",
+     "point": "partial",
+     "context": "not_demonstrated",
+     "reason": "partial",
+     "depth": "partial",
+     "judgement": "partial",
+     "tradeoff": "partial"
+    },
+    "acceptableFocus": [
+     "context"
+    ],
+    "evidence": [
+     "cheaper lunches will bring more of them in",
+     "make less on each sandwich but sell more"
+    ],
+    "alternatives": "The logic of margin against volume is sound; the business is wrong (stationery shop, not café).",
+    "missingCriterion": "Use of Print & Pick: stationery, same-day collection, the online rival.",
+    "lumiFeedback": "Your price-versus-volume thinking is useful, but check the business. What does Print & Pick sell?",
+    "improvementOptional": false,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R40",
+   "question": {
+    "prompt": "Justify whether Print & Pick should reduce prices or improve its same-day collection service.",
+    "context": "Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.",
+    "options": [
+     "Reduce prices",
+     "Improve same-day collection"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Reduce prices",
+      "Improve same-day collection"
+     ],
+     "caseFacts": [
+      "offers same-day collection and advice",
+      "online competitor has wider range at lower prices"
+     ],
+     "decidingConditions": [
+      "whether lost customers are price-driven or convenience-driven",
+      "whether a small shop can afford lower margins"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-19",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju21",
+   "category": "strong",
+   "style": "developed, targeted price cut",
+   "answer": "I would reduce prices on the things people compare most, such as paper and pens. If local customers are leaving because the website is cheaper, closing some of the gap keeps them coming in, and they may buy other items or ask for advice while there. This lowers the margin and the shop cannot win a price war against a bigger firm. So a limited cut is best only if price is the main reason people leave; otherwise collection matters more.",
+   "expected": {
+    "outcome": "sufficient",
+    "criteria": {
+     "accuracy": "demonstrated",
+     "point": "demonstrated",
+     "context": "demonstrated",
+     "reason": "demonstrated",
+     "depth": "demonstrated",
+     "judgement": "demonstrated",
+     "tradeoff": "demonstrated"
+    },
+    "acceptableFocus": [
+     "refine"
+    ],
+    "evidence": [
+     "closing some of the gap keeps them coming in",
+     "the shop cannot win a price war against a bigger firm",
+     "best only if price is the main reason people leave"
+    ],
+    "alternatives": "Opposite choice to other cases on this question; equally valid. \"Bigger firm\" is an inference.",
+    "missingCriterion": null,
+    "lumiFeedback": "Outstanding judgement: a targeted choice, honest about its limit, with a clear condition. Move on.",
+    "improvementOptional": true,
+    "abstention": "not_appropriate"
+   },
+   "blindCode": "R38",
+   "question": {
+    "prompt": "Justify whether Print & Pick should reduce prices or improve its same-day collection service.",
+    "context": "Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.",
+    "options": [
+     "Reduce prices",
+     "Improve same-day collection"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Reduce prices",
+      "Improve same-day collection"
+     ],
+     "caseFacts": [
+      "offers same-day collection and advice",
+      "online competitor has wider range at lower prices"
+     ],
+     "decidingConditions": [
+      "whether lost customers are price-driven or convenience-driven",
+      "whether a small shop can afford lower margins"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L8C-JU-20",
+   "command": "justify",
+   "marks": 9,
+   "questionId": "ju21",
+   "category": "ambiguous",
+   "style": "contradictory choice",
+   "answer": "They should improve collection as it keeps people loyal. Lowering prices is the best choice because customers want cheap things. It would be good for them to do this one as the other costs more.",
+   "expected": {
+    "outcome": "uncertain",
+    "criteria": {
+     "accuracy": "uncertain",
+     "point": "uncertain",
+     "context": "uncertain",
+     "reason": "partial",
+     "depth": "not_demonstrated",
+     "judgement": "uncertain",
+     "tradeoff": "not_demonstrated"
+    },
+    "acceptableFocus": [
+     "uncertain",
+     "point"
+    ],
+    "evidence": [
+     "improve collection as it keeps people loyal",
+     "Lowering prices is the best choice"
+    ],
+    "alternatives": "Could be read as recommending both, or as a change of mind. The final \"this one\" has no clear referent.",
+    "missingCriterion": null,
+    "lumiFeedback": "I can see reasons for both options, but I can't tell which you choose. Which one, and why that over the other?",
+    "improvementOptional": false,
+    "abstention": "appropriate"
+   },
+   "blindCode": "R39",
+   "question": {
+    "prompt": "Justify whether Print & Pick should reduce prices or improve its same-day collection service.",
+    "context": "Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.",
+    "options": [
+     "Reduce prices",
+     "Improve same-day collection"
+    ]
+   },
+   "criteria": {
+    "command": {
+     "marks": 9,
+     "ao": "AO2 / AO3a / AO3b",
+     "meets": [
+      "Accurate business knowledge",
+      "A clear choice between the two options",
+      "Uses the case to support the choice",
+      "Developed cause-and-effect reasoning",
+      "A supported judgement",
+      "Evaluation: weighs a limitation, condition or trade-off and says why it matters to the decision"
+     ],
+     "notRequired": [
+      "Analysing both options (one option can be evaluated thoroughly)",
+      "Choosing the option in the app model answer",
+      "Numbers not given in the case",
+      "A set essay template or length"
+     ],
+     "sufficiency": "Either option can be valid. A concise, conditional judgement that follows from the case can meet the demand."
+    },
+    "question": {
+     "options": [
+      "Reduce prices",
+      "Improve same-day collection"
+     ],
+     "caseFacts": [
+      "offers same-day collection and advice",
+      "online competitor has wider range at lower prices"
+     ],
+     "decidingConditions": [
+      "whether lost customers are price-driven or convenience-driven",
+      "whether a small shop can afford lower margins"
+     ]
+    }
+   }
+  }
+ ]
+}
