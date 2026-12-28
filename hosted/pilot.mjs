@@ -27,23 +27,47 @@ export function refineCoach(r,c){
  if(c.questionId==='ex20'&&['reason','development'].includes(x.focus)){x.title='Link the map to a decision';x.question='How could the information on the map help the entrepreneur decide what to investigate?';}
  return {...r,coaching:x,renderer:'hosted-r1'};
 }
+
+// Azure proxies can omit Content-Length. Enforce the same byte ceiling on
+// the actual body stream, even when the transport header is absent.
+export async function parsePilotRequest(req,origin){
+ if(req.headers.get('origin')!==origin||req.headers.get('content-type')!=='application/json')return {status:403,body:{error:'Same-origin JSON required',diagnostic:'request-origin-or-type'}};
+ const length=req.headers.get('content-length');
+ if(length!==null&&(!/^\d+$/.test(length)||Number(length)<2||Number(length)>128))return {status:413,body:{error:'Invalid request length',diagnostic:'request-length'}};
+ let reader;
+ try{
+  reader=req.body?.getReader();
+  if(!reader)return {status:400,body:{error:'Invalid JSON',diagnostic:'request-body'}};
+  const chunks=[];let total=0;
+  for(;;){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;
+   if(total>128){await reader.cancel();return {status:413,body:{error:'Invalid request length',diagnostic:'request-length'}};}
+   chunks.push(Buffer.from(value));
+  }
+  if(total<2||(length!==null&&Number(length)!==total))return {status:413,body:{error:'Invalid request length',diagnostic:'request-length'}};
+  return {payload:JSON.parse(Buffer.concat(chunks).toString('utf8'))};
+ }catch{return {status:400,body:{error:'Invalid JSON',diagnostic:'request-body'}};}
+ finally{reader?.releaseLock();}
+}
+const diagnosticCodes=/^(?:identity-(?:missing|response|network|[1-5]\d\d)|ledger-(?:route|read|reserve|finish|network)(?:-[1-5]\d\d)?|model-(?:configuration|network|[1-5]\d\d))$/;
+
 export function makeReview({ledger,invoke,now=Date.now}){
  return async payload=>{
   if(!payload||typeof payload!=='object'||Array.isArray(payload)||Object.keys(payload).length!==1||!known.has(payload.fixtureId))return {status:400,body:{error:'Select an approved synthetic answer.'}};
   const id=payload.fixtureId,c=known.get(id);
+  let stage='ledger-read';
   try{
    const previous=await ledger.read(id);
    if(previous)return previous.state==='done'?{status:200,body:{...previous.result,delivery:'cached'}}:{status:409,body:{error:'Already attempted. No retry; choose another synthetic answer.'}};
    // Persistent atomic create, never cleared or retried. Each of 20 IDs costs at most one invocation.
-   const won=await ledger.reserve(id);
+   stage='ledger-reserve';const won=await ledger.reserve(id);
    if(!won)return {status:409,body:{error:'This answer was already requested.'}};
    const start=now();
-   const raw=await invoke(semanticRequest32(c,'lumi-coach-v1'));
-   const result=interpretSemantic32(raw,c);
-   if(result.model!=='gpt-5-mini-2025-08-07')return {status:502,body:{error:'Model identity did not match. No assessment issued.'}};
+   stage='model-invoke';const raw=await invoke(semanticRequest32(c,'lumi-coach-v1'));
+   stage='model-validate';const result=interpretSemantic32(raw,c);
+   if(result.model!=='gpt-5-mini-2025-08-07')return {status:502,body:{error:'Model identity did not match. No assessment issued.',diagnostic:'model-identity'}};
    const reviewed={...refineCoach(result,c),latencyMs:now()-start};
-   await ledger.finish(id,reviewed);
+   stage='ledger-finish';await ledger.finish(id,reviewed);
    return {status:200,body:{...reviewed,delivery:'fresh'}};
-  }catch{return {status:502,body:{error:'Assessment unavailable. No automatic retry; compare with the example.'}};}
+  }catch(e){return {status:502,body:{error:'Assessment unavailable. No automatic retry; compare with the example.',diagnostic:diagnosticCodes.test(e?.code??'')?e.code:stage}};}
  };
 }
