@@ -1,0 +1,67 @@
+/* UX-3: motion and refinement, not assessment or storage logic. All tokens in milliseconds. */
+:root{
+ --ux3-press:90ms;--ux3-select:130ms;--ux3-nav:150ms;--ux3-step:210ms;
+ --ux3-reveal:200ms;--ux3-sheet:250ms;--ux3-progress:300ms;--ux3-celebration:440ms;
+ --ux3-out:cubic-bezier(.2,.72,.25,1);--ux3-inout:cubic-bezier(.45,0,.25,1);
+ --ux3-depth:0 3px 0 #e3e9de,0 9px 22px #1b3d2910;
+ --ux3-gold-ink:#73510b;--ux3-gold-surface:#fff4d8;
+}
+.ux3-icon{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.22em;flex:none}
+.navbtn .ux3-icon{width:24px;height:24px;display:block}
+.navbtn>span{display:grid;place-items:center;width:28px;height:28px}
+.navbtn.active{background:#def5e8;color:#155f42;box-shadow:inset 0 0 0 1px #a8d6ba}
+.navbtn.active>span{color:#155f42}
+#mobile .navbtn{gap:2px;min-height:54px}
+#mobile .navbtn>span{height:26px}
+.ux2-stage-symbol .ux3-icon{width:19px;height:19px;display:block}
+.node .orb .ux3-icon{width:28px;height:28px}
+.node.active{border-color:#86c7a5}
+.node.active .orb{background:#c6f0d7;color:#176c49}
+.node.done .orb{color:#176c49}
+.card,.game,.ux2-flow-header{box-shadow:var(--ux3-depth)}
+.ux2-flow-header{border-radius:20px}
+.ux2-stage{min-height:58px}
+.ux2-stage.current{box-shadow:0 2px 0 #addbc0}
+.ux2-stage.locked{border-color:#dce6da;color:#53675e}
+.ux-topic.selected{box-shadow:0 3px 0 #c5e8d3}
+.ux-topic,.ux2-stage,.draft-tile,.node,.game,.option,.navbtn{touch-action:manipulation}
+.button,.ghost{touch-action:manipulation}
+.ux3-back .ux3-icon{width:18px;height:18px;margin-inline-end:4px}
+.ux3-save{display:inline-flex;align-items:baseline;gap:5px;font-weight:700}
+.ux3-save[data-ux3-save="saved"]{color:#176342}
+.ux3-save[data-ux3-save="saved"]::before{content:"✓";font-weight:900}
+.ux3-save[data-ux3-save="failed"]{color:#80521c}
+.ux3-save[data-ux3-save="failed"]::before{content:"!";font-weight:900}
+.meter{overflow:hidden;border:1px solid #dce6da;height:11px}
+.meter i{transform-origin:left center;border-radius:inherit}
+.meter:not(.purple) i{background:#197e55}
+.result.p2-celebrate .lumi{animation:none}
+.result{border-color:#a5d8b7;box-shadow:var(--ux3-depth)}
+.result>.metric{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #dfc384;border-radius:20px;background:var(--ux3-gold-surface);padding:10px 20px;color:var(--ux3-gold-ink);font-size:clamp(1.75rem,5vw,2.35rem)}
+.result>.metric .ux3-icon{width:24px;height:24px}
+.result .grid .card{border:1px solid #c5dfce;padding:15px}
+.result .grid .metric{font-size:1.6rem;color:var(--ink)}
+.result .grid p{font-size:.875rem;line-height:1.4}
+.p2-milestone{border-color:#c8b6ea}
+.p2-achievement.earned .miniicon{background:var(--ux3-gold-surface);color:var(--ux3-gold-ink)}
+.coach-panel{border-color:#d8cdeb;box-shadow:0 2px 0 #eee8f6}
+.coach-top{align-items:center}
+.coach-top .small{line-height:1.4}
+.coach-focus{border-left:4px solid #7864cf}
+.coach-details summary,.ux2-previous summary,.ux-example summary{min-height:48px}
+.coach-details>summary{list-style-position:inside}
+#toast{max-width:min(480px,calc(100% - 24px));box-shadow:0 4px 20px #173f3829}
+@media(max-width:870px){#toast{bottom:calc(83px + env(safe-area-inset-bottom));margin-inline:auto}}
+@media(max-width:640px){.ux2-stage{min-height:58px}.result .grid{gap:8px}.result .grid .card{padding:12px 8px}.result{padding:24px 16px}}
+@media(prefers-reduced-motion:no-preference){
+ .button,.ghost,.navbtn,.node,.ux-topic,.ux2-stage,.draft-tile,.game,.option{transition:background-color var(--ux3-select) var(--ux3-out),border-color var(--ux3-select) var(--ux3-out),box-shadow var(--ux3-press) var(--ux3-out),transform var(--ux3-press) var(--ux3-out)}
+ .button:not(:disabled):active{transform:translateY(2px) scale(.97);box-shadow:0 1px #10593e}
+ .button.purple:not(:disabled):active{box-shadow:0 1px #53408e}
+ .ghost:not(:disabled):active,.option:not(:disabled):active,.game:active,.draft-tile:active{background-color:#e8f4ea;box-shadow:0 1px #c8ddcd;transform:translateY(1px)}
+ .navbtn>span,.ux-topic>strong,.node>.orb,.ux2-stage-symbol{transition:transform var(--ux3-press) var(--ux3-out)}
+ .navbtn:active>span,.ux-topic:active>strong,.node:active>.orb,button.ux2-stage:active .ux2-stage-symbol{transform:scale(.95)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .button:active,.ghost:active,.option:active,.game:active,.draft-tile:active{transform:none!important}
+}
