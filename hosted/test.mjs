@@ -33,3 +33,5 @@ assert.equal((await parsePilotRequest(mk('{bad'),origin)).status,400);
 const broken=makeReview({ledger:{read:async()=>{throw Object.assign(new Error('never expose secret'),{code:'identity-403'})}},invoke:async()=>{throw Error('should never invoke')}});
 assert.equal((await broken({fixtureId:ids[1]})).body.diagnostic,'identity-403');
 console.log('PASS body limits with absent/mismatched length, origin, invalid JSON, bounded diagnostic codes');
+
+assert(html.includes("referrerPolicy:'same-origin'"));assert(html.includes("credentials:'same-origin'"));assert(fs.readFileSync(new URL('function.mjs',import.meta.url),'utf8').includes("'referrer-policy':'same-origin'"));
