@@ -1,0 +1,308 @@
+{
+  "xp": 85,
+  "completed": {
+    "t1": true,
+    "t12": true
+  },
+  "history": [
+    {
+      "q": "ex1",
+      "topic": "t1",
+      "xp": 30,
+      "firstChecks": [
+        0
+      ],
+      "finalChecks": [
+        0,
+        1
+      ],
+      "total": 3,
+      "answer": "Fictional Topic 1.1 first answer: a business may attract more customers.",
+      "rewrite": "Fictional Topic 1.1 revised answer: more customers could increase revenue and help cover fixed costs.",
+      "commandCorrect": true,
+      "mode": "path",
+      "date": "2026-12-20",
+      "improved": true,
+      "rounds": [
+        {
+          "answer": "Fictional Topic 1.1 revised answer: more customers could increase revenue and help cover fixed costs.",
+          "focus": "reason"
+        }
+      ],
+      "aiNotes": {
+        "first": "Fictional saved coaching note"
+      },
+      "coachFocus": "reason",
+      "p2": {
+        "fresh": true,
+        "drills": [
+          "command-1",
+          "chain-1",
+          "link-1"
+        ],
+        "milestone": null,
+        "transferFrom": null
+      }
+    },
+    {
+      "q": "ex12",
+      "topic": "t12",
+      "xp": 30,
+      "firstChecks": [
+        0
+      ],
+      "finalChecks": [
+        0,
+        1
+      ],
+      "total": 3,
+      "answer": "Fictional Topic 1.2 first answer: a business may attract more customers.",
+      "rewrite": "Fictional Topic 1.2 revised answer: more customers could increase revenue and help cover fixed costs.",
+      "commandCorrect": true,
+      "mode": "path",
+      "date": "2026-12-20",
+      "improved": true,
+      "rounds": [
+        {
+          "answer": "Fictional Topic 1.2 revised answer: more customers could increase revenue and help cover fixed costs.",
+          "focus": "reason"
+        }
+      ],
+      "aiNotes": {
+        "first": "Fictional saved coaching note"
+      },
+      "coachFocus": "reason",
+      "p2": {
+        "fresh": true,
+        "drills": [
+          "command-1",
+          "chain-2",
+          "link-2"
+        ],
+        "milestone": null,
+        "transferFrom": null
+      }
+    },
+    {
+      "q": "ex12",
+      "topic": "t12",
+      "xp": 0,
+      "firstChecks": [
+        0
+      ],
+      "finalChecks": [
+        0,
+        1
+      ],
+      "total": 3,
+      "answer": "Fictional Topic 1.2 replay first answer: a business may attract more customers.",
+      "rewrite": "Fictional Topic 1.2 replay revised answer: more customers could increase revenue and help cover fixed costs.",
+      "commandCorrect": true,
+      "mode": "path",
+      "date": "2026-12-20",
+      "improved": true,
+      "rounds": [
+        {
+          "answer": "Fictional Topic 1.2 replay revised answer: more customers could increase revenue and help cover fixed costs.",
+          "focus": "reason"
+        }
+      ],
+      "aiNotes": {
+        "first": "Fictional saved coaching note"
+      },
+      "coachFocus": "reason",
+      "p2": {
+        "fresh": false,
+        "drills": [
+          "command-1",
+          "chain-1",
+          "link-1"
+        ],
+        "milestone": null,
+        "transferFrom": null
+      }
+    }
+  ],
+  "draft": {
+    "q": "ex4",
+    "mode": "practice",
+    "step": 1,
+    "choice": -1,
+    "checked": false,
+    "commandCorrect": false,
+    "answer": "",
+    "rewrite": "",
+    "firstChecks": [],
+    "finalChecks": [],
+    "hint": false,
+    "rounds": [],
+    "aiNotes": {},
+    "modelRevealed": false,
+    "p2": {
+      "plan": [
+        "command-1",
+        "chain-2",
+        "link-2"
+      ],
+      "index": 0,
+      "records": {
+        "command-1": {
+          "selection": [],
+          "attempts": 0,
+          "checked": false,
+          "passed": false
+        },
+        "chain-2": {
+          "selection": [],
+          "attempts": 0,
+          "checked": false,
+          "passed": false
+        },
+        "link-2": {
+          "selection": [],
+          "attempts": 0,
+          "checked": false,
+          "passed": false
+        }
+      },
+      "fresh": true
+    }
+  },
+  "drafts": {
+    "ex2:independent": {
+      "q": "ex2",
+      "mode": "independent",
+      "step": 2,
+      "choice": -1,
+      "checked": false,
+      "commandCorrect": false,
+      "answer": "Fictional parked independent draft.",
+      "rewrite": "",
+      "firstChecks": [],
+      "finalChecks": [],
+      "hint": false,
+      "rounds": [],
+      "aiNotes": {},
+      "modelRevealed": false,
+      "p2": {
+        "plan": [],
+        "index": 0,
+        "records": {},
+        "fresh": true
+      }
+    },
+    "ex3:lab": {
+      "q": "ex3",
+      "mode": "lab",
+      "step": 1,
+      "choice": -1,
+      "checked": false,
+      "commandCorrect": false,
+      "answer": "",
+      "rewrite": "",
+      "firstChecks": [],
+      "finalChecks": [],
+      "hint": false,
+      "rounds": [],
+      "aiNotes": {},
+      "modelRevealed": false,
+      "p2": {
+        "plan": [
+          "command-1",
+          "chain-2",
+          "link-2"
+        ],
+        "index": 0,
+        "records": {
+          "command-1": {
+            "selection": [],
+            "attempts": 0,
+            "checked": false,
+            "passed": false
+          },
+          "chain-2": {
+            "selection": [],
+            "attempts": 0,
+            "checked": false,
+            "passed": false
+          },
+          "link-2": {
+            "selection": [],
+            "attempts": 0,
+            "checked": false,
+            "passed": false
+          }
+        },
+        "fresh": true
+      }
+    }
+  },
+  "dates": {
+    "2026-12-20": 85
+  },
+  "goal": 50,
+  "p2": {
+    "version": 1,
+    "earned": {
+      "drill:command-1": 5,
+      "drill:chain-1": 5,
+      "drill:link-1": 5,
+      "write:ex1": 20,
+      "revise:ex1": 10,
+      "drill:chain-2": 5,
+      "drill:link-2": 5,
+      "write:ex12": 20,
+      "revise:ex12": 10
+    },
+    "evidence": {
+      "command-1": {
+        "attempts": 3,
+        "correct": 3,
+        "firstTry": true,
+        "lastDate": "2026-12-20"
+      },
+      "chain-1": {
+        "attempts": 2,
+        "correct": 2,
+        "firstTry": true,
+        "lastDate": "2026-12-20"
+      },
+      "link-1": {
+        "attempts": 2,
+        "correct": 2,
+        "firstTry": true,
+        "lastDate": "2026-12-20"
+      },
+      "chain-2": {
+        "attempts": 1,
+        "correct": 1,
+        "firstTry": true,
+        "lastDate": "2026-12-20"
+      },
+      "link-2": {
+        "attempts": 1,
+        "correct": 1,
+        "firstTry": true,
+        "lastDate": "2026-12-20"
+      }
+    },
+    "training": {
+      "chain-2": {
+        "selection": [
+          0
+        ],
+        "attempts": 0,
+        "checked": false,
+        "passed": false
+      }
+    },
+    "seen": [
+      "ex1",
+      "ex12",
+      "ex2",
+      "ex3",
+      "ex4"
+    ],
+    "milestones": []
+  }
+}
