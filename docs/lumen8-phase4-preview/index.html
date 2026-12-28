@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Lumen8 learning lab (fictional prototype)</title>
+<style>
+:root{--navy:#173f38;--ink:#172f36;--muted:#5b7475;--bg:#f6f8ef;--mint:#81e5b6;--mint-dark:#137752;--purple:#7864cf;--line:#dee6d9;--white:#fff;--shadow:0 3px 0 #e5eae0;--action:#197e55;--lav:#eee9ff;--gold:#f7c963}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6246b5;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.5px}h2{font-size:1.2rem}h3{font-size:1.02rem}
+p,small{color:#466263}
+.demo{background:var(--lav);padding:max(8px,env(safe-area-inset-top)) 14px 8px;font-size:.8rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.demo select,.demo button{min-height:44px;border:1px solid var(--purple);background:#fff;border-radius:12px;padding:0 10px}
+header{padding:16px 16px 0;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:850;font-size:1.4rem;color:var(--navy)}.logo em{font-style:normal;color:var(--mint-dark)}
+main{max-width:760px;margin:auto;padding:14px 16px calc(100px + env(safe-area-inset-bottom));display:grid;gap:14px}
+main>*{min-width:0}
+main:focus{outline:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px;display:grid;gap:10px}
+.hero{background:var(--navy);color:#fff;border-color:var(--navy);grid-template-columns:1fr auto;align-items:center}
+.hero p,.hero small,.hero li{color:#e3f3ea}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;border:0;border-radius:14px;padding:10px 18px;font-weight:750;background:var(--action);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:#11633e;border:2px solid #a8d6ba}
+.btn.wide{width:100%}
+.tile{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;min-height:56px;cursor:pointer;box-shadow:var(--shadow)}
+.tile small{display:block}
+.pill{display:inline-block;background:var(--lav);color:#4a37a0;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:750}
+.pill.gold{background:var(--gold);color:#4a3200}
+.why{border-left:4px solid var(--purple);padding-left:10px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.meter i{height:10px;border-radius:6px;background:#e3e9df}.meter i.on{background:var(--mint-dark)}
+textarea{width:100%;min-height:150px;border:2px solid #758e80;border-radius:16px;padding:12px;font-size:16px;background:#fff}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:#def5e8;border-color:#11633e;font-weight:750}
+ul{margin:0;padding-left:20px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:center}
+nav a{flex:1;max-width:190px;min-height:54px;display:grid;place-items:center;align-content:center;text-decoration:none;color:#466263;border-radius:14px;font-size:.75rem;font-weight:700}
+nav a span{font-size:1.3rem;line-height:1.1}
+nav a[aria-current=page]{background:#def5e8;color:#155f42;box-shadow:inset 0 0 0 1px #a8d6ba}
+.lumiwrap{width:96px;height:120px;display:grid;place-items:center}
+.lumi{position:relative;width:106px;height:102px;border-radius:47% 47% 41% 43%;background:#ffda77;border:3px solid #a86b2b;box-shadow:inset -7px -8px #edb84f,0 9px 0 #399d7c35;transform:rotate(-8deg);display:grid;place-items:center}
+.lumi:before{content:"";position:absolute;top:-22px;width:7px;height:26px;border-radius:10px;background:#a86b2b;transform:rotate(13deg)}
+.lumi:after{content:"";position:absolute;top:-27px;width:16px;height:16px;border-radius:50%;background:#b394fb;border:3px solid #6651a8}
+.lumi-face{display:flex;gap:19px;position:relative;margin-top:-9px}
+.lumi-face i{width:9px;height:14px;border-radius:50%;background:#233d37}
+.lumi-face:after{content:"";position:absolute;top:19px;left:12px;border:3px solid #233d37;border-top:0;width:11px;height:6px;border-radius:0 0 12px 12px}
+.lumi-cheek{position:absolute;bottom:28px;width:13px;height:7px;background:#f4a16d;border-radius:50%;left:12px}
+.lumi-cheek.right{left:auto;right:12px}
+.lumi-foot{position:absolute;width:26px;height:14px;border-radius:15px;background:#a86b2b;bottom:-7px;left:15px;z-index:-1}
+.lumi-foot.right{left:auto;right:15px}
+.lumiwrap .lumi{transform:rotate(-8deg) scale(.8)}
+.enter{animation:enter .22s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo" role="region" aria-label="Prototype controls">
+ <span><strong>Prototype.</strong> Fictional student, pretend examiner. Nothing leaves this device.</span>
+ <span class="row"><label>Demo <select id="persona"></select></label><button id="reset" type="button">Reset</button></span>
+</div>
+<header><span class="logo">lumen<em>8</em></span><small>Every mark makes a difference.</small></header>
+<main id="main" tabindex="-1"></main>
+<nav aria-label="Main"></nav>
+<div id="live" role="status" aria-live="polite" style="position:absolute;left:-9999px"></div>
+<noscript>This prototype needs JavaScript.</noscript>
+<script>
+const {COMMANDS,REQUIRED,SKILLS,TRANSFER,STAGES,STAGE_LABEL}=(()=>{
+// Skill taxonomy. Criterion names mirror the Phase 3B rubric criterion ids so evidence
+// maps across without the engine knowing anything about a model.
+const COMMANDS=['outline','explain','analyse','justify'];
+const REQUIRED={outline:['accuracy','point','context','reason'],explain:['accuracy','point','reason','development'],analyse:['accuracy','point','context','reason','depth'],justify:['accuracy','point','context','reason','depth','judgement','tradeoff']};
+const SKILLS={
+ knowledge:{label:'Accurate knowledge',criteria:['accuracy','point']},
+ application:{label:'Using the case',criteria:['context']},
+ reasoning:{label:'Connected reasoning',criteria:['reason','development']},
+ depth:{label:'Depth of analysis',criteria:['depth']},
+ judgement:{label:'Supported judgement',criteria:['judgement','tradeoff']}
+};
+// Independent transfer is not a criterion: it is derived from how evidence was produced.
+const TRANSFER={label:'Independent transfer'};
+const STAGES=['not_assessed','learning','developing','independent','consistent'];
+const STAGE_LABEL={not_assessed:'Not yet assessed',learning:'Learning',developing:'Developing',independent:'Independent',consistent:'Consistent'};
+
+return {COMMANDS,REQUIRED,SKILLS,TRANSFER,STAGES,STAGE_LABEL};
+})();
+const {SUPPORT,STATUS,CRITERION_STATES,validateEvidence,annotate}=(()=>{
+// Assessment evidence. Deliberately holds NO answer text, names or free text.
+
+const SUPPORT=['guided','assisted','independent'];
+const STATUS=['assessed','abstained','unavailable'];
+const CRITERION_STATES=['demonstrated','partial','not_demonstrated','uncertain'];
+function validateEvidence(e){
+ const errors=[];
+ if(!e||typeof e!=='object')return ['not an object'];
+ const allowed=['id','at','source','profile','validated','questionId','topic','command','support','status','criteria','activity','skill'];
+ for(const k of Object.keys(e))if(!allowed.includes(k))errors.push('unexpected field '+k);
+ for(const k of ['id','source','questionId','topic'])if(typeof e[k]!=='string'||!e[k])errors.push('missing '+k);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(e.at||''))errors.push('bad date');
+ // A drill practises one skill and belongs to no command word.
+ if(e.activity==='drill'){if(e.command!==null||!(e.skill in SKILLS))errors.push('drill needs a skill and no command');}
+ else if(!COMMANDS.includes(e.command)||e.skill!==undefined)errors.push('bad command');
+ if(!SUPPORT.includes(e.support))errors.push('bad support');
+ if(!STATUS.includes(e.status))errors.push('bad status');
+ if(!['written','drill'].includes(e.activity))errors.push('bad activity');
+ if(typeof e.validated!=='boolean')errors.push('validated must be boolean');
+ if(e.status==='assessed'&&e.activity==='written'){
+  const need=REQUIRED[e.command]||[];
+  if(!e.criteria||Object.keys(e.criteria).sort().join()!==[...need].sort().join())errors.push('criteria do not match command');
+  else if(Object.values(e.criteria).some(s=>!CRITERION_STATES.includes(s)))errors.push('bad criterion state');
+ }else if(e.criteria!==null)errors.push('criteria only for assessed written work');
+ return errors;
+}
+// Marks which records are a first, unaided meeting with a question. A question already met in
+// any form (drilled, assisted, attempted) cannot later count as independent transfer.
+function annotate(records){
+ const seen=new Set(),ids=new Set();
+ return [...records].map((r,i)=>[r,i]).sort((a,b)=>a[0].at.localeCompare(b[0].at)||a[1]-b[1]).map(([r])=>r)
+  .filter(r=>!validateEvidence(r).length&&!ids.has(r.id)&&(ids.add(r.id),true))
+  .map(r=>{const fresh=!seen.has(r.questionId);seen.add(r.questionId);return {...r,fresh,transfer:fresh&&r.support==='independent'&&r.activity==='written'};});
+}
+
+return {SUPPORT,STATUS,CRITERION_STATES,validateEvidence,annotate};
+})();
+const {RULES,outcomeOf,stageFor,computeMastery,newMilestones}=(()=>{
+// Deterministic mastery stages. XP, time, completions and self-review are not inputs.
+
+
+const RULES=Object.freeze({
+ developingAssisted:2,   // successes with support, if no unaided success yet
+ independentQuestions:2, // successes on different unseen questions, unaided
+ consistentQuestions:4,consistentTopics:2,consistentSpanDays:7,
+ window:5,windowSuccess:0.8,slipStreak:2
+});
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+// success | miss | partial | null (nothing learnt, e.g. uncertain)
+function outcomeOf(record,criteria){
+ if(record.status!=='assessed'||record.activity!=='written')return null;
+ const states=criteria.filter(c=>c in record.criteria).map(c=>record.criteria[c]);
+ if(!states.length||states.includes('uncertain'))return null;
+ if(states.every(s=>s==='demonstrated'))return 'success';
+ return states.includes('not_demonstrated')?'miss':'partial';
+}
+function stageFor(records,criteria,{drills=[]}={}){
+ const obs=records.map(r=>({r,o:outcomeOf(r,criteria)})).filter(x=>x.o);
+ const ind=obs.filter(x=>x.r.transfer);
+ const okInd=ind.filter(x=>x.o==='success'),okAny=obs.filter(x=>x.o==='success');
+ const distinct=list=>new Set(list.map(x=>x.r.questionId)).size;
+ let stage=(obs.length||drills.length)?'learning':'not_assessed';
+ if(okInd.length>=1||distinct(okAny)>=RULES.developingAssisted)stage='developing';
+ if(distinct(okInd)>=RULES.independentQuestions)stage='independent';
+ const recent=ind.slice(-RULES.window);
+ if(distinct(okInd)>=RULES.consistentQuestions&&new Set(okInd.map(x=>x.r.topic)).size>=RULES.consistentTopics
+  &&days(okInd[0].r.at,okInd.at(-1).r.at)>=RULES.consistentSpanDays
+  &&recent.filter(x=>x.o==='success').length/recent.length>=RULES.windowSuccess)stage='consistent';
+ // One slip never demotes. Two unaided misses in a row drop one stage, never below learning.
+ const tail=ind.slice(-RULES.slipStreak);
+ const refresh=tail.length===RULES.slipStreak&&tail.every(x=>x.o==='miss');
+ if(refresh&&STAGES.indexOf(stage)>STAGES.indexOf('learning'))stage=STAGES[STAGES.indexOf(stage)-1];
+ const last=obs.slice(-4).map(x=>x.o);
+ return {stage,refresh,mixed:last.includes('success')&&last.includes('miss'),
+  observations:obs.length,independentSuccesses:distinct(okInd),assistedSuccesses:distinct(okAny.filter(x=>!x.r.transfer)),
+  lastSuccessAt:okAny.at(-1)?.r.at??null,lastAt:obs.at(-1)?.r.at??null,
+  provisional:obs.some(x=>!x.r.validated)};
+}
+function computeMastery(records){
+ const all=annotate(records);
+ const command=Object.fromEntries(COMMANDS.map(c=>[c,stageFor(all.filter(r=>r.command===c),REQUIRED[c])]));
+ const skill=Object.fromEntries(Object.entries(SKILLS).map(([k,v])=>[k,stageFor(all,v.criteria,{drills:all.filter(r=>r.skill===k)})]));
+ const unaided=all.filter(r=>r.transfer&&r.status==='assessed');
+ const transfer={attempts:unaided.length,successes:unaided.filter(r=>outcomeOf(r,REQUIRED[r.command])==='success').length};
+ return {command,skill,transfer,records:all,abstained:all.filter(r=>r.status!=='assessed').length};
+}
+// Celebrate each (area, stage) once, ever. Demotion then recovery never re-rewards.
+function newMilestones(mastery,ledger=[]){
+ const have=new Set(ledger),out=[];
+ for(const [group,areas] of [['command',mastery.command],['skill',mastery.skill]])
+  for(const [name,m] of Object.entries(areas))
+   for(const stage of STAGES.slice(2,STAGES.indexOf(m.stage)+1)){const key=`${group}:${name}:${stage}`;if(!have.has(key))out.push(key);}
+ return out;
+}
+
+return {RULES,outcomeOf,stageFor,computeMastery,newMilestones};
+})();
+const {REINFORCE_AFTER_DAYS,unseen,weakness,frontier,recommend}=(()=>{
+// Explainable, deterministic recommendations. Every item carries the rule and the reason.
+
+
+const REINFORCE_AFTER_DAYS=14;
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const atLeast=(m,s)=>STAGES.indexOf(m.stage)>=STAGES.indexOf(s);
+function unseen(catalogue,records,command,topic){
+ const met=new Set(records.map(r=>r.questionId));
+ const list=catalogue.questions.filter(q=>q.command===command&&!met.has(q.id));
+ return list.find(q=>q.topic===topic)||list[0]||null;
+}
+function weakness(records){
+ const recent=records.filter(r=>r.status==='assessed'&&r.activity==='written').slice(-5);
+ const counts=Object.entries(SKILLS).map(([key,s],order)=>{
+  const obs=recent.map(r=>outcomeOf(r,s.criteria)).filter(Boolean);
+  return {key,order,label:s.label,failures:obs.filter(o=>o!=='success').length,seen:obs.length,latest:obs.at(-1)};
+ }).filter(w=>w.failures>=2&&w.latest!=='success'); // recurring AND not since fixed
+ return counts.sort((a,b)=>b.failures-a.failures||a.order-b.order)[0]||null;
+}
+// Highest command word worth attempting: the next one opens once the previous is Developing.
+function frontier(mastery){
+ let last=COMMANDS[0];
+ for(const c of COMMANDS){last=c;if(!atLeast(mastery.command[c],'developing'))break;}
+ return last;
+}
+function recommend({records=[],catalogue,today,unfinished=null,topic='1.1',lastActivity=null}){
+ const m=computeMastery(records),all=m.records,out=[];
+ const add=(rule,destination,type,title,why,extra={})=>out.push({rule,destination,type,title,why,...extra});
+ const independent=(rule,command,title,why)=>{const q=unseen(catalogue,all,command,topic);if(q)add(rule,'lab','challenge',title,why,{command,questionId:q.id});};
+ const drill=(rule,skill,title,why)=>{const d=catalogue.drills.find(d=>d.skill===skill&&d.id!==lastActivity);if(d)add(rule,'training','drill',title,why,{skill,drillId:d.id});};
+ if(unfinished)add('resume','journey','resume','Finish your saved answer','You already started this one. It is saved where you left it.',{questionId:unfinished.questionId});
+ const written=all.filter(r=>r.activity==='written'&&r.status==='assessed');
+ if(!written.length){
+  independent('starter','outline','Try one short answer','I have not seen enough of your writing to suggest a focus yet. One 2-mark answer is a good start.');
+ }else{
+  const tail=written.filter(r=>r.support==='independent').slice(-2);
+  const struggling=tail.length===2&&tail.every(r=>outcomeOf(r,REQUIRED[r.command])==='miss');
+  const w=weakness(all);
+  if(struggling)drill('confidence',w?.key||'reasoning','A quick win first','The last two were tough. A short exercise on one skill, then try writing again.');
+  else if(w)drill('weakness',w.key,`Practise: ${w.label.toLowerCase()}`,`This needed work in ${w.failures} of your last ${w.seen} assessed answers.`);
+  if(struggling){const easier=COMMANDS.find(c=>atLeast(m.command[c],'developing'))||'outline';independent('confidence',easier,`Then a ${easier} answer`,'A shorter question you have shown you can handle.');}
+  for(const c of COMMANDS)if(m.command[c].refresh)independent('refresh',c,`Refresh ${c}`,'Two recent unaided answers missed something. A fresh question will rebuild it.');
+  for(const c of COMMANDS){
+   const s=m.command[c];
+   if(s.stage==='developing'&&!s.refresh&&!struggling)independent('prove',c,`Show you can ${c} on your own`,s.independentSuccesses?'One more unaided success on a new question would show it is secure.':'You have done this with help. Now try a new question without it.');
+  }
+  for(const c of COMMANDS){
+   const s=m.command[c];
+   if(!s.refresh&&atLeast(s,'independent')&&s.lastSuccessAt&&days(s.lastSuccessAt,today)>=REINFORCE_AFTER_DAYS)independent('spaced',c,`Keep ${c} sharp`,`It has been ${days(s.lastSuccessAt,today)} days. A new question checks it has stuck.`);
+  }
+  const next=frontier(m);
+  if(!struggling&&!atLeast(m.command[next],'developing'))independent('progress',next,`Next challenge: ${next}`,m.command[next].stage==='not_assessed'?'You are ready to try the next command word.':'Keep building this command word with a new question.');
+ }
+ if(all.at(-1)?.status==='abstained')add('uncertain','lab','note','Your last answer could not be assessed','That is not a mark against you. Try a new question, or show the answer to your teacher.');
+ const mission=catalogue.missions.find(x=>!x.done&&x.topic===topic)||catalogue.missions.find(x=>!x.done)||null;
+ return {items:dedupe(out),syllabus:mission,mastery:m};
+}
+function dedupe(items){
+ const seen=new Set();
+ return items.filter(i=>{const key=i.questionId||i.drillId||i.type+i.rule;return !seen.has(key)&&(seen.add(key),true);});
+}
+
+return {REINFORCE_AFTER_DAYS,unseen,weakness,frontier,recommend};
+})();
+const {buildSession}=(()=>{
+// A short daily session: at most one drill, one written answer, one unseen challenge.
+
+function buildSession(input){
+ const r=recommend(input);
+ const drill=r.items.find(i=>i.type==='drill');
+ const written=r.items.filter(i=>i.type==='resume'||i.type==='challenge');
+ const resume=written.find(i=>i.type==='resume');
+ // Unfinished work always comes first, then the targeted drill, then unseen writing.
+ const steps=[resume,drill,...written.filter(i=>i!==resume).slice(0,resume?1:2)].filter(Boolean);
+ return {steps,enoughEvidence:r.mastery.records.some(x=>x.status==='assessed'&&x.activity==='written'),syllabus:r.syllabus,mastery:r.mastery,items:r.items};
+}
+
+return {buildSession};
+})();
+const {presentFeedback}=(()=>{
+// "Assess first, coach second". Turns evidence into what Lumi says.
+
+const STRENGTH={accuracy:'your business knowledge is accurate',point:'you made a clear, relevant point',context:'you used the case',reason:'your reasoning links up',development:'you developed your idea',depth:'you took the impact further',judgement:'your decision is supported',tradeoff:'you weighed a real drawback'};
+const NEXT={accuracy:'Check one claim: is that always true for a business?',point:'What one idea answers this exact question?',context:'Which detail from the case makes this matter here?',reason:'How does your first idea lead to that effect?',development:'What happens next because of that?',depth:'What does that effect lead to for this business?',judgement:'Why is your choice the better one here?',tradeoff:'What could make your choice less suitable?'};
+const ORDER=['accuracy','point','context','reason','development','depth','judgement','tradeoff'];
+function presentFeedback(e){
+ if(e.status!=='assessed'||!e.criteria)return {kind:'uncertain',headline:'I can’t judge this one reliably.',strengths:[],next:null,canMoveOn:true};
+ const need=REQUIRED[e.command],state=c=>e.criteria[c];
+ const strengths=ORDER.filter(c=>need.includes(c)&&c!=='accuracy'&&state(c)==='demonstrated').map(c=>STRENGTH[c]);
+ const gap=ORDER.find(c=>need.includes(c)&&(state(c)==='partial'||state(c)==='not_demonstrated'));
+ if(!gap&&need.every(c=>state(c)==='demonstrated'))return {kind:'sufficient',headline:'Brilliant, that answers the question.',strengths,next:null,canMoveOn:true};
+ if(!gap)return {kind:'uncertain',headline:'I’m not sure about part of this.',strengths,next:null,canMoveOn:true};
+ return {kind:'one_step',headline:strengths.length?'Good start. One thing would help.':'Let’s look at one idea.',strengths,next:NEXT[gap],gap,canMoveOn:true};
+}
+
+return {presentFeedback};
+})();
+const {P4_KEY,emptyState,createStore,legacyActivity}=(()=>{
+// Local-first store with a hard guard: this prototype may only ever touch its own key.
+
+const P4_KEY='lumen8-p4lab-v1';
+const emptyState=()=>({version:1,records:[],ledger:[],unfinished:null});
+function createStore(storage,key=P4_KEY){
+ if(key!==P4_KEY)throw Error('Refusing to use a key other than '+P4_KEY);
+ let ok=true,lastRaw=null;
+ return {
+  load(){
+   try{lastRaw=storage.getItem(P4_KEY);if(lastRaw===null)return emptyState();
+    const s=JSON.parse(lastRaw);
+    if(s?.version!==1||!Array.isArray(s.records)||!Array.isArray(s.ledger)||s.records.some(r=>validateEvidence(r).length))throw Error('invalid');
+    return s;
+   }catch{ok=false;return emptyState();} // never overwrite something we cannot read
+  },
+  save(state){if(!ok)return false;try{storage.setItem(P4_KEY,JSON.stringify(state));return true;}catch{return false;}},
+  clear(){try{storage.removeItem(P4_KEY);ok=true;return true;}catch{return false;}}
+ };
+}
+// Legacy progress (current app) has no semantic assessment. It is activity, never mastery.
+// Takes an already-parsed copy; reads no storage and returns no answer text.
+function legacyActivity(progress){
+ const history=Array.isArray(progress?.history)?progress.history:[];
+ return {answersWritten:history.length,revisions:history.filter(h=>h.rewrite&&h.rewrite!==h.answer).length,
+  questionsMet:[...new Set(history.map(h=>h.q).filter(Boolean))],missionsCompleted:Object.keys(progress?.completed||{}).length,
+  xp:Number.isFinite(progress?.xp)?progress.xp:0,masteryEvidence:[]};
+}
+
+return {P4_KEY,emptyState,createStore,legacyActivity};
+})();
+const {createMockExaminer,toEvidence}=(()=>{
+// Mock examiner: replays authored criterion states for known fictional answers.
+// It never reads free text, so anything else is honestly "abstained".
+function createMockExaminer(samples){
+ const byText=new Map(samples.map(s=>[s.questionId+'\n'+s.answer,s]));
+ return {name:'mock',validated:false,profile:'mock-1',
+  assess({questionId,answer}){
+   const s=byText.get(questionId+'\n'+answer);
+   return s?{status:'assessed',criteria:{...s.criteria}}:{status:'abstained',criteria:null};
+  }};
+}
+function toEvidence(examiner,result,context){
+ const {id,at,questionId,topic,command,support}=context;
+ return {id,at,questionId,topic,command,support,activity:'written',source:examiner.name,profile:examiner.profile,validated:examiner.validated,status:result.status,criteria:result.criteria};
+}
+
+return {createMockExaminer,toEvidence};
+})();
+const {shortSamples,drills,DEMO_TODAY,personas}=(()=>{
+// Fictional content for the prototype: short-answer samples, drills and demo personas.
+const D='demonstrated',P='partial',N='not_demonstrated',U='uncertain';
+const ol=(q,strong,partial)=>[
+ {questionId:q,label:'a strong answer',answer:strong,criteria:{accuracy:D,point:D,context:D,reason:D}},
+ {questionId:q,label:'a partly there answer',answer:partial,criteria:{accuracy:D,point:D,context:N,reason:P}},
+ {questionId:q,label:'an unclear answer',answer:'It is good because of the thing and that helps them.',criteria:{accuracy:U,point:U,context:U,reason:U}}
+];
+const ex=(q,strong,partial)=>[
+ {questionId:q,label:'a strong answer',answer:strong,criteria:{accuracy:D,point:D,reason:D,development:D}},
+ {questionId:q,label:'a partly there answer',answer:partial,criteria:{accuracy:D,point:D,reason:D,development:N}},
+ {questionId:q,label:'an unclear answer',answer:'It helps because it is helpful for them.',criteria:{accuracy:U,point:U,reason:U,development:U}}
+];
+const shortSamples=[
+ ...ol('ol2','A plant-based lunch could meet the rising demand, so customers who want one buy from Leaf & Loaf instead of going elsewhere.','It could sell more.'),
+ ...ol('ol4','Collection removes the visit that customers find inconvenient, so existing customers are more likely to use FreshStep again.','It is more convenient.'),
+ ...ol('ol14','Pet Pantry does not know how many people want low-allergen food, so research helps it avoid ordering stock that will not sell.','Research reduces risk.'),
+ ...ol('ol19','Active Kit could segment by income, offering premium boots to higher earners and cheaper trainers to people on a tighter budget.','By income.'),
+ ...ol('ol21','Print & Pick offers same-day collection, so a customer who needs paper today can get it instead of waiting for delivery.','It is local.'),
+ ...ex('ex2','Customers may start wanting healthier food. A business could create a low-sugar range, which would attract people who currently avoid its products.','Customers may want healthier food so a business could make it.'),
+ ...ex('ex4','Adapting a product costs less than inventing one. The entrepreneur spends less on development, so less money is lost if it does not sell.','It is cheaper because it already exists.'),
+ ...ex('ex14','Research shows whether customers want the product. The owner can then avoid stocking unwanted items, so less cash is tied up in unsold goods.','Research shows what customers want so the owner knows.'),
+ ...ex('ex19','Segmentation groups similar customers. A business can design its advert for one group, so more of the people who see it are likely to buy.','It lets a business target customers because they are grouped.'),
+ ...ex('ex21','Good service makes customers feel valued. They are more likely to return, so the business keeps sales even if a rival is cheaper.','Customers are happier because of good service.')
+];
+const drill=(id,skill,title,question,options,correct,why)=>({id,skill,title,question,options,correct,why});
+const drills=[
+ drill('d-knowledge-1','knowledge','Check the term','Which describes added value?',['Selling price minus the cost of bought-in inputs','Total money from all sales','Money left after every cost'],0,'Added value compares price with bought-in inputs. It is not profit.'),
+ drill('d-knowledge-2','knowledge','Primary or secondary?','A café reads a council report on visitor numbers. What is this?',['Primary research','Secondary research','A market test'],1,'The information already existed.'),
+ drill('d-application-1','application','Find the case detail','QuickFix has one mechanic. Which point uses that?',['Online booking helps businesses','Fewer phone calls leave the mechanic more time to repair','Technology is modern'],1,'It names the constraint and uses it.'),
+ drill('d-application-2','application','Make it about them','A stationery shop offers same-day collection. Which answer applies it?',['Good service raises sales','Someone who needs paper today can collect it','Shops compete on price'],1,'It uses what this shop actually offers.'),
+ drill('d-reasoning-1','reasoning','Build the link','A rival cuts prices. What follows first?',['Some price-conscious buyers may switch','Profit definitely falls to zero','The shop must close'],0,'A good chain takes one believable step at a time.'),
+ drill('d-reasoning-2','reasoning','Missing link','Research shows low demand → … → less money wasted. What fits?',['The shop orders less stock','The shop is popular','Prices are high'],0,'The middle step explains how the money is saved.'),
+ drill('d-depth-1','depth','Take it further','“Sales fall.” What develops it for a café with rent to pay?',['So sales are lower','Revenue falls while rent stays the same, squeezing profit','Competition is bad'],1,'It follows the effect through to the business.'),
+ drill('d-depth-2','depth','One more step','“Collection is convenient.” What goes deeper?',['Customers may use it more often, raising revenue if demand covers travel costs','It is very convenient','Convenience is important'],0,'It adds a consequence and a condition.'),
+ drill('d-judgement-1','judgement','Weigh it up','Which is an evaluated judgement?',['I choose A because it is best','I choose A if price drives customers away; otherwise B fits better','A and B are both good'],1,'It says when the choice holds.'),
+ drill('d-judgement-2','judgement','Spot the drawback','You choose online booking. Which drawback matters most?',['Websites use colour','More bookings than one mechanic can repair','Some people like phones'],1,'It tests the choice against this business.')
+];
+// Demo personas: fictional evidence only. Tuple: question, date, support, result, gap.
+const DEMO_TODAY='2026-02-20';
+const personas={
+ new:{label:'New student',rows:[]},
+ building:{label:'Building skills',rows:[
+  ['ol2','2026-02-02','independent','ok'],['ol14','2026-02-06','independent','ok'],
+  ['ex2','2026-02-09','independent','partial','development'],['ex2','2026-02-09','assisted','ok'],
+  ['an2','2026-02-12','independent','partial','context'],['an14','2026-02-17','independent','partial','context']]},
+ secure:{label:'Secure student',rows:[
+  ['ol2','2026-01-05','independent','ok'],['ol14','2026-01-08','independent','ok'],['ol4','2026-01-12','independent','ok'],['ol19','2026-01-20','independent','ok'],
+  ['ex2','2026-01-22','independent','ok'],['ex14','2026-01-26','independent','ok'],['ex4','2026-02-02','independent','ok'],['ex19','2026-02-16','independent','ok'],
+  ['an2','2026-02-17','independent','ok'],['an14','2026-02-18','independent','ok']]},
+ wobbly:{label:'Mixed and uncertain',rows:[
+  ['ol2','2026-02-01','independent','ok'],['ol14','2026-02-03','independent','ok'],
+  ['ex2','2026-02-10','independent','miss','development'],['ex14','2026-02-15','independent','miss','development'],
+  ['ex4','2026-02-18','independent','abstain']]}
+};
+
+return {shortSamples,drills,DEMO_TODAY,personas};
+})();
+const DATA={"questions":[{"id":"ex2","command":"explain","marks":3,"topic":"1.1","prompt":"Explain one way changing customer preferences could lead to a new business idea.","context":"","model":"Changing preferences create demand for different products. An entrepreneur can adapt an offer to meet those preferences, giving the business a chance to attract sales."},{"id":"ex4","command":"explain","marks":3,"topic":"1.1","prompt":"Explain one benefit to an entrepreneur of adapting an existing product.","context":"","model":"An entrepreneur could improve a feature of an existing product to solve a customer problem. The adapted product may stand out from competitors and attract more sales."},{"id":"ex14","command":"explain","marks":3,"topic":"1.2","prompt":"Explain one way market research can reduce the risk of business failure.","context":"","model":"Research identifies what potential customers want before launch. This helps a business avoid investing in products with little demand, reducing the risk of financial loss and failure."},{"id":"ex19","command":"explain","marks":3,"topic":"1.2","prompt":"Explain one advantage of market segmentation.","context":"","model":"Segmentation helps a business identify customers with similar needs. It can tailor products and promotions to those groups, increasing the chance of sales."},{"id":"ex21","command":"explain","marks":3,"topic":"1.2","prompt":"Explain one advantage of a business providing better customer service than competitors.","context":"","model":"Better customer service can make customers feel more satisfied. They may return instead of buying from a competitor, increasing repeat sales."},{"id":"ol2","command":"outline","marks":2,"topic":"1.1","prompt":"Outline one benefit of introducing a plant-based lunch.","context":"Leaf & Loaf: A bakery notices rising demand for plant-based lunches. Its regular customers currently buy mostly traditional sandwiches.","model":"It offers something requested by plant-based customers. This may attract extra lunch sales."},{"id":"ol4","command":"outline","marks":2,"topic":"1.1","prompt":"Outline one advantage of adapting the existing cleaning service.","context":"FreshStep: A shoe-cleaning business plans to add a doorstep collection option. Existing customers have said visits are inconvenient.","model":"Doorstep collection saves customers travelling. This could attract people who find shop visits difficult."},{"id":"ol14","command":"outline","marks":2,"topic":"1.2","prompt":"Outline one reason Pet Pantry should conduct research.","context":"Pet Pantry: A pet-food shop is considering a special low-allergen range. It has not yet established how many local customers want it.","model":"It could measure local demand for low-allergen food. This would help it avoid buying stock that may not sell."},{"id":"ol19","command":"outline","marks":2,"topic":"1.2","prompt":"Outline one way Active Kit could segment its customers.","context":"Active Kit: A sports shop sells both premium hiking boots and affordable trainers. It wants to target people who enjoy outdoor activities.","model":"It could group customers by lifestyle, such as hiking. It can promote suitable walking boots to that specific group."},{"id":"ol21","command":"outline","marks":2,"topic":"1.2","prompt":"Outline one strength Print & Pick has compared with the online competitor.","context":"Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.","model":"Same-day collection is convenient for urgent purchases. Customers needing a product immediately may choose the shop."},{"id":"an2","command":"analyse","marks":6,"topic":"1.1","prompt":"Analyse the impact of changing tastes on Leaf & Loaf.","context":"Leaf & Loaf: A bakery notices rising demand for plant-based lunches. Its regular customers currently buy mostly traditional sandwiches.","model":"New plant-based choices can attract customers previously unable to find suitable lunches, increasing sales. Producing new fillings may require extra stock and preparation; if demand is weak, unsold food may increase waste."},{"id":"an5","command":"analyse","marks":6,"topic":"1.1","prompt":"Analyse the impact of financial risk on the owner.","context":"Craft Corner: An entrepreneur invests £4,000 of savings into a handmade craft stall. Sales are uncertain and the owner has left a salaried job.","model":"Weak demand could make the stall unable to recover the £4,000 investment, causing financial loss. Leaving salaried work removes a reliable wage; uncertain sales may make personal budgeting difficult."},{"id":"an11","command":"analyse","marks":6,"topic":"1.1","prompt":"Analyse how the USP may affect LunchPod.","context":"LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.","model":"The divider differentiates the lunchbox and could attract customers who want flexible compartments. The firm may charge a premium, but the divider costs extra to make; added value may not rise if the premium is too small."},{"id":"an14","command":"analyse","marks":6,"topic":"1.2","prompt":"Analyse how market research could reduce risk for Pet Pantry.","context":"Pet Pantry: A pet-food shop is considering a special low-allergen range. It has not yet established how many local customers want it.","model":"Research can show whether the low-allergen range meets customer needs, preventing investment in unwanted stock. Evidence on preferred pack sizes and prices could help the shop choose the offer, improving sales; weak research could still mislead."},{"id":"an21","command":"analyse","marks":6,"topic":"1.2","prompt":"Analyse the impact of the online competitor on Print & Pick.","context":"Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.","model":"Lower online prices may attract budget-conscious customers away from the shop, reducing its sales. Same-day collection and advice differentiate it for urgent purchases, potentially helping retain sales without matching every online price."},{"id":"ju4","command":"justify","marks":9,"topic":"1.1","prompt":"Justify whether FreshStep should offer collection or extend shop opening hours.","context":"FreshStep: A shoe-cleaning business plans to add a doorstep collection option. Existing customers have said visits are inconvenient.","model":"Collection directly addresses customers who cannot easily travel to the shop. Longer opening hours may help customers who can visit later, but adds staffing costs. Collection is preferable if customers' main problem is travel rather than timing and routes can be organised economically."},{"id":"ju11","command":"justify","marks":9,"topic":"1.1","prompt":"Justify whether LunchPod should retain the divider or switch to a standard lunchbox.","context":"LunchPod: A small maker offers a lunchbox with a removable divider unlike rival products. It costs more to make than the standard design.","model":"The distinctive divider offers a reason to choose LunchPod over rivals and could justify higher prices. A standard design may cost less but makes the offer harder to distinguish. Retain it if customers value the feature enough to cover its additional input cost."},{"id":"ju13","command":"justify","marks":9,"topic":"1.2","prompt":"Justify whether Station Bites should prioritise pre-order collection or more vegetarian choices.","context":"Station Bites: A takeaway near a station serves commuters. Customers report long queues and limited vegetarian options.","model":"Pre-ordering directly reduces waiting for commuters and may prevent lost sales at peak times. Vegetarian products meet unmet dietary needs but could raise stock costs and waste. Collection is preferable if queues affect more potential customers; research should confirm how common each problem is."},{"id":"ju20","command":"justify","marks":9,"topic":"1.2","prompt":"Justify whether the owner should launch immediately or research the apparent gap first.","context":"Cup Map: A market map of local cafés shows three high-priced, high-quality cafés and four low-priced, basic cafés. No café occupies the low-priced, high-quality position.","model":"Further research checks whether customers want the missing price–quality combination and can reduce risk. Launching quickly may capture an opportunity before rivals but risks investing without evidence. Research is preferable because the map does not prove demand or that the low price covers costs."},{"id":"ju21","command":"justify","marks":9,"topic":"1.2","prompt":"Justify whether Print & Pick should reduce prices or improve its same-day collection service.","context":"Print & Pick: A local stationery shop offers same-day collection and advice. An online competitor offers a wider range at lower prices.","model":"Lower prices may attract price-sensitive buyers and reduce sales lost to the rival. Collection builds on the shop's existing strength, giving urgent customers a reason to buy without a price war. Improving collection is preferable if lower prices would undermine margins and many customers need items quickly."}],"missions":[{"id":"t1","title":"1.1.1 Changing technology","topic":"1.1"},{"id":"t2","title":"1.1.1 Changing customer needs","topic":"1.1"},{"id":"t3","title":"1.1.1 Obsolete products and services","topic":"1.1"},{"id":"t4","title":"1.1.1 Original and adapted ideas","topic":"1.1"},{"id":"t5","title":"1.1.2 Risk and business failure","topic":"1.1"},{"id":"t6","title":"1.1.2 Rewards of entrepreneurship","topic":"1.1"},{"id":"t7","title":"1.1.3 Goods, services and purpose","topic":"1.1"},{"id":"t8","title":"1.1.3 The entrepreneur's role","topic":"1.1"},{"id":"t9","title":"1.1.3 Adding value: convenience","topic":"1.1"},{"id":"t10","title":"1.1.3 Adding value: branding and quality","topic":"1.1"},{"id":"t11","title":"1.1.3 Adding value: design and USP","topic":"1.1"},{"id":"t12","title":"1.2.1 Customer price and quality","topic":"1.2"},{"id":"t13","title":"1.2.1 Customer choice and convenience","topic":"1.2"},{"id":"t14","title":"1.2.2 Purpose of market research","topic":"1.2"},{"id":"t15","title":"1.2.2 Primary research methods","topic":"1.2"},{"id":"t16","title":"1.2.2 Secondary research methods","topic":"1.2"},{"id":"t17","title":"1.2.2 Qualitative and quantitative data","topic":"1.2"},{"id":"t18","title":"1.2.2 Social media and research reliability","topic":"1.2"},{"id":"t19","title":"1.2.3 Market segmentation","topic":"1.2"},{"id":"t20","title":"1.2.3 Market mapping","topic":"1.2"},{"id":"t21","title":"1.2.4 Competition: strengths and weaknesses","topic":"1.2"},{"id":"t22","title":"1.2.4 Competition: business decisions","topic":"1.2"}]};
+const SAMPLES=[{"questionId":"ol2","label":"a strong answer","answer":"A plant-based lunch could meet the rising demand, so customers who want one buy from Leaf & Loaf instead of going elsewhere.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated"}},{"questionId":"ol2","label":"a partly there answer","answer":"It could sell more.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"not_demonstrated","reason":"partial"}},{"questionId":"ol2","label":"an unclear answer","answer":"It is good because of the thing and that helps them.","criteria":{"accuracy":"uncertain","point":"uncertain","context":"uncertain","reason":"uncertain"}},{"questionId":"ol4","label":"a strong answer","answer":"Collection removes the visit that customers find inconvenient, so existing customers are more likely to use FreshStep again.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated"}},{"questionId":"ol4","label":"a partly there answer","answer":"It is more convenient.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"not_demonstrated","reason":"partial"}},{"questionId":"ol4","label":"an unclear answer","answer":"It is good because of the thing and that helps them.","criteria":{"accuracy":"uncertain","point":"uncertain","context":"uncertain","reason":"uncertain"}},{"questionId":"ol14","label":"a strong answer","answer":"Pet Pantry does not know how many people want low-allergen food, so research helps it avoid ordering stock that will not sell.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated"}},{"questionId":"ol14","label":"a partly there answer","answer":"Research reduces risk.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"not_demonstrated","reason":"partial"}},{"questionId":"ol14","label":"an unclear answer","answer":"It is good because of the thing and that helps them.","criteria":{"accuracy":"uncertain","point":"uncertain","context":"uncertain","reason":"uncertain"}},{"questionId":"ol19","label":"a strong answer","answer":"Active Kit could segment by income, offering premium boots to higher earners and cheaper trainers to people on a tighter budget.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated"}},{"questionId":"ol19","label":"a partly there answer","answer":"By income.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"not_demonstrated","reason":"partial"}},{"questionId":"ol19","label":"an unclear answer","answer":"It is good because of the thing and that helps them.","criteria":{"accuracy":"uncertain","point":"uncertain","context":"uncertain","reason":"uncertain"}},{"questionId":"ol21","label":"a strong answer","answer":"Print & Pick offers same-day collection, so a customer who needs paper today can get it instead of waiting for delivery.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated"}},{"questionId":"ol21","label":"a partly there answer","answer":"It is local.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"not_demonstrated","reason":"partial"}},{"questionId":"ol21","label":"an unclear answer","answer":"It is good because of the thing and that helps them.","criteria":{"accuracy":"uncertain","point":"uncertain","context":"uncertain","reason":"uncertain"}},{"questionId":"ex2","label":"a strong answer","answer":"Customers may start wanting healthier food. A business could create a low-sugar range, which would attract people who currently avoid its products.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"demonstrated"}},{"questionId":"ex2","label":"a partly there answer","answer":"Customers may want healthier food so a business could make it.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"not_demonstrated"}},{"questionId":"ex2","label":"an unclear answer","answer":"It helps because it is helpful for them.","criteria":{"accuracy":"uncertain","point":"uncertain","reason":"uncertain","development":"uncertain"}},{"questionId":"ex4","label":"a strong answer","answer":"Adapting a product costs less than inventing one. The entrepreneur spends less on development, so less money is lost if it does not sell.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"demonstrated"}},{"questionId":"ex4","label":"a partly there answer","answer":"It is cheaper because it already exists.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"not_demonstrated"}},{"questionId":"ex4","label":"an unclear answer","answer":"It helps because it is helpful for them.","criteria":{"accuracy":"uncertain","point":"uncertain","reason":"uncertain","development":"uncertain"}},{"questionId":"ex14","label":"a strong answer","answer":"Research shows whether customers want the product. The owner can then avoid stocking unwanted items, so less cash is tied up in unsold goods.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"demonstrated"}},{"questionId":"ex14","label":"a partly there answer","answer":"Research shows what customers want so the owner knows.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"not_demonstrated"}},{"questionId":"ex14","label":"an unclear answer","answer":"It helps because it is helpful for them.","criteria":{"accuracy":"uncertain","point":"uncertain","reason":"uncertain","development":"uncertain"}},{"questionId":"ex19","label":"a strong answer","answer":"Segmentation groups similar customers. A business can design its advert for one group, so more of the people who see it are likely to buy.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"demonstrated"}},{"questionId":"ex19","label":"a partly there answer","answer":"It lets a business target customers because they are grouped.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"not_demonstrated"}},{"questionId":"ex19","label":"an unclear answer","answer":"It helps because it is helpful for them.","criteria":{"accuracy":"uncertain","point":"uncertain","reason":"uncertain","development":"uncertain"}},{"questionId":"ex21","label":"a strong answer","answer":"Good service makes customers feel valued. They are more likely to return, so the business keeps sales even if a rival is cheaper.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"demonstrated"}},{"questionId":"ex21","label":"a partly there answer","answer":"Customers are happier because of good service.","criteria":{"accuracy":"demonstrated","point":"demonstrated","reason":"demonstrated","development":"not_demonstrated"}},{"questionId":"ex21","label":"an unclear answer","answer":"It helps because it is helpful for them.","criteria":{"accuracy":"uncertain","point":"uncertain","reason":"uncertain","development":"uncertain"}},{"questionId":"an2","label":"a strong answer","answer":"As more people ask for plant-based lunches, Leaf & Loaf could lose some of its usual lunch trade if it only sells traditional sandwiches. Customers who want a vegan option may go to another shop, and they might take friends or workmates with them, so lunchtime revenue could fall. If the bakery adds a few plant-based fillings it can keep these buyers while still serving regulars. However, new ingredients that do not sell would be thrown away, raising costs until it learns how much to make.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated"}},{"questionId":"an5","label":"a strong answer","answer":"The owner has put £4,000 of savings into the stall, so if the handmade crafts do not sell they could lose much of that money. Because they also left a salaried job, there is no regular wage to replace it or to pay bills while sales are uncertain. This pressure might make the owner cut prices quickly to get cash in, which would lower the profit on each item and make it even harder to earn back the savings.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated"}},{"questionId":"an5","label":"a partly there answer","answer":"The owner could lose the £4,000 savings if not many people buy the crafts.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"partial","depth":"not_demonstrated"}},{"questionId":"an5","label":"a mistaken answer","answer":"Financial risk will not really affect the owner because savings are not real business money, so if the stall fails the £4,000 is given back to them. This means they can spend as much as they like on stock.","criteria":{"accuracy":"not_demonstrated","point":"not_demonstrated","context":"partial","reason":"not_demonstrated","depth":"not_demonstrated"}},{"questionId":"an11","label":"a mistaken answer","answer":"The USP costs more to make so it automatically adds more value, and added value is the same as profit, so LunchPod must make more profit on every box.","criteria":{"accuracy":"not_demonstrated","point":"partial","context":"partial","reason":"not_demonstrated","depth":"not_demonstrated"}},{"questionId":"an11","label":"a strong answer","answer":"The removable divider gives LunchPod something rivals do not offer, but because it costs more to make, LunchPod has to either charge more or accept less on each sale. If buyers do not think the divider is worth a higher price, they will choose a cheaper rival box and LunchPod could be left with unsold stock. As a small maker this ties up cash it may need to buy more materials.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated"}},{"questionId":"an14","label":"a strong answer","answer":"Pet Pantry does not know how many local customers want low-allergen food, so asking pet owners first would show whether there is enough demand. If only a few are interested, the shop can order a small amount or none, instead of spending money on stock that sits on the shelf and goes out of date. Research cannot remove all risk, because people may say they would buy it and then not.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated"}},{"questionId":"an14","label":"a partly there answer","answer":"Reserch could tell Pet Pantry if local people actualy want the low alergen food.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"partial","depth":"not_demonstrated"}},{"questionId":"an14","label":"an unclear answer","answer":"It helps them see what they want so it is not wasted and they can change it if it is not right for them.","criteria":{"accuracy":"uncertain","point":"uncertain","context":"uncertain","reason":"uncertain","depth":"uncertain"}},{"questionId":"an21","label":"a partly there answer","answer":"The online competitor has lower prices so some customers of the stationery shop might buy online instead.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"partial"}},{"questionId":"ju4","label":"a strong answer","answer":"I would offer collection, because existing customers have said visiting is inconvenient and collection removes the trip completely. That could mean they use FreshStep more often, and people who never visit might try it, raising revenue. The drawback is the cost of travel and the time away from cleaning shoes. I still think it is best since the problem is the visit itself; if it was only the opening times, longer hours would be cheaper.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated","judgement":"demonstrated","tradeoff":"demonstrated"}},{"questionId":"ju11","label":"a strong answer","answer":"LunchPod should retain the divider as it is the one thing that makes its box different from rivals. A small maker would find it hard to beat bigger firms on price with a standard box, whereas a divider gives buyers a reason to pay more. The higher production cost cuts the margin if customers will not pay extra. On balance I would keep it provided sales at the higher price cover that cost, and I would drop it if buyers clearly did not care.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated","judgement":"demonstrated","tradeoff":"demonstrated"}},{"questionId":"ju11","label":"a partly there answer","answer":"Keep the divider because no rival has it, so customers who want to separate food will buy LunchPod and it will get more sales than a normal box would.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"partial","judgement":"partial","tradeoff":"not_demonstrated"}},{"questionId":"ju11","label":"a mistaken answer","answer":"Switch to a standard box. It costs less to make, and lower costs always mean higher profit, so LunchPod will definitely make more money. Customers will not notice the divider has gone.","criteria":{"accuracy":"not_demonstrated","point":"partial","context":"partial","reason":"partial","depth":"not_demonstrated","judgement":"partial","tradeoff":"not_demonstrated"}},{"questionId":"ju13","label":"a partly there answer","answer":"I would add more vegetarian choices because customers have complained the options are limited. Vegetarians and people cutting down on meat would have a reason to buy, so they would not walk to another takeaway, and Station Bites would sell more meals.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated","judgement":"partial","tradeoff":"not_demonstrated"}},{"questionId":"ju20","label":"a strong answer","answer":"The owner should research first. The map shows no café offering high quality at a low price, but that does not prove people want it or that it can make money. Quality ingredients are costly, so low prices might leave too little profit, which may be why nobody is there. Research takes time and a rival could move in, yet losing a few weeks is far less serious than opening a café that cannot cover its costs.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated","judgement":"demonstrated","tradeoff":"demonstrated"}},{"questionId":"ju20","label":"a mistaken answer","answer":"Launch immediately because the gap on the map proves there is demand and there is no competition, so the café is guaranteed to succeed.","criteria":{"accuracy":"not_demonstrated","point":"partial","context":"partial","reason":"partial","depth":"not_demonstrated","judgement":"partial","tradeoff":"not_demonstrated"}},{"questionId":"ju20","label":"a partly there answer","answer":"Research first. There is already seven cafe so the owner need to know if customers will actually pay for quality at low price before spending there money on opening.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"partial","judgement":"partial","tradeoff":"not_demonstrated"}},{"questionId":"ju21","label":"a strong answer","answer":"I would reduce prices on the things people compare most, such as paper and pens. If local customers are leaving because the website is cheaper, closing some of the gap keeps them coming in, and they may buy other items or ask for advice while there. This lowers the margin and the shop cannot win a price war against a bigger firm. So a limited cut is best only if price is the main reason people leave; otherwise collection matters more.","criteria":{"accuracy":"demonstrated","point":"demonstrated","context":"demonstrated","reason":"demonstrated","depth":"demonstrated","judgement":"demonstrated","tradeoff":"demonstrated"}},{"questionId":"ju21","label":"an unclear answer","answer":"They should improve collection as it keeps people loyal. Lowering prices is the best choice because customers want cheap things. It would be good for them to do this one as the other costs more.","criteria":{"accuracy":"uncertain","point":"uncertain","context":"uncertain","reason":"partial","depth":"not_demonstrated","judgement":"uncertain","tradeoff":"not_demonstrated"}}];
+// Prototype UI. All learning decisions come from the engine modules bundled above.
+'use strict';
+// Some viewers forbid storage altogether: keep the demo working in memory and say so.
+let backing;try{backing=window.localStorage;backing.getItem(P4_KEY);}catch{const m=new Map();backing={getItem:k=>m.get(k)??null,setItem(k,v){m.set(k,v);throw Error('memory only');},removeItem:k=>m.delete(k)};}
+const store=createStore(backing);
+const examiner=createMockExaminer(SAMPLES);
+const main=document.getElementById('main'),nav=document.querySelector('nav'),picker=document.getElementById('persona');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q=Object.fromEntries(DATA.questions.map(q=>[q.id,q]));
+const lumi='<div class="lumiwrap" aria-hidden="true"><div class="lumi"><span class="lumi-face"><i></i><i></i></span><span class="lumi-cheek"></span><span class="lumi-cheek right"></span><span class="lumi-foot"></span><span class="lumi-foot right"></span></div></div>';
+const TABS=[['journey','⌂','Journey'],['lab','✎','Exam Lab'],['training','◎','Training'],['progress','▥','Progress']];
+let state=store.load(),topic='1.1',feedback=null,draft={q:null,text:''},drillResult=null,saveFailed=false;
+const today=DEMO_TODAY;
+function persist(){saveFailed=!store.save(state);}
+let seq=Date.now();
+const nextId=()=>'live-'+(++seq);
+
+function buildPersona(key){
+ const rows=personas[key].rows;
+ const records=rows.map(([qid,at,support,result,gap],i)=>{
+  const q=Q[qid],need=REQUIRED[q.command];
+  const criteria=result==='abstain'?null:Object.fromEntries(need.map(c=>[c,c===gap?(result==='miss'?'not_demonstrated':'partial'):'demonstrated']));
+  return {id:`${key}-${i}`,at,source:'mock',profile:'mock-1',validated:false,questionId:qid,topic:q.topic,command:q.command,support,activity:'written',status:criteria?'assessed':'abstained',criteria};
+ });
+ const s={...emptyState(),records,persona:key};
+ s.ledger=newMilestones(computeMastery(records),[]); // history is not re-celebrated
+ return s;
+}
+const missions=()=>DATA.missions.map((m,i)=>({...m,done:state.persona&&state.persona!=='new'?i<{building:5,secure:14,wobbly:4}[state.persona]:false}));
+const input=()=>({records:state.records,catalogue:{questions:DATA.questions,drills,missions:missions()},today,topic,unfinished:state.unfinished});
+
+const href=i=>i.type==='drill'?'#drill/'+i.drillId:i.questionId?'#write/'+i.questionId:'#progress';
+const destination={journey:'Journey',lab:'Exam Lab',training:'Training'};
+const card=(i,n)=>`<a class="tile" style="text-decoration:none;color:inherit" href="${href(i)}">${n?`<span class="pill">Step ${n}</span> `:''}<span class="pill">${destination[i.destination]}</span><h3>${esc(i.title)}</h3>${i.questionId?`<small>${esc(Q[i.questionId].prompt)}</small>`:''}<p class="why">${esc(i.why)}</p></a>`;
+const meter=(label,m)=>{const level=Math.max(0,STAGES.indexOf(m.stage));
+ const note=m.refresh?'Worth a refresh':m.mixed?'Recent answers are mixed':'';
+ return `<div><div class="row" style="justify-content:space-between"><strong>${esc(label)}</strong><span class="pill">${STAGE_LABEL[m.stage]}</span></div><div class="meter" role="img" aria-label="${esc(label)}: stage ${level} of 4, ${STAGE_LABEL[m.stage]}">${[1,2,3,4].map(n=>`<i class="${n<=level?'on':''}"></i>`).join('')}</div><small>${m.stage==='not_assessed'?'No assessed writing yet.':`Met on your own: ${m.independentSuccesses} · with help: ${m.assistedSuccesses}.`}${note?' '+note+'.':''}</small></div>`;};
+
+const views={
+ journey(){
+  const s=buildSession(input());
+  return `<section class="card hero"><div><h1>Today’s training</h1><p>${s.enoughEvidence?'Picked from what your answers have shown.':'I don’t know your writing yet, so let’s start small.'}</p></div>${lumi}</section>
+  <section class="card" aria-labelledby="pick"><h2 id="pick">Picked for you</h2>${s.steps.map((x,i)=>card(x,i+1)).join('')||'<p>Nothing is due. Rest is fine; choose anything in Exam Lab if you like.</p>'}<small>Short on purpose. Stop whenever you like.</small></section>
+  ${s.items.filter(i=>i.rule==='uncertain').map(i=>`<section class="card"><h3>${esc(i.title)}</h3><p>${esc(i.why)}</p></section>`).join('')}
+  <section class="card" aria-labelledby="path"><h2 id="path">Course path</h2><small>Syllabus order. This is separate from what is picked for you.</small>
+  <div class="seg" role="group" aria-label="Topic">${['1.1','1.2'].map(t=>`<button type="button" data-topic="${t}" aria-pressed="${t===topic}">Topic ${t}</button>`).join('')}</div>
+  ${s.syllabus?`<p><strong>Next mission:</strong> ${esc(s.syllabus.title)}</p>`:'<p>All missions in this topic are done.</p>'}
+  <ul>${missions().filter(m=>m.topic===topic).map(m=>`<li>${m.done?'✓':'○'} ${esc(m.title)}${m.done?' <small>completed</small>':''}</li>`).join('')}</ul></section>`;
+ },
+ lab(){
+  const r=recommend(input()),met=new Set(state.records.map(x=>x.questionId)),picked=new Set(r.items.filter(i=>i.type==='challenge').map(i=>i.questionId));
+  return `<h1>Exam Lab</h1><p>Unaided writing. No hints before you submit. A question only counts as independent the first time you meet it.</p>
+  ${COMMANDS.map(c=>{const list=DATA.questions.filter(q=>q.command===c&&!met.has(q.id)).sort((a,b)=>picked.has(b.id)-picked.has(a.id)).slice(0,2);
+  return `<section class="card"><h2 style="text-transform:capitalize">${c}</h2>${list.map(q=>`<a class="tile" style="text-decoration:none;color:inherit" href="#write/${q.id}">${picked.has(q.id)?'<span class="pill gold">Picked for you</span>':''}<h3>${esc(q.prompt)}</h3><small>Topic ${q.topic} · ${q.marks} marks · new to you</small></a>`).join('')||'<p>You have met every question here. New ones are needed before this can test you again.</p>'}</section>`;}).join('')}`;
+ },
+ write(id){
+  const q=Q[id];if(!q)return views.lab();
+  const met=state.records.some(x=>x.questionId===id);
+  if(draft.q!==id)draft={q:id,text:state.unfinished?.questionId===id?state.unfinished.text:''};
+  return `<h1>${esc(q.prompt)}</h1><p><span class="pill">${q.command} · ${q.marks} marks</span> <span class="pill">${feedback?.improving===id?'Improving with help':met?'Practice again':'Independent challenge'}</span></p>
+  ${q.context?`<section class="card"><p>${esc(q.context)}</p></section>`:''}
+  <section class="card"><label for="answer"><strong>Your answer</strong></label><textarea id="answer">${esc(draft.text)}</textarea>
+  <small>Demo: play the student with a sample. The pretend examiner cannot read your own writing and will say so.</small>
+  <div class="row">${SAMPLES.filter(s=>s.questionId===id).map((s,i)=>`<button type="button" class="btn alt" data-sample="${i}">Use ${esc(s.label)}</button>`).join('')}</div>
+  <button type="button" class="btn wide" id="submit">Submit answer</button></section>`;
+ },
+ feedback(){
+  if(!feedback)return views.lab();
+  const {view,questionId,milestones,support}=feedback,q=Q[questionId];
+  return `<section class="card ${view.kind==='sufficient'?'hero':''}"><div><h1>${esc(view.headline)}</h1>
+  ${view.strengths.length?`<p>In this answer:</p><ul>${view.strengths.map(x=>`<li>${esc(x[0].toUpperCase()+x.slice(1))}</li>`).join('')}</ul>`:''}
+  ${view.kind==='sufficient'?'<p>No rewrite needed. Move on when you like.</p>':''}
+  ${view.kind==='uncertain'?'<p>This does not count for or against you. Show it to your teacher, or try another question.</p>':''}</div>${view.kind==='sufficient'?lumi:''}</section>
+  ${view.next?`<section class="card"><h2>One thing to try (optional)</h2><p class="why">${esc(view.next)}</p><a class="btn alt" style="text-align:center;text-decoration:none" href="#write/${questionId}">Improve my answer</a></section>`:''}
+  ${milestones.length?`<section class="card"><span class="pill gold">New</span><h2>Skill milestone</h2><ul>${milestones.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></section>`:''}
+  <details class="card"><summary style="min-height:44px"><strong>See an example answer</strong></summary><p>${esc(q.model)}</p></details>
+  <small>Practice estimate from a pretend examiner. ${support==='assisted'?'Counted as improved with help.':'Not an exam mark.'}</small>
+  <a class="btn wide" style="text-align:center;text-decoration:none" href="#journey">Continue</a>`;
+ },
+ training(){
+  const r=recommend(input()),top=r.items.find(i=>i.type==='drill');
+  return `<h1>Training</h1><p>Short drills for one skill at a time. Drills are practice: skill stages only rise through written answers.</p>
+  ${top?`<section class="card"><h2>Picked for you</h2>${card(top)}</section>`:'<section class="card"><p>No recurring weak spot in your recent answers. Pick any drill.</p></section>'}
+  <section class="card">${drills.map(d=>`<a class="tile" style="text-decoration:none;color:inherit" href="#drill/${d.id}"><h3>${esc(d.title)}</h3><small>${SKILLS[d.skill].label}</small></a>`).join('')}</section>`;
+ },
+ drill(id){
+  const d=drills.find(x=>x.id===id);if(!d)return views.training();
+  const done=drillResult?.id===id?drillResult:null;
+  return `<h1>${esc(d.title)}</h1><span class="pill">${SKILLS[d.skill].label}</span><section class="card"><p><strong>${esc(d.question)}</strong></p>
+  ${d.options.map((o,i)=>`<button type="button" class="tile" data-option="${i}" ${done?'disabled':''} aria-pressed="${done?.pick===i}">${done&&i===d.correct?'✓ ':''}${esc(o)}</button>`).join('')}</section>
+  ${done?`<section class="card"><h2>${done.pick===d.correct?'Yes, that’s it.':'Not quite, and that’s fine.'}</h2><p>${esc(d.why)}</p><a class="btn" style="text-align:center;text-decoration:none" href="#journey">Next step</a></section>`:''}`;
+ },
+ progress(){
+  const m=computeMastery(state.records),written=m.records.filter(r=>r.activity==='written'),drilled=m.records.filter(r=>r.activity==='drill').length;
+  const pairs=written.filter(r=>r.support==='assisted'&&r.status==='assessed').map(after=>{const before=written.find(b=>b.questionId===after.questionId&&b.id!==after.id&&b.status==='assessed'&&b.at<=after.at);if(!before)return null;
+   const gained=Object.keys(after.criteria).filter(c=>after.criteria[c]==='demonstrated'&&before.criteria[c]!=='demonstrated');return gained.length?{q:Q[after.questionId],gained}:null;}).filter(Boolean);
+  if(!written.length)return `<h1>Progress</h1><section class="card">${lumi}<h2>Nothing assessed yet</h2><p>Write one short answer and this page will start to show what you can do on your own.</p><a class="btn" style="text-align:center;text-decoration:none" href="#lab">Try one</a></section>`;
+  return `<h1>Progress</h1>
+  <section class="card"><h2>On your own</h2><p><strong>${m.transfer.successes} of ${m.transfer.attempts}</strong> new questions answered fully without help.</p>${m.abstained?`<small>${m.abstained} answer(s) could not be assessed and are not counted.</small>`:''}</section>
+  <section class="card"><h2>Command words</h2>${COMMANDS.map(c=>meter(c[0].toUpperCase()+c.slice(1),m.command[c])).join('')}</section>
+  <section class="card"><h2>Exam skills</h2>${Object.entries(SKILLS).map(([k,s])=>meter(s.label,m.skill[k])).join('')}</section>
+  <section class="card"><h2>Before and after</h2>${pairs.map(p=>`<p><strong>${esc(p.q.prompt)}</strong><br>After help you also showed: ${esc(p.gained.map(c=>({accuracy:'accurate knowledge',point:'a clear point',context:'use of the case',reason:'linked reasoning',development:'development',depth:'depth',judgement:'a supported decision',tradeoff:'evaluation'})[c]).join(', '))}.</p>`).join('')||'<p>No improved answers to compare yet.</p>'}</section>
+  <section class="card"><h2>Effort</h2><p>${written.length} written answers · ${drilled} drills.</p><small>Effort builds skill, but only assessed writing moves the stages. XP is never a mark.</small></section>
+  <small>Stages are a practice estimate from a pretend examiner, not exam marks.</small>`;
+ }
+};
+function milestoneText(key){const [group,name,stage]=key.split(':');return `${group==='skill'?SKILLS[name].label:name[0].toUpperCase()+name.slice(1)}: ${STAGE_LABEL[stage]}`;}
+function submit(id){
+ const text=draft.text.trim(),q=Q[id];
+ if(!text){announce('Write something first.');document.getElementById('answer').focus();return;}
+ const support=feedback?.improving===id||state.records.some(r=>r.questionId===id)?'assisted':'independent';
+ const result=examiner.assess({questionId:id,answer:text});
+ const record=toEvidence(examiner,result,{id:nextId(),at:today,questionId:id,topic:q.topic,command:q.command,support});
+ state.records=[...state.records,record];
+ const fresh=newMilestones(computeMastery(state.records),state.ledger);
+ state.ledger=[...state.ledger,...fresh];state.unfinished=null;persist();
+ feedback={view:presentFeedback(record),questionId:id,support,milestones:fresh.map(milestoneText)};
+ draft={q:null,text:''};location.hash='#feedback';
+}
+function announce(t){document.getElementById('live').textContent=t;}
+function render(focus=true){
+ const [name,id]=(location.hash.slice(1)||'journey').split('/'),view=views[name]?name:'journey';
+ // Arriving at a question from its own feedback means "improve with help".
+ if(view==='write'&&feedback?.questionId===id)feedback.improving=id;
+ else if(view!=='feedback'&&view!=='write'&&feedback)feedback.improving=null;
+ if(view!=='drill')drillResult=null;
+ main.innerHTML=(saveFailed?'<p role="alert"><strong>Not saved on this device.</strong> Your work stays here until you close the page.</p>':'')+views[view](id);
+ main.className='enter';
+ const tab={write:'lab',feedback:'lab',drill:'training'}[view]||view;
+ nav.innerHTML=TABS.map(([k,i,l])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</a>`).join('');
+ if(focus){window.scrollTo(0,0);main.focus({preventScroll:true});}
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const [view,id]=location.hash.slice(1).split('/');
+ if(b.dataset.topic){topic=b.dataset.topic;render(false);main.querySelector(`[data-topic="${topic}"]`).focus();}
+ else if(b.dataset.sample){const s=SAMPLES.filter(x=>x.questionId===id)[+b.dataset.sample];draft={q:id,text:s.answer};document.getElementById('answer').value=s.answer;announce('Sample answer filled in.');}
+ else if(b.id==='submit')submit(id);
+ else if(b.dataset.option&&view==='drill'){
+  const d=drills.find(x=>x.id===id);drillResult={id,pick:+b.dataset.option};
+  state.records=[...state.records,{id:nextId(),at:today,source:'drill',profile:'mock-1',validated:false,questionId:id,topic,command:null,skill:d.skill,support:'guided',activity:'drill',status:'assessed',criteria:null}];
+  persist();render(false);announce(d.correct===drillResult.pick?'Correct. '+d.why:'Not quite. '+d.why);
+ }
+});
+main.addEventListener('input',e=>{
+ if(e.target.id!=='answer')return;
+ draft.text=e.target.value;
+ state.unfinished=draft.text.trim()?{questionId:draft.q,text:draft.text}:null;persist();
+});
+picker.innerHTML=Object.entries(personas).map(([k,p])=>`<option value="${k}">${esc(p.label)}</option>`).join('');
+if(!state.persona){state=buildPersona('building');persist();}
+picker.value=state.persona;
+function load(key){state=buildPersona(key);feedback=null;draft={q:null,text:''};persist();picker.value=key;if(location.hash==='#journey')render();else location.hash='#journey';}
+picker.addEventListener('change',()=>load(picker.value));
+document.getElementById('reset').addEventListener('click',()=>{store.clear();load(picker.value);announce('Demo reset.');});
+window.addEventListener('hashchange',()=>render());
+render(false);
+
+</script>
+</body>
+</html>
