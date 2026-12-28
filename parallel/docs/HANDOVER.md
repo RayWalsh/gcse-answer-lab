@@ -47,3 +47,10 @@ prototype `--check` will report stale).
 3. Live run of the adjudicated 40 against the gates.
 4. Publish the prototype preview and test on a real iPhone.
 5. Author more unseen written questions.
+
+## Update 2026-12-28: prototype preview published
+With the owner's approval, commit 27a5a30 on `main` added one file,
+`docs/lumen8-phase4-preview/index.html` (a copy of `parallel/prototype/index.html`). Nothing else on
+`main` changed. The GitHub Pages build and deploy checks succeeded. Statements above that nothing was
+published or that `main` is unchanged predate this. The examiner in the preview is simulated, and no
+educator review has taken place.
