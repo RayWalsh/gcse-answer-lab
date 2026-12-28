@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Lumen8 learning lab (fictional prototype)</title>
+<style>
+/*TOKENS*/
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6246b5;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.5px}h2{font-size:1.2rem}h3{font-size:1.02rem}
+p,small{color:#466263}
+.demo{background:var(--lav);padding:max(8px,env(safe-area-inset-top)) 14px 8px;font-size:.8rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.demo select,.demo button{min-height:44px;border:1px solid var(--purple);background:#fff;border-radius:12px;padding:0 10px}
+header{padding:16px 16px 0;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:850;font-size:1.4rem;color:var(--navy)}.logo em{font-style:normal;color:var(--mint-dark)}
+main{max-width:760px;margin:auto;padding:14px 16px calc(100px + env(safe-area-inset-bottom));display:grid;gap:14px}
+main>*{min-width:0}
+main:focus{outline:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px;display:grid;gap:10px}
+.hero{background:var(--navy);color:#fff;border-color:var(--navy);grid-template-columns:1fr auto;align-items:center}
+.hero p,.hero small,.hero li{color:#e3f3ea}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;border:0;border-radius:14px;padding:10px 18px;font-weight:750;background:var(--action);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:#11633e;border:2px solid #a8d6ba}
+.btn.wide{width:100%}
+.tile{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;min-height:56px;cursor:pointer;box-shadow:var(--shadow)}
+.tile small{display:block}
+.pill{display:inline-block;background:var(--lav);color:#4a37a0;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:750}
+.pill.gold{background:var(--gold);color:#4a3200}
+.why{border-left:4px solid var(--purple);padding-left:10px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.meter i{height:10px;border-radius:6px;background:#e3e9df}.meter i.on{background:var(--mint-dark)}
+textarea{width:100%;min-height:150px;border:2px solid #758e80;border-radius:16px;padding:12px;font-size:16px;background:#fff}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:#def5e8;border-color:#11633e;font-weight:750}
+ul{margin:0;padding-left:20px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:center}
+nav a{flex:1;max-width:190px;min-height:54px;display:grid;place-items:center;align-content:center;text-decoration:none;color:#466263;border-radius:14px;font-size:.75rem;font-weight:700}
+nav a span{font-size:1.3rem;line-height:1.1}
+nav a[aria-current=page]{background:#def5e8;color:#155f42;box-shadow:inset 0 0 0 1px #a8d6ba}
+.lumiwrap{width:96px;height:120px;display:grid;place-items:center}
+/*LUMI*/
+.lumiwrap .lumi{transform:rotate(-8deg) scale(.8)}
+.enter{animation:enter .22s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo" role="region" aria-label="Prototype controls">
+ <span><strong>Prototype.</strong> Fictional student, pretend examiner. Nothing leaves this device.</span>
+ <span class="row"><label>Demo <select id="persona"></select></label><button id="reset" type="button">Reset</button></span>
+</div>
+<header><span class="logo">lumen<em>8</em></span><small>Every mark makes a difference.</small></header>
+<main id="main" tabindex="-1"></main>
+<nav aria-label="Main"></nav>
+<div id="live" role="status" aria-live="polite" style="position:absolute;left:-9999px"></div>
+<noscript>This prototype needs JavaScript.</noscript>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
