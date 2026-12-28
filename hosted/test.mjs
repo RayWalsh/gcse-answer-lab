@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {ownerAllowed,fixtures,makeReview,refineCoach,ids} from './pilot.mjs';
+import {ownerAllowed,fixtures,makeReview,refineCoach,ids,parsePilotRequest} from './pilot.mjs';
 import {cases} from '../assessments/phase3b/core.mjs';
 import fs from 'node:fs';
 const a='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',b='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
@@ -20,3 +20,16 @@ const failure=await review({fixtureId:ids[8]});assert.equal(failure.status,502);
 assert.equal(refineCoach(rows.get('ol17-b2'),cases.find(c=>c.id==='ol17-b2')).coaching.title,'Explain why it is qualitative');
 const html=fs.readFileSync(new URL('index.html',import.meta.url),'utf8');assert(!/<textarea|localStorage|sessionStorage|<input/.test(html));assert(html.includes("JSON.stringify({fixtureId:x.id})"));
 console.log('PASS owner claims, tenant, fixed IDs, arbitrary text rejection, concurrent reservation, restart cache, no retries, prompt refinement, synthetic-only UI');
+
+const origin='https://pilot.example.test';
+const mk=(body,headers={})=>new Request(origin+'/review',{method:'POST',headers:{origin,'content-type':'application/json',...headers},body});
+const payload=JSON.stringify({fixtureId:ids[1]});
+assert.deepEqual((await parsePilotRequest(mk(payload),origin)).payload,{fixtureId:ids[1]});
+assert.deepEqual((await parsePilotRequest(mk(payload,{'content-length':String(Buffer.byteLength(payload))}),origin)).payload,{fixtureId:ids[1]});
+assert.equal((await parsePilotRequest(mk(payload,{'content-length':'0'}),origin)).status,413);
+assert.equal((await parsePilotRequest(mk('x'.repeat(129)),origin)).status,413);
+assert.equal((await parsePilotRequest(mk(payload,{origin:'https://other.example.test'}),origin)).status,403);
+assert.equal((await parsePilotRequest(mk('{bad'),origin)).status,400);
+const broken=makeReview({ledger:{read:async()=>{throw Object.assign(new Error('never expose secret'),{code:'identity-403'})}},invoke:async()=>{throw Error('should never invoke')}});
+assert.equal((await broken({fixtureId:ids[1]})).body.diagnostic,'identity-403');
+console.log('PASS body limits with absent/mismatched length, origin, invalid JSON, bounded diagnostic codes');
