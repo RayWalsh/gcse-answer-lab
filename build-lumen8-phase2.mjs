@@ -5,6 +5,7 @@ const read=name=>fs.readFileSync(new URL('src/lumen8/'+name,root),'utf8');
 const args=process.argv.slice(2);
 if(args.some(a=>a!=='--check'&&a!=='--production'))throw new Error('Use --production only for the working application; --check verifies the selected artifact.');
 const production=args.includes('--production');
+if(production)throw new Error('Phase 2 is frozen. Use node build-lumen8.mjs --production for the current live UX-4 artifact.');
 const storageKey=production?'lumen8-business-v1':'lumen8-business-phase2-preview-v1';
 let app=read('app.js');
 function patch(from,to){if(app.split(from).length!==2)throw new Error('Expected exactly one Phase 1 integration anchor: '+from.slice(0,100));app=app.replace(from,()=>to)}

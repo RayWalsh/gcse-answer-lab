@@ -4,7 +4,10 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../docs/lumen8-phase1/index.html'),'utf8');
-const production=fs.readFileSync(path.join(__dirname,'../docs/lumen8/index.html'),'utf8');
+// Verify the originally released Phase 2 app, not whichever app is currently live.
+const production=fs.readFileSync(path.join(__dirname,'../docs/lumen8-phase2/index.html'),'utf8').replace("const KEY='lumen8-business-phase2-preview-v1'","const KEY='lumen8-business-v1'");
+const oldBytes=Buffer.from(production,'utf8');
+assert.equal(require('node:crypto').createHash('sha1').update('blob '+oldBytes.length+'\0').update(oldBytes).digest('hex'),'7d2c4edb2bb62a99af55263bc728382e1741e6b6');
 const phase1Live=html.replace("const KEY='lumen8-business-phase1-preview-v1'","const KEY='lumen8-business-v1'");
 const previousLive=process.env.LUMEN8_PRE_RELEASE_HTML?fs.readFileSync(process.env.LUMEN8_PRE_RELEASE_HTML,'utf8'):phase1Live;
 const scriptsOf=page=>[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
