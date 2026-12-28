@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {cases,read} from '../assessments/phase3b/core.mjs';
+import {semanticTask32,diagnose32,coach32} from '../assessments/phase3b/semantic-v32.mjs';
+const qs=vm.runInNewContext(read('src/lumen8/data.js')+'\nquestions');
+const path=new URL('../assessments/phase3b/v32-gateway-2026-12-28.jsonl',import.meta.url);
+const records=fs.readFileSync(path,'utf8').trim().split('\n').map(JSON.parse);
+const items=records.map(r=>{
+ const c=cases.find(c=>c.id===r.fixtureId); assert(c);
+ assert.equal(r.model,'gpt-5-mini-2025-08-07');
+ assert.equal(r.valid,!diagnose32(r.assessment,semanticTask32(c)));
+ const coached=coach32(r.assessment,c); assert.deepEqual(coached,r.coaching);
+ const q=qs.find(q=>q.id===c.questionId);
+ return {id:c.id,question:c.question,answer:c.answer,model:q.model,coaching:coached,valid:r.valid,source:'Recorded Azure v3.2 assessment',expected:c.expected.focus};
+});
+assert.equal(items.length,8);
+const uncertain={...items[0],id:'safety-demo',source:'Simulated unavailable assessment (safety test)',valid:false,coaching:{focus:'uncertain',strength:'',criterionStates:{}}};
+items.push(uncertain);
+const html=fs.readFileSync(new URL('template.html',import.meta.url),'utf8').replace('/*FIXTURES*/',JSON.stringify(items).replace(/</g,'\\u003c'));
+assert(!/<textarea|localStorage|sessionStorage|fetch\(/.test(html));
+fs.writeFileSync(new URL('index.html',import.meta.url),html);
+console.log(items.map(i=>[i.id,i.expected,i.coaching.focus,i.valid]));
