@@ -36,3 +36,31 @@ rule (go past the immediate sales or customer effect), which it did not attribut
 - Unchecked: its recollection of assessment objective marks and of live-paper Justify wording.
 
 The questions belong to the live app and have not been edited.
+
+## Second AI pre-review: ChatGPT (`response-form-chatgpt.csv`)
+Also not an educator review. The owner supplied it. It reports the criterion codes as undefined, so
+it used the instructions from before the definitions were added, as the first AI did.
+
+| Outcome agreement | of 40 |
+|---|---|
+| Author and ChatGPT | 38 |
+| Author and first AI | 35 |
+| First AI and ChatGPT | 35 |
+| All three | 34 |
+
+- Criterion states: author and ChatGPT 201/240; the two AIs 204/240.
+- The same 4 misconceptions in all three. Where author and ChatGPT said developing, both AIs named
+  the same missing criterion (14/14).
+- Short answers R02, R22, R31, R37: ChatGPT agrees with the author (sufficient), low confidence on three.
+- R14: both AIs say developing; author says uncertain.
+- R39: ChatGPT says developing (contradictory choice); author and first AI say uncertain.
+
+## For after the teacher's blind pass
+Look first at R02, R22, R31, R37 (threshold), R14 and R39 (developing or uncertain).
+
+## Points both AIs raised
+Reason and depth overlap; the sufficient threshold is undefined.
+
+## Unresolved
+The AIs disagree on the Justify assessment objectives: the first recalls AO2 3 + AO3 6; ChatGPT
+recalls AO2 3 + AO3 3 + AO4 3. The bank assumes AO2/AO3 only. Not verified at source.

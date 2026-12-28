@@ -1,0 +1,41 @@
+code,reviewer,accuracy,point,context,reason,depth,judgement,tradeoff,outcome(sufficient|developing|misconception|uncertain),missing_criterion,would_require_more_work(yes|no),confidence(high|medium|low),notes
+R01,ChatGPT pre-review,U,P,P,N,N,n/a,n/a,developing,point,yes,high,Circular wording names sales but gives no direction or specific impact of changing tastes.
+R02,ChatGPT pre-review,D,D,D,D,P,n/a,n/a,sufficient,,no,low,"Borderline: plant-based demand leads to retaining buyers and sales; short but coherent, with limited depth."
+R03,ChatGPT pre-review,D,D,D,D,D,n/a,n/a,sufficient,,no,high,Applied customer-loss and revenue chain; response to changing tastes and waste costs are also explained.
+R04,ChatGPT pre-review,D,D,D,D,D,n/a,n/a,sufficient,,no,high,"Explains potential new customers, initial costs and conditional effect on profit."
+R05,ChatGPT pre-review,D,D,D,P,N,n/a,n/a,developing,depth,yes,high,"Identifies the personal savings at risk, but does not develop how weak sales affect recovery of investment or income."
+R06,ChatGPT pre-review,D,D,D,D,D,n/a,n/a,sufficient,,no,high,"Links loss of wage and savings risk to cautious research, reduced unsold stock and lower financial exposure."
+R07,ChatGPT pre-review,D,D,D,D,D,n/a,n/a,sufficient,,no,high,"Explains loss of savings and income, then cash pressure, lower margins and slower recovery."
+R08,ChatGPT pre-review,N,P,D,N,N,n/a,n/a,misconception,accuracy,yes,high,Personal savings invested in a failed business are not automatically refunded; the spending conclusion is invalid.
+R09,ChatGPT pre-review,N,P,D,P,N,n/a,n/a,misconception,accuracy,yes,high,"Higher cost does not automatically increase added value, and added value is not the same as profit."
+R10,ChatGPT pre-review,D,D,N,D,P,n/a,n/a,developing,context,yes,high,"Generic USP chain could apply to any firm; no divider or lunchbox context, and higher profit is not assured."
+R11,ChatGPT pre-review,D,D,D,D,D,n/a,n/a,sufficient,,no,high,"Develops the higher-cost USP, pricing trade-off, customer switching and cash tied up in stock."
+R12,ChatGPT pre-review,D,D,D,D,P,n/a,n/a,sufficient,,no,low,"Borderline: links the removable divider to a specific customer need, willingness to pay and covering extra cost."
+R13,ChatGPT pre-review,D,D,N,P,N,n/a,n/a,developing,context,yes,high,"Correct general purpose of research, but no low-allergen demand or costly stock decision to make the chain meaningful."
+R14,ChatGPT pre-review,D,P,N,P,P,n/a,n/a,developing,context,yes,low,"Borderline interpretation: pronouns imply customer needs and waste, but the product, demand and stock decision remain unclear."
+R15,ChatGPT pre-review,D,D,D,D,D,n/a,n/a,sufficient,,no,high,"Links local demand research to order size, unsold and expired stock; recognises stated intentions may not become sales."
+R16,ChatGPT pre-review,D,D,D,N,N,n/a,n/a,developing,reason,yes,high,Identifies relevant demand information but does not explain how using it reduces business risk.
+R17,ChatGPT pre-review,D,D,D,D,D,n/a,n/a,sufficient,,no,high,Lower online prices cause lost sales and pressure on rent; urgent buyers may still use same-day collection.
+R18,ChatGPT pre-review,D,D,D,D,D,n/a,n/a,sufficient,,no,high,"Develops advice as a competitive response, customer trust and repeat purchases, plus training costs and limits."
+R19,ChatGPT pre-review,U,N,N,N,N,n/a,n/a,developing,point,yes,high,Lists relevant terms but makes no intelligible specific claim or causal argument about the competitor.
+R20,ChatGPT pre-review,D,D,D,D,N,n/a,n/a,developing,depth,yes,low,"Borderline: valid applied switching mechanism, but stops at customer movement without developing the shop's impact."
+R21,ChatGPT pre-review,D,D,D,D,D,D,D,sufficient,,no,high,"Explains collection's demand benefit, travel and time costs; weighs the cause of inconvenience against longer hours."
+R22,ChatGPT pre-review,D,D,D,D,D,D,D,sufficient,,no,high,Concise applied justification; weighs fuel and time against removing the trip which longer hours do not remove.
+R23,ChatGPT pre-review,P,D,D,D,D,D,D,sufficient,,no,medium,Valid conditional choice if inconvenience is timing; weighs limited reach and costs. Wages being the only extra cost is not established.
+R24,ChatGPT pre-review,U,N,P,N,N,P,N,developing,reason,yes,high,States a choice but repeats that each option is good without a case-based reason or meaningful evaluation.
+R25,ChatGPT pre-review,N,D,D,P,N,P,N,misconception,accuracy,yes,high,Lower unit cost does not guarantee higher total profit; assumes without evidence that buyers will not miss the divider.
+R26,ChatGPT pre-review,D,D,D,D,P,P,N,developing,tradeoff,yes,high,"Explains differentiation and sales, but does not weigh the higher cost or any limitation before choosing."
+R27,ChatGPT pre-review,D,D,D,D,D,D,D,sufficient,,no,high,"Conditional choice links lower unit costs to pricing and margin, weighs lost differentiation and uses customer feedback."
+R28,ChatGPT pre-review,D,D,D,D,D,D,D,sufficient,,no,high,Weighs differentiation and price competitiveness against higher costs; decision depends on buyers' willingness to pay.
+R29,ChatGPT pre-review,P,D,D,D,D,D,D,sufficient,,no,low,"Borderline accuracy: pre-orders could attract new buyers too; nevertheless unmet dietary demand, waste and a small trial support the choice."
+R30,ChatGPT pre-review,D,D,D,D,D,P,N,developing,tradeoff,yes,high,"Developed case-specific demand and sales benefit, but provides no evaluation of limitations or relative priority."
+R31,ChatGPT pre-review,D,D,D,D,D,D,P,sufficient,,no,low,"Borderline: commuter urgency and lost sales are linked; rush-hour capacity is acknowledged and speed prioritised, though the constraint is thinly evaluated."
+R32,ChatGPT pre-review,P,D,N,P,P,P,P,developing,context,yes,high,"Generic technology benefits and expense, without addressing commuters or queues; worth it for any business is unsupported."
+R33,ChatGPT pre-review,N,D,D,N,N,P,N,misconception,accuracy,yes,high,An empty market-map position proves neither demand nor no competition; the success guarantee is false.
+R34,ChatGPT pre-review,D,D,D,D,D,D,D,sufficient,,no,high,"Tests demand and commercial feasibility, weighs delay and rival entry against the danger of an unviable cafe."
+R35,ChatGPT pre-review,U,N,N,N,N,P,N,developing,reason,yes,high,"Circular assertion that research is important; no explanation of the gap, risk or basis for preferring research."
+R36,ChatGPT pre-review,D,D,D,D,P,P,N,developing,tradeoff,yes,low,"Borderline: recognises the need to test demand before investing, but does not weigh delay or otherwise evaluate the priority."
+R37,ChatGPT pre-review,P,D,D,D,D,D,D,sufficient,,no,low,Borderline: weighs possible price-only losses against urgent buyers; inability to match prices and website speed are plausible but not established.
+R38,ChatGPT pre-review,D,D,D,D,D,D,D,sufficient,,no,high,"Targeted price cuts retain price-sensitive buyers; weighs lower margin and price war risk, with a conditional recommendation."
+R39,ChatGPT pre-review,P,P,P,P,N,N,P,developing,judgement,yes,high,Contradictory recommendations prevent a clear supported choice; vague cost comparison does not resolve it.
+R40,ChatGPT pre-review,P,P,N,D,P,P,P,developing,context,yes,high,Uses a cafe and lunch sales rather than a stationery shop; generic margin-versus-volume reasoning does not justify this case's decision.
